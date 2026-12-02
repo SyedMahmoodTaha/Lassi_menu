@@ -894,12 +894,6 @@
           "name": "Watermelon Sundae",
           "price": 320,
           "description": "A refreshing and sweet sundae featuring fresh and juicy watermelon."
-        },
-        {
-          "id": "sckn-pizza1-ckn-popcorn1-fries2-watermelon2",
-          "name": "Sckn Pizza1 Ckn Popcorn1 Fries2 Watermelon2",
-          "price": 560,
-          "description": "Special 15th August Offer"
         }
       ]
     },
@@ -1705,6 +1699,13 @@
           "price": 190,
           "image": "pictures/Chicken_Burger_combo_190.jpeg",
           "description": "Combo: chicken cheese burger, fries, and cold drink."
+        },
+        {
+          "id": "sckn-pizza1-ckn-popcorn1-fries2-watermelon2",
+          "name": "Sckn Pizza1 Ckn Popcorn1 Fries2 Watermelon2",
+          "price": 560,
+          "description": "Special 15th August Offer",
+          "image": "pictures/Special_Pizza_combo_560.jpeg"
         },
         {
           "id": "garlic-cheese-bread",
