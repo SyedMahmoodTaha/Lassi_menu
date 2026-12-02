@@ -106,125 +106,6 @@
       ]
     },
     {
-      "id": "cold-coffees",
-      "name": "Cold Coffees",
-      "emoji": "☕",
-      "items": [
-        {
-          "id": "hard-rock-coffee",
-          "name": "Hard Rock Coffee",
-          "price": 70,
-          "description": "A strong and invigorating cold coffee.",
-          "dietary": "veg"
-        },
-        {
-          "id": "coffee-on-the-rocks",
-          "name": "Coffee On The Rocks",
-          "price": 70,
-          "description": "A classic cold coffee served over ice.",
-          "dietary": "veg"
-        },
-        {
-          "id": "swedish-house-mafia",
-          "name": "Swedish House Mafia",
-          "price": 80,
-          "description": "A unique cold coffee creation named after the popular music group.",
-          "dietary": "veg"
-        },
-        {
-          "id": "mud-coffee",
-          "name": "Mud Coffee",
-          "price": 100,
-          "description": "A thick and rich cold coffee, similar to a 'mudslide' consistency.",
-          "dietary": "veg"
-        },
-        {
-          "id": "ferrerro-coffee",
-          "name": "Ferrerro Coffee",
-          "price": 100,
-          "description": "A luxurious cold coffee flavored with Ferrero Rocher or Belgian chocolate notes.",
-          "dietary": "veg"
-        },
-        {
-          "id": "belgium-coffee",
-          "name": "Belgium Coffee",
-          "price": 100,
-          "description": "A luxurious cold coffee flavored with Ferrero Rocher or Belgian chocolate notes.",
-          "dietary": "veg"
-        }
-      ]
-    },
-    {
-      "id": "specials",
-      "name": "Specials",
-      "emoji": "✨",
-      "items": [
-        {
-          "id": "fruit-overload",
-          "name": "Fruit Overload",
-          "price": 140,
-          "description": "A special dessert featuring a generous amount of fresh fruits, perfect for fruit lovers.",
-          "dietary": "veg"
-        },
-        {
-          "id": "boat-sundae",
-          "name": "Boat Sundae",
-          "price": 140,
-          "description": "A delightful sundae served in a boat-shaped dish, offering a classic dessert experience.",
-          "dietary": "veg"
-        },
-        {
-          "id": "banana-split",
-          "name": "Banana Split",
-          "price": 140,
-          "description": "A traditional dessert with a banana split lengthwise, complemented by scoops of ice cream and sweet toppings.",
-          "dietary": "veg"
-        },
-        {
-          "id": "avocado-dry-fruits",
-          "name": "Avocado Dry Fruits",
-          "price": 140,
-          "description": "A unique special blend featuring creamy avocado and a mix of nutritious dry fruits.",
-          "dietary": "veg"
-        },
-        {
-          "id": "chocolate-master-shake",
-          "name": "Chocolate Master Shake",
-          "price": 150,
-          "description": "A expertly crafted, rich and luxurious chocolate shake.",
-          "dietary": "veg"
-        },
-        {
-          "id": "vanilla-master-shake",
-          "name": "Vanilla Master Shake",
-          "price": 150,
-          "description": "A perfectly blended, classic vanilla shake crafted by a master.",
-          "dietary": "veg"
-        },
-        {
-          "id": "strawberry-master-shake",
-          "name": "Strawberry Master Shake",
-          "price": 150,
-          "description": "A skillfully prepared shake highlighting the sweet and fresh taste of strawberries.",
-          "dietary": "veg"
-        },
-        {
-          "id": "mango-master-shake",
-          "name": "Mango Master Shake",
-          "price": 150,
-          "description": "A masterfully crafted shake featuring the rich and tropical flavor of mango.",
-          "dietary": "veg"
-        },
-        {
-          "id": "watermelon-sundae",
-          "name": "Watermelon Sundae",
-          "price": 320,
-          "description": "A refreshing and sweet sundae featuring fresh and juicy watermelon.",
-          "dietary": "veg"
-        }
-      ]
-    },
-    {
       "id": "pizzas",
       "name": "Pizzas",
       "emoji": "🍕",
@@ -382,11 +263,61 @@
           "dietary": "veg"
         },
         {
-          "id": "1margarita-s-1fries-1cd-s",
-          "name": "1margarita(s) +1fries + 1cd(s)",
-          "price": 220,
-          "description": "",
+          "id": "garlic-cheese-bread",
+          "name": "Garlic Cheese Bread",
+          "price": 170,
+          "description": "Toasted bread with garlic and cheese.",
           "dietary": "veg"
+        }
+      ]
+    },
+    {
+      "id": "special-pizzas",
+      "name": "Special Pizzas",
+      "emoji": "🍕",
+      "items": [
+        {
+          "id": "cheese-burst-pizza",
+          "name": "Cheese Burst Pizza",
+          "price": 370,
+          "description": "Special pizza with a delicious cheese burst crust.",
+          "dietary": "veg"
+        },
+        {
+          "id": "veg-cheese-burst-pizza",
+          "name": "Veg Cheese Burst Pizza",
+          "price": 450,
+          "description": "A delectable vegetarian pizza featuring a rich cheese burst crust.",
+          "dietary": "veg"
+        },
+        {
+          "id": "corn-cheese-burst-pizza",
+          "name": "Corn Cheese Burst Pizza",
+          "price": 450,
+          "description": "A delightful pizza topped with sweet corn and a delicious cheese burst crust.",
+          "dietary": "veg"
+        },
+        {
+          "id": "paneer-cheese-burst-pizza",
+          "name": "Paneer Cheese Burst Pizza",
+          "price": 500,
+          "description": "A vegetarian pizza made with tender paneer and a rich, cheesy burst crust.",
+          "dietary": "veg"
+        },
+        {
+          "id": "chicken-cheese-burst-pizza",
+          "name": "Chicken Cheese Burst Pizza",
+          "price": 500,
+          "description": "A savory pizza featuring chicken and a mouth-watering cheese burst crust.",
+          "dietary": "non-veg"
+        },
+        {
+          "id": "chicken-tikka-pizza",
+          "name": "Chicken Tikka Pizza",
+          "price": 500,
+          "description": "A flavorful pizza generously topped with spicy chicken tikka pieces.",
+          "image": "pictures/Chicken_Tikka_Pizza_500.jpeg",
+          "dietary": "non-veg"
         }
       ]
     },
@@ -655,6 +586,13 @@
           "dietary": "veg"
         },
         {
+          "id": "1margarita-s-1fries-1cd-s",
+          "name": "1margarita(s) +1fries + 1cd(s)",
+          "price": 220,
+          "description": "",
+          "dietary": "veg"
+        },
+        {
           "id": "chicken-cheese-burger-fries-cold",
           "name": "Chicken Cheese Burger+fries +cold",
           "price": 190,
@@ -704,6 +642,55 @@
           "price": 300,
           "description": "",
           "dietary": "non-veg"
+        }
+      ]
+    },
+    {
+      "id": "cold-coffees",
+      "name": "Cold Coffees",
+      "emoji": "☕",
+      "items": [
+        {
+          "id": "hard-rock-coffee",
+          "name": "Hard Rock Coffee",
+          "price": 70,
+          "description": "A strong and invigorating cold coffee.",
+          "dietary": "veg"
+        },
+        {
+          "id": "coffee-on-the-rocks",
+          "name": "Coffee On The Rocks",
+          "price": 70,
+          "description": "A classic cold coffee served over ice.",
+          "dietary": "veg"
+        },
+        {
+          "id": "swedish-house-mafia",
+          "name": "Swedish House Mafia",
+          "price": 80,
+          "description": "A unique cold coffee creation named after the popular music group.",
+          "dietary": "veg"
+        },
+        {
+          "id": "mud-coffee",
+          "name": "Mud Coffee",
+          "price": 100,
+          "description": "A thick and rich cold coffee, similar to a 'mudslide' consistency.",
+          "dietary": "veg"
+        },
+        {
+          "id": "ferrerro-coffee",
+          "name": "Ferrerro Coffee",
+          "price": 100,
+          "description": "A luxurious cold coffee flavored with Ferrero Rocher or Belgian chocolate notes.",
+          "dietary": "veg"
+        },
+        {
+          "id": "belgium-coffee",
+          "name": "Belgium Coffee",
+          "price": 100,
+          "description": "A luxurious cold coffee flavored with Ferrero Rocher or Belgian chocolate notes.",
+          "dietary": "veg"
         }
       ]
     },
@@ -1148,6 +1135,76 @@
           "name": "Ice 125",
           "price": 125,
           "description": "",
+          "dietary": "veg"
+        }
+      ]
+    },
+    {
+      "id": "specials",
+      "name": "Specials",
+      "emoji": "✨",
+      "items": [
+        {
+          "id": "fruit-overload",
+          "name": "Fruit Overload",
+          "price": 140,
+          "description": "A special dessert featuring a generous amount of fresh fruits, perfect for fruit lovers.",
+          "dietary": "veg"
+        },
+        {
+          "id": "boat-sundae",
+          "name": "Boat Sundae",
+          "price": 140,
+          "description": "A delightful sundae served in a boat-shaped dish, offering a classic dessert experience.",
+          "dietary": "veg"
+        },
+        {
+          "id": "banana-split",
+          "name": "Banana Split",
+          "price": 140,
+          "description": "A traditional dessert with a banana split lengthwise, complemented by scoops of ice cream and sweet toppings.",
+          "dietary": "veg"
+        },
+        {
+          "id": "avocado-dry-fruits",
+          "name": "Avocado Dry Fruits",
+          "price": 140,
+          "description": "A unique special blend featuring creamy avocado and a mix of nutritious dry fruits.",
+          "dietary": "veg"
+        },
+        {
+          "id": "chocolate-master-shake",
+          "name": "Chocolate Master Shake",
+          "price": 150,
+          "description": "A expertly crafted, rich and luxurious chocolate shake.",
+          "dietary": "veg"
+        },
+        {
+          "id": "vanilla-master-shake",
+          "name": "Vanilla Master Shake",
+          "price": 150,
+          "description": "A perfectly blended, classic vanilla shake crafted by a master.",
+          "dietary": "veg"
+        },
+        {
+          "id": "strawberry-master-shake",
+          "name": "Strawberry Master Shake",
+          "price": 150,
+          "description": "A skillfully prepared shake highlighting the sweet and fresh taste of strawberries.",
+          "dietary": "veg"
+        },
+        {
+          "id": "mango-master-shake",
+          "name": "Mango Master Shake",
+          "price": 150,
+          "description": "A masterfully crafted shake featuring the rich and tropical flavor of mango.",
+          "dietary": "veg"
+        },
+        {
+          "id": "watermelon-sundae",
+          "name": "Watermelon Sundae",
+          "price": 320,
+          "description": "A refreshing and sweet sundae featuring fresh and juicy watermelon.",
           "dietary": "veg"
         }
       ]
@@ -2257,91 +2314,6 @@
           "price": 30,
           "description": "",
           "dietary": "veg"
-        },
-        {
-          "id": "veg-momos",
-          "name": "Veg Momos",
-          "price": 100,
-          "description": "",
-          "dietary": "veg"
-        },
-        {
-          "id": "chicken-momos",
-          "name": "Chicken Momos",
-          "price": 130,
-          "description": "",
-          "dietary": "non-veg"
-        },
-        {
-          "id": "veg-fried-momos",
-          "name": "Veg Fried Momos",
-          "price": 110,
-          "description": "",
-          "dietary": "veg"
-        },
-        {
-          "id": "chicken-fried-momos",
-          "name": "Chicken Fried Momos",
-          "price": 140,
-          "description": "",
-          "dietary": "non-veg"
-        },
-        {
-          "id": "garlic-cheese-bread",
-          "name": "Garlic Cheese Bread",
-          "price": 170,
-          "description": "Toasted bread with garlic and cheese.",
-          "dietary": "veg"
-        }
-      ]
-    },
-    {
-      "id": "special-pizzas",
-      "name": "Special Pizzas",
-      "emoji": "🍕",
-      "items": [
-        {
-          "id": "cheese-burst-pizza",
-          "name": "Cheese Burst Pizza",
-          "price": 370,
-          "description": "Special pizza with a delicious cheese burst crust.",
-          "dietary": "veg"
-        },
-        {
-          "id": "veg-cheese-burst-pizza",
-          "name": "Veg Cheese Burst Pizza",
-          "price": 450,
-          "description": "A delectable vegetarian pizza featuring a rich cheese burst crust.",
-          "dietary": "veg"
-        },
-        {
-          "id": "corn-cheese-burst-pizza",
-          "name": "Corn Cheese Burst Pizza",
-          "price": 450,
-          "description": "A delightful pizza topped with sweet corn and a delicious cheese burst crust.",
-          "dietary": "veg"
-        },
-        {
-          "id": "paneer-cheese-burst-pizza",
-          "name": "Paneer Cheese Burst Pizza",
-          "price": 500,
-          "description": "A vegetarian pizza made with tender paneer and a rich, cheesy burst crust.",
-          "dietary": "veg"
-        },
-        {
-          "id": "chicken-cheese-burst-pizza",
-          "name": "Chicken Cheese Burst Pizza",
-          "price": 500,
-          "description": "A savory pizza featuring chicken and a mouth-watering cheese burst crust.",
-          "dietary": "non-veg"
-        },
-        {
-          "id": "chicken-tikka-pizza",
-          "name": "Chicken Tikka Pizza",
-          "price": 500,
-          "description": "A flavorful pizza generously topped with spicy chicken tikka pieces.",
-          "image": "pictures/Chicken_Tikka_Pizza_500.jpeg",
-          "dietary": "non-veg"
         }
       ]
     },
