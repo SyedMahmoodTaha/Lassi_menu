@@ -2222,6 +2222,7 @@
           "name": "Chicken Loaded",
           "price": 170,
           "description": "Delicious chicken prepared in two exciting flavors: classic or spicy Peri Peri.",
+          "image": "pictures/Chicken_Loaded_170.jpeg",
           "dietary": "non-veg"
         },
         {
@@ -2229,6 +2230,7 @@
           "name": "Chicken Loaded No Fries",
           "price": 180,
           "description": "",
+          "image": "pictures/Chicken_Loaded_170.jpeg",
           "dietary": "non-veg"
         },
         {
@@ -2236,6 +2238,7 @@
           "name": "Peri Peri Chicken Loaded",
           "price": 190,
           "description": "Delicious chicken prepared in two exciting flavors: classic or spicy Peri Peri.",
+          "image": "pictures/Chicken_Loaded_170.jpeg",
           "dietary": "non-veg"
         },
         {
