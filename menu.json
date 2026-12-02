@@ -1741,7 +1741,7 @@
           "name": "Margherita Pizza",
           "price": null,
           "description": "Classic delight with tangy tomato sauce and gooey mozzarella cheese.",
-          "image" : ""image": "pictures/Margaritha_Pizza.jpeg",
+          "image" : "pictures/Margaritha_Pizza.jpeg",
           "options": [
             {
               "id": "margherita-pizza-small",
