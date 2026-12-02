@@ -751,6 +751,7 @@
           "name": "Master Shake",
           "price": null,
           "description": "",
+          "image": "pictures/Maste_Shake.jpeg",
           "options": [
             {
               "id": "master-shake-chocolate",
@@ -1432,6 +1433,7 @@
           "name": "Chicken Popcorn",
           "price": null,
           "description": "",
+          "image": "pictures/Popcorn.jpeg",
           "options": [
             {
               "id": "chicken-popcorn-small",
@@ -1691,6 +1693,7 @@
           "id": "veg-cheese-burger-fries-cold",
           "name": "Veg Cheese Burger+fries+cold",
           "price": 160,
+          "image": "pictures/Veg_Burger_Combo.jpeg",
           "description": "Combo: veg cheese burger, fries, and cold drink."
         },
         {
@@ -2166,6 +2169,7 @@
           "id": "shawarma-roll",
           "name": "Shawarma Roll",
           "price": 90,
+          "image": "pictures/Shawarma.jpeg",
           "description": ""
         },
         {
