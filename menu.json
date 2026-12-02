@@ -7,7 +7,7 @@
       "id": "todays-offers",
       "name": "Today's Offers",
       "emoji": "🔥",
-      "visible": false,
+      "visible": true,
       "items": [
         {
           "id": "chicken-burger-buy-1-get-1",
