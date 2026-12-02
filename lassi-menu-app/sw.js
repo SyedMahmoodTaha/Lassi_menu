@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lassi-shop-app-v28';
+const CACHE_NAME = 'lassi-shop-app-v29';
 const APP_SHELL = [
   './Logo.png',
   './index.html',
@@ -9,7 +9,8 @@ const APP_SHELL = [
   './locales/ur.json',
   './manifest.webmanifest',
   './icons/icon-192.png',
-  './icons/icon-512.png'
+  './icons/icon-512.png',
+  './icons/icon-512-maskable.png'
 ];
 
 self.addEventListener('install', event => {
