@@ -18,6 +18,7 @@
     "Sandwichs": "سینڈوچ",
     "Burger": "برگر",
     "Combo Offers": "کمبو آفر",
+    "Today's Offers": "آج کی آفرز",
     "Pizzas": "پیزا",
     "Special Pizzas": "خاص پیزا",
     "Cold Drinks": "ٹھنڈے مشروبات",
@@ -1400,16 +1401,6 @@
       "description": "",
       "variation": ""
     },
-    "paneer-burger": {
-      "name": "پنیر برگر",
-      "description": "",
-      "variation": ""
-    },
-    "paneer-burger-1-1": {
-      "name": "پنیر برگر 1+1",
-      "description": "",
-      "variation": ""
-    },
     "monster": {
       "name": "مانسٹر",
       "description": "",
@@ -1754,6 +1745,19 @@
       "name": "اسپائسی چکن پیزا1 چکن پاپ کارن1 فرائز2 تربوز2",
       "description": "15 اگست کی خصوصی آفر۔",
       "variation": ""
+    },
+    "crispy-fried-strips": {
+      "name": "کرسپی فرائیڈ اسٹرپس",
+      "description": "فرائیڈ اسٹرپس"
+    },
+    "scoop-ice-cream-chocolate": {
+      "variation": "چاکلیٹ"
+    },
+    "scoop-ice-cream-vanilla": {
+      "variation": "ونیلا"
+    },
+    "scoop-ice-cream-black-current": {
+      "variation": "بلیک کرنٹ"
     }
   }
 }

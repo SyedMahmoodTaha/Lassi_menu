@@ -1,0 +1,1763 @@
+{
+  "categories": {
+    "Ice Creams": "ಐಸ್ ಕ್ರೀಮ್‌ಗಳು",
+    "Nuttellas": "ನುಟೆಲ್ಲಾ ವಿಶೇಷಗಳು",
+    "Mocktails": "ಮಾಕ್‌ಟೇಲ್‌ಗಳು",
+    "Cold Coffees": "ತಂಪು ಕಾಫಿಗಳು",
+    "Specials": "ವಿಶೇಷಗಳು",
+    "Fresh Juice": "ತಾಜಾ ಹಣ್ಣಿನ ರಸಗಳು",
+    "Lime Juices": "ನಿಂಬೆ ಪಾನೀಯಗಳು",
+    "Lassis": "ಲಸ್ಸಿಗಳು",
+    "Faloodas": "ಫಲೂದಾಗಳು",
+    "Sodas": "ಸೋಡಾಗಳು",
+    "Mojitos": "ಮೊಹಿಟೊಗಳು",
+    "Kulfis": "ಕುಲ್ಫಿಗಳು",
+    "Protein": "ಪ್ರೋಟೀನ್ ಪಾನೀಯಗಳು",
+    "Smoothies": "ಸ್ಮೂದಿಗಳು",
+    "Snacks": "ತಿಂಡಿಗಳು",
+    "Sandwichs": "ಸ್ಯಾಂಡ್‌ವಿಚ್‌ಗಳು",
+    "Burger": "ಬರ್ಗರ್‌ಗಳು",
+    "Combo Offers": "ಕಾಂಬೊ ಆಫರ್‌ಗಳು",
+    "Today's Offers": "ಇಂದಿನ ಆಫರ್‌ಗಳು",
+    "Pizzas": "ಪಿಜ್ಜಾಗಳು",
+    "Special Pizzas": "ವಿಶೇಷ ಪಿಜ್ಜಾಗಳು",
+    "Cold Drinks": "ತಂಪು ಪಾನೀಯಗಳು",
+    "Rolls": "ರೋಲ್‌ಗಳು",
+    "Fried Chicken": "ಫ್ರೈಡ್ ಚಿಕನ್"
+  },
+  "items": {
+    "scoop-ice-cream": {
+      "name": "ಸ್ಕೂಪ್ ಐಸ್ ಕ್ರೀಮ್",
+      "description": "ಸ್ಕೂಪ್ ಐಸ್ ಕ್ರೀಮ್ ಸಾಂಪ್ರದಾಯಿಕ ಸಿಹಿತಿಂಡಿ.",
+      "variation": ""
+    },
+    "fruit-salad-with-ice-cream": {
+      "name": "ಹಣ್ಣಿನ ಸಲಾಡ್ ಜೊತೆ ಐಸ್ ಕ್ರೀಮ್",
+      "description": "ಹಣ್ಣಿನ ಸಲಾಡ್ ಜೊತೆ ಐಸ್ ಕ್ರೀಮ್ ತಾಜಾತನ ನೀಡುವ ಮತ್ತು ತಾಜಾ ಸಿಹಿತಿಂಡಿ.",
+      "variation": ""
+    },
+    "cookies-with-cream": {
+      "name": "ಕುಕೀಸ್ ಜೊತೆ ಕ್ರೀಮ್",
+      "description": "ಕುಕೀಸ್ ಜೊತೆ ಕ್ರೀಮ್ ಸಮೃದ್ಧ ಮತ್ತು ರುಚಿಕರವಾದ ಸಿಹಿತಿಂಡಿ.",
+      "variation": ""
+    },
+    "mexican-brownie": {
+      "name": "ಮೆಕ್ಸಿಕನ್ ಬ್ರೌನಿ",
+      "description": "ಮೆಕ್ಸಿಕನ್ ಬ್ರೌನಿ ಸಮೃದ್ಧ ಮತ್ತು ರುಚಿಕರವಾದ ಸಿಹಿತಿಂಡಿ.",
+      "variation": ""
+    },
+    "chocolate-fudge": {
+      "name": "ಚಾಕೊಲೇಟ್ ಫಡ್ಜ್",
+      "description": "ಚಾಕೊಲೇಟ್ ಫಡ್ಜ್ ಸಮೃದ್ಧ ರುಚಿಯ ಸಿಹಿತಿಂಡಿ.",
+      "variation": ""
+    },
+    "butter-scotch-fudge": {
+      "name": "ಬಟರ್ ಸ್ಕಾಚ್ ಫಡ್ಜ್",
+      "description": "ಬಟರ್ ಸ್ಕಾಚ್ ಫಡ್ಜ್ ಕೆನೆಭರಿತ ಮತ್ತು ಸಿಹಿಯಾದ ಸಿಹಿತಿಂಡಿ.",
+      "variation": ""
+    },
+    "death-by-chocolate": {
+      "name": "ಡೆತ್ ಬೈ ಚಾಕೊಲೇಟ್",
+      "description": "ಡೆತ್ ಬೈ ಚಾಕೊಲೇಟ್ ಸಮೃದ್ಧ ಸಿಹಿತಿಂಡಿ.",
+      "variation": ""
+    },
+    "lychee-with-ice-cream": {
+      "name": "ಲಿಚಿ ಜೊತೆ ಐಸ್ ಕ್ರೀಮ್",
+      "description": "ಲಿಚಿ ಜೊತೆ ಐಸ್ ಕ್ರೀಮ್ ತಾಜಾತನ ನೀಡುವ ಮತ್ತು ತಾಜಾ ಸಿಹಿತಿಂಡಿ.",
+      "variation": ""
+    },
+    "gudbud": {
+      "name": "ಗುಡ್‌ಬಡ್",
+      "description": "ಗುಡ್‌ಬಡ್ ರುಚಿಕರವಾದ ಸಿಹಿತಿಂಡಿ.",
+      "variation": ""
+    },
+    "sunday-funday": {
+      "name": "ಸಂಡೇ ಫನ್‌ಡೇ",
+      "description": "ಸಂಡೇ ಫನ್‌ಡೇ ರುಚಿಕರವಾದ ಸಿಹಿತಿಂಡಿ.",
+      "variation": ""
+    },
+    "all-mix-ice-cream": {
+      "name": "ಎಲ್ಲಾ ಮಿಶ್ರಣ ಐಸ್ ಕ್ರೀಮ್",
+      "description": "ಎಲ್ಲಾ ಮಿಶ್ರಣ ಐಸ್ ಕ್ರೀಮ್ ರುಚಿಕರವಾದ ಸಿಹಿತಿಂಡಿ.",
+      "variation": ""
+    },
+    "dry-fruit-sundae": {
+      "name": "ಒಣ ಹಣ್ಣು ಸಂಡೇ",
+      "description": "ಒಣ ಹಣ್ಣು ಸಂಡೇ ಸಾಂಪ್ರದಾಯಿಕ ಸಿಹಿತಿಂಡಿ.",
+      "variation": ""
+    },
+    "sizzling-brownie-hot-chocolate": {
+      "name": "ಸಿಜ್ಲಿಂಗ್ ಬ್ರೌನಿ - ಬಿಸಿ ಚಾಕೊಲೇಟ್",
+      "description": "ಸಿಜ್ಲಿಂಗ್ ಬ್ರೌನಿ - ಬಿಸಿ ಚಾಕೊಲೇಟ್ ಬಿಸಿಯಾದ ಸಿಹಿತಿಂಡಿ.",
+      "variation": ""
+    },
+    "nutella-fudge": {
+      "name": "ನುಟೆಲ್ಲಾ ಫಡ್ಜ್",
+      "description": "ನುಟೆಲ್ಲಾ ಫಡ್ಜ್ ಸಮೃದ್ಧ ಮತ್ತು ಕೆನೆಭರಿತ ಸಿಹಿತಿಂಡಿ.",
+      "variation": ""
+    },
+    "nutella-brownie": {
+      "name": "ನುಟೆಲ್ಲಾ ಬ್ರೌನಿ",
+      "description": "ನುಟೆಲ್ಲಾ ಬ್ರೌನಿ ರುಚಿಕರವಾದ ಸಿಹಿತಿಂಡಿ.",
+      "variation": ""
+    },
+    "nutella-lychee": {
+      "name": "ನುಟೆಲ್ಲಾ ಲಿಚಿ",
+      "description": "ನುಟೆಲ್ಲಾ ಲಿಚಿ ರುಚಿಕರವಾದ ಸಿಹಿತಿಂಡಿ.",
+      "variation": ""
+    },
+    "nutella-butterscotch": {
+      "name": "ನುಟೆಲ್ಲಾ ಬಟರ್‌ಸ್ಕಾಚ್",
+      "description": "ನುಟೆಲ್ಲಾ ಬಟರ್‌ಸ್ಕಾಚ್ ರುಚಿಕರವಾದ ಸಿಹಿತಿಂಡಿ.",
+      "variation": ""
+    },
+    "nutella-chocolate": {
+      "name": "ನುಟೆಲ್ಲಾ ಚಾಕೊಲೇಟ್",
+      "description": "ನುಟೆಲ್ಲಾ ಚಾಕೊಲೇಟ್ ರುಚಿಕರವಾದ ಸಿಹಿತಿಂಡಿ.",
+      "variation": ""
+    },
+    "nutella-cookies": {
+      "name": "ನುಟೆಲ್ಲಾ ಕುಕೀಸ್",
+      "description": "ನುಟೆಲ್ಲಾ ಕುಕೀಸ್ ರುಚಿಕರವಾದ ಸಿಹಿತಿಂಡಿ.",
+      "variation": ""
+    },
+    "nutella-oreo": {
+      "name": "ನುಟೆಲ್ಲಾ ಓರಿಯೋ",
+      "description": "ನುಟೆಲ್ಲಾ ಓರಿಯೋ ಸಿಹಿಯಾದ ಸಿಹಿತಿಂಡಿ.",
+      "variation": ""
+    },
+    "nutella-bourbon": {
+      "name": "ನುಟೆಲ್ಲಾ ಬರ್ಬನ್",
+      "description": "ನುಟೆಲ್ಲಾ ಬರ್ಬನ್ ರುಚಿಕರವಾದ ಸಿಹಿತಿಂಡಿ.",
+      "variation": ""
+    },
+    "banana-milkshake": {
+      "name": "ಬಾಳೆಹಣ್ಣು ಮಿಲ್ಕ್‌ಶೇಕ್",
+      "description": "ಬಾಳೆಹಣ್ಣು ಮಿಲ್ಕ್‌ಶೇಕ್ ರುಚಿಯ ತಾಜಾತನ ನೀಡುವ ಮತ್ತು ತಾಜಾ ತಂಪು ಪಾನೀಯ.",
+      "variation": ""
+    },
+    "chickoo-sapota": {
+      "name": "ಚಿಕ್ಕು / ಸಪೋಟಾ",
+      "description": "ಚಿಕ್ಕು / ಸಪೋಟಾ ರುಚಿಯ ಸಿಹಿಯಾದ ತಂಪು ಪಾನೀಯ.",
+      "variation": ""
+    },
+    "sapota": {
+      "name": "ಸಪೋಟಾ",
+      "description": "ಸಪೋಟಾ ರುಚಿಯ ಸಿಹಿಯಾದ ತಂಪು ಪಾನೀಯ.",
+      "variation": ""
+    },
+    "musk-melon": {
+      "name": "ಮಸ್ಕ್ ಕಲ್ಲಂಗಡಿ",
+      "description": "ಮಸ್ಕ್ ಕಲ್ಲಂಗಡಿ ರುಚಿಯ ತಾಜಾತನ ನೀಡುವ ಮತ್ತು ತಂಪಾದ ತಂಪು ಪಾನೀಯ.",
+      "variation": ""
+    },
+    "anar": {
+      "name": "ದಾಳಿಂಬೆ",
+      "description": "ದಾಳಿಂಬೆ ರುಚಿಯ ರುಚಿಕರವಾದ ತಂಪು ಪಾನೀಯ.",
+      "variation": ""
+    },
+    "apple-shake": {
+      "name": "ಸೇಬು ಶೇಕ್",
+      "description": "ಸೇಬು ಶೇಕ್ ರುಚಿಯ ರುಚಿಕರವಾದ ತಂಪು ಪಾನೀಯ.",
+      "variation": ""
+    },
+    "avocado": {
+      "name": "ಅವಕಾಡೊ",
+      "description": "ಅವಕಾಡೊ ರುಚಿಯ ಕೆನೆಭರಿತ ತಂಪು ಪಾನೀಯ.",
+      "variation": ""
+    },
+    "butter-fruit": {
+      "name": "ಬಟರ್ ಹಣ್ಣು",
+      "description": "ಬಟರ್ ಹಣ್ಣು ರುಚಿಯ ಕೆನೆಭರಿತ ತಂಪು ಪಾನೀಯ.",
+      "variation": ""
+    },
+    "mango-avocado": {
+      "name": "ಮಾವು ಅವಕಾಡೊ",
+      "description": "ಮಾವು ಅವಕಾಡೊ ರುಚಿಯ ಕೆನೆಭರಿತ ತಂಪು ಪಾನೀಯ.",
+      "variation": ""
+    },
+    "strawberry-avocado": {
+      "name": "ಸ್ಟ್ರಾಬೆರಿ ಅವಕಾಡೊ",
+      "description": "ಸ್ಟ್ರಾಬೆರಿ ಅವಕಾಡೊ ರುಚಿಯ ಕೆನೆಭರಿತ ಮತ್ತು ಸಿಹಿಯಾದ ತಂಪು ಪಾನೀಯ.",
+      "variation": ""
+    },
+    "frozen-bourbon": {
+      "name": "ಫ್ರೋಜನ್ ಬರ್ಬನ್",
+      "description": "ಫ್ರೋಜನ್ ಬರ್ಬನ್ ರುಚಿಯ ತಾಜಾತನ ನೀಡುವ ಮತ್ತು ತಂಪಾದ ತಂಪು ಪಾನೀಯ.",
+      "variation": ""
+    },
+    "hopschotch-butterscotch": {
+      "name": "ಹಾಪ್‌ಸ್ಕಾಚ್ ಬಟರ್‌ಸ್ಕಾಚ್",
+      "description": "ಹಾಪ್‌ಸ್ಕಾಚ್ ಬಟರ್‌ಸ್ಕಾಚ್ ರುಚಿಯ ಸಿಹಿಯಾದ ತಂಪು ಪಾನೀಯ.",
+      "variation": ""
+    },
+    "blue-berry-dryfruit": {
+      "name": "ನೀಲಿ ಬೆರಿ ಒಣಹಣ್ಣು",
+      "description": "ನೀಲಿ ಬೆರಿ ಒಣಹಣ್ಣು ರುಚಿಯ ರುಚಿಕರವಾದ ತಂಪು ಪಾನೀಯ.",
+      "variation": ""
+    },
+    "blue-berry-lychee": {
+      "name": "ನೀಲಿ ಬೆರಿ ಲಿಚಿ",
+      "description": "ನೀಲಿ ಬೆರಿ ಲಿಚಿ ರುಚಿಯ ಸಿಹಿಯಾದ ಮತ್ತು ಹುಳಿ-ಸಿಹಿಯಾದ ತಂಪು ಪಾನೀಯ.",
+      "variation": ""
+    },
+    "lychee-lychee": {
+      "name": "ಲಿಚಿ & ಲಿಚಿ",
+      "description": "ಲಿಚಿ & ಲಿಚಿ ರುಚಿಯ ತಾಜಾತನ ನೀಡುವ ಮತ್ತು ತಾಜಾ ತಂಪು ಪಾನೀಯ.",
+      "variation": ""
+    },
+    "lychee-mango": {
+      "name": "ಲಿಚಿ & ಮಾವು",
+      "description": "ಲಿಚಿ & ಮಾವು ರುಚಿಯ ಸಿಹಿಯಾದ ತಂಪು ಪಾನೀಯ.",
+      "variation": ""
+    },
+    "berry-blue-berry-shake": {
+      "name": "ಬೆರಿ ನೀಲಿ ಬೆರಿ ಶೇಕ್",
+      "description": "ಬೆರಿ ನೀಲಿ ಬೆರಿ ಶೇಕ್ ರುಚಿಯ ಸಿಹಿಯಾದ ತಂಪು ಪಾನೀಯ.",
+      "variation": ""
+    },
+    "nutella-shake": {
+      "name": "ನುಟೆಲ್ಲಾ ಶೇಕ್",
+      "description": "ನುಟೆಲ್ಲಾ ಶೇಕ್ ರುಚಿಯ ಸಮೃದ್ಧ ಮತ್ತು ಕೆನೆಭರಿತ ತಂಪು ಪಾನೀಯ.",
+      "variation": ""
+    },
+    "hard-rock-coffee": {
+      "name": "ಹಾರ್ಡ್ ರೊ ಕೊಫ್ಫೆಎ",
+      "description": "ಹಾರ್ಡ್ ರೊ ಕೊಫ್ಫೆಎ ಗಾಢ ಕಾಫಿ ರುಚಿಯ ಚೈತನ್ಯ ತುಂಬುವ ತಂಪು ಕಾಫಿ.",
+      "variation": ""
+    },
+    "coffee-on-the-rocks": {
+      "name": "ಕೊಫ್ಫೆಎ ಒನ್ ಎ ರೊಸ್",
+      "description": "ಕೊಫ್ಫೆಎ ಒನ್ ಎ ರೊಸ್ ಗಾಢ ಕಾಫಿ ರುಚಿಯ ಸಾಂಪ್ರದಾಯಿಕ ತಂಪು ಕಾಫಿ.",
+      "variation": ""
+    },
+    "swedish-house-mafia": {
+      "name": "ಸ್ವೆಡಿ ಹೊಉಸೆ ಮಾಫಿಅ",
+      "description": "ಸ್ವೆಡಿ ಹೊಉಸೆ ಮಾಫಿಅ ಗಾಢ ಕಾಫಿ ರುಚಿಯ ರುಚಿಕರವಾದ ತಂಪು ಕಾಫಿ.",
+      "variation": ""
+    },
+    "mud-coffee": {
+      "name": "ಮಡ್ ಕೊಫ್ಫೆಎ",
+      "description": "ಮಡ್ ಕೊಫ್ಫೆಎ ಗಾಢ ಕಾಫಿ ರುಚಿಯ ಸಮೃದ್ಧ ತಂಪು ಕಾಫಿ.",
+      "variation": ""
+    },
+    "ferrerro-coffee": {
+      "name": "ಫೆರ್ರೆರ್ರೊ ಕೊಫ್ಫೆಎ",
+      "description": "ಫೆರ್ರೆರ್ರೊ ಕೊಫ್ಫೆಎ ಗಾಢ ಕಾಫಿ ರುಚಿಯ ರುಚಿಕರವಾದ ತಂಪು ಕಾಫಿ.",
+      "variation": ""
+    },
+    "belgium-coffee": {
+      "name": "ಬೆಲ್ಗಿಉಮ್ ಕೊಫ್ಫೆಎ",
+      "description": "ಬೆಲ್ಗಿಉಮ್ ಕೊಫ್ಫೆಎ ಗಾಢ ಕಾಫಿ ರುಚಿಯ ರುಚಿಕರವಾದ ತಂಪು ಕಾಫಿ.",
+      "variation": ""
+    },
+    "fruit-overload": {
+      "name": "ಹಣ್ಣು ಒವೆರ್ಲೊಅಡ್",
+      "description": "ಹಣ್ಣು ಒವೆರ್ಲೊಅಡ್ ತಾಜಾ ಸಿಹಿತಿಂಡಿ.",
+      "variation": ""
+    },
+    "boat-sundae": {
+      "name": "ಬೊಅಟ್ ಸಂಡೇ",
+      "description": "ಬೊಅಟ್ ಸಂಡೇ ಸಾಂಪ್ರದಾಯಿಕ ಸಿಹಿತಿಂಡಿ.",
+      "variation": ""
+    },
+    "banana-split": {
+      "name": "ಬಾಳೆಹಣ್ಣು ಸ್ಪ್ಲಿಟ್",
+      "description": "ಬಾಳೆಹಣ್ಣು ಸ್ಪ್ಲಿಟ್ ಸಾಂಪ್ರದಾಯಿಕ ಮತ್ತು ಸಿಹಿಯಾದ ಸಿಹಿತಿಂಡಿ.",
+      "variation": ""
+    },
+    "banana-bonkers": {
+      "name": "ಬಾಳೆಹಣ್ಣು ಬೊನ್ಕೆರ್ಸ್",
+      "description": "ಬಾಳೆಹಣ್ಣು ಬೊನ್ಕೆರ್ಸ್ ರುಚಿಯ ತಾಜಾತನ ನೀಡುವ ಮತ್ತು ಕೆನೆಭರಿತ ತಂಪು ಪಾನೀಯ.",
+      "variation": ""
+    },
+    "belgian-chocolate": {
+      "name": "ಬೆಲ್ಗಿಅನ್ ಚಾಕೊಲೇಟ್",
+      "description": "ಬೆಲ್ಗಿಅನ್ ಚಾಕೊಲೇಟ್ ರುಚಿಯ ಸಮೃದ್ಧ ಮತ್ತು ಸಮೃದ್ಧ ರುಚಿಯ ತಂಪು ಪಾನೀಯ.",
+      "variation": ""
+    },
+    "mango-alphonso": {
+      "name": "ಮಾವು ಅಲ್ಒನ್ಸೊ",
+      "description": "ಮಾವು ಅಲ್ಒನ್ಸೊ ರುಚಿಯ ಸಿಹಿಯಾದ ತಂಪು ಪಾನೀಯ.",
+      "variation": ""
+    },
+    "very-bery-strawberry": {
+      "name": "ತುಂಬಾ ಬೆರಿ ಸ್ಟ್ರಾಬೆರಿ",
+      "description": "ತುಂಬಾ ಬೆರಿ ಸ್ಟ್ರಾಬೆರಿ ರುಚಿಯ ಸಿಹಿಯಾದ ಮತ್ತು ತಾಜಾ ತಂಪು ಪಾನೀಯ.",
+      "variation": ""
+    },
+    "ferraro-automatic": {
+      "name": "ಫೆರಾರೊ ಆಟೊಮ್ಯಾಟಿಕ್",
+      "description": "ಫೆರಾರೊ ಆಟೊಮ್ಯಾಟಿಕ್ ರುಚಿಯ ಸಾಂಪ್ರದಾಯಿಕ ತಂಪು ಪಾನೀಯ.",
+      "variation": ""
+    },
+    "green-mojito": {
+      "name": "ಹಸಿರು ಮೊಹಿಟೊ",
+      "description": "ಹಸಿರು ಮೊಹಿಟೊ ರುಚಿಯ ತಾಜಾತನ ನೀಡುವ ಮತ್ತು ಸಮೃದ್ಧ ತಂಪು ಪಾನೀಯ.",
+      "variation": ""
+    },
+    "kesar-pista-shake": {
+      "name": "ಕೇಸರಿ ಪಿಸ್ತಾ ಶೇಕ್",
+      "description": "ಕೇಸರಿ ಪಿಸ್ತಾ ಶೇಕ್ ರುಚಿಯ ತಾಜಾತನ ನೀಡುವ ಮತ್ತು ಸಮೃದ್ಧ ತಂಪು ಪಾನೀಯ.",
+      "variation": ""
+    },
+    "tropical-mixfruit": {
+      "name": "ಉಷ್ಣವಲಯದ ಮಿಶ್ರ ಹಣ್ಣು",
+      "description": "ಉಷ್ಣವಲಯದ ಮಿಶ್ರ ಹಣ್ಣು ರುಚಿಯ ಸಿಹಿಯಾದ ಮತ್ತು ಹುಳಿ-ಸಿಹಿಯಾದ ತಂಪು ಪಾನೀಯ.",
+      "variation": ""
+    },
+    "vanilla-shake": {
+      "name": "ವೆನಿಲ್ಲಾ ಶೇಕ್",
+      "description": "ವೆನಿಲ್ಲಾ ಶೇಕ್ ರುಚಿಯ ಸಾಂಪ್ರದಾಯಿಕ ಮತ್ತು ಸಿಹಿಯಾದ ತಂಪು ಪಾನೀಯ.",
+      "variation": ""
+    },
+    "body-cooler": {
+      "name": "ಬಾಡಿ ಕೂಲರ್",
+      "description": "ಬಾಡಿ ಕೂಲರ್ ರುಚಿಯ ತಂಪಾದ ಮತ್ತು ತಾಜಾ ತಂಪು ಪಾನೀಯ.",
+      "variation": ""
+    },
+    "mango-strawberry": {
+      "name": "ಮಾವು ಸ್ಟ್ರಾಬೆರಿ",
+      "description": "ಮಾವು ಸ್ಟ್ರಾಬೆರಿ ರುಚಿಯ ಸಮೃದ್ಧ ಮತ್ತು ಸಿಹಿಯಾದ ತಂಪು ಪಾನೀಯ.",
+      "variation": ""
+    },
+    "belgian-chips": {
+      "name": "ಬೆಲ್ಗಿಅನ್ ಚಿಪ್ಸ್",
+      "description": "ಬೆಲ್ಗಿಅನ್ ಚಿಪ್ಸ್ ರುಚಿಯ ರುಚಿಕರವಾದ ತಂಪು ಪಾನೀಯ.",
+      "variation": ""
+    },
+    "brownie-shake": {
+      "name": "ಬ್ರೌನಿ ಶೇಕ್",
+      "description": "ಬ್ರೌನಿ ಶೇಕ್ ರುಚಿಯ ಸಮೃದ್ಧ ಮತ್ತು ಕೆನೆಭರಿತ ತಂಪು ಪಾನೀಯ.",
+      "variation": ""
+    },
+    "oreo-shake": {
+      "name": "ಓರಿಯೋ ಶೇಕ್",
+      "description": "ಓರಿಯೋ ಶೇಕ್ ರುಚಿಯ ಕೆನೆಭರಿತ ಮತ್ತು ರುಚಿಕರವಾದ ತಂಪು ಪಾನೀಯ.",
+      "variation": ""
+    },
+    "strawberry-with-ice": {
+      "name": "ಸ್ಟ್ರಾಬೆರಿ ಜೊತೆ ಐಸ್",
+      "description": "ಸ್ಟ್ರಾಬೆರಿ ಜೊತೆ ಐಸ್ ರುಚಿಯ ತಾಜಾತನ ನೀಡುವ ಮತ್ತು ತಂಪಾದ ತಂಪು ಪಾನೀಯ.",
+      "variation": ""
+    },
+    "tender-coconut": {
+      "name": "ಎಳನೀರು ತೆಂಗಿನಕಾಯಿ",
+      "description": "ಎಳನೀರು ತೆಂಗಿನಕಾಯಿ ರುಚಿಯ ತಾಜಾತನ ನೀಡುವ ಮತ್ತು ತಾಜಾ ತಂಪು ಪಾನೀಯ.",
+      "variation": ""
+    },
+    "sharjah": {
+      "name": "ಶಾರ್ಜಾ",
+      "description": "ಶಾರ್ಜಾ ರುಚಿಯ ತಾಜಾತನ ನೀಡುವ ಮತ್ತು ತಾಜಾ ತಂಪು ಪಾನೀಯ.",
+      "variation": ""
+    },
+    "dry-fruit-shake": {
+      "name": "ಒಣ ಹಣ್ಣು ಶೇಕ್",
+      "description": "ಒಣ ಹಣ್ಣು ಶೇಕ್ ರುಚಿಯ ಸಮೃದ್ಧ ಮತ್ತು ಪೌಷ್ಟಿಕ ತಂಪು ಪಾನೀಯ.",
+      "variation": ""
+    },
+    "mississippi-mud": {
+      "name": "ಮಿಸಿಸಿಪ್ಪಿ ಮಡ್",
+      "description": "ಮಿಸಿಸಿಪ್ಪಿ ಮಡ್ ರುಚಿಯ ಸಾಂಪ್ರದಾಯಿಕ ಮತ್ತು ಸಮೃದ್ಧ ತಂಪು ಪಾನೀಯ.",
+      "variation": ""
+    },
+    "oreo-mud": {
+      "name": "ಓರಿಯೋ ಮಡ್",
+      "description": "ಓರಿಯೋ ಮಡ್ ರುಚಿಯ ಸಮೃದ್ಧ ತಂಪು ಪಾನೀಯ.",
+      "variation": ""
+    },
+    "kitkat-mud": {
+      "name": "ಕಿಟ್‌ಕ್ಯಾಟ್ ಮಡ್",
+      "description": "ಕಿಟ್‌ಕ್ಯಾಟ್ ಮಡ್ ರುಚಿಯ ಸಮೃದ್ಧ ತಂಪು ಪಾನೀಯ.",
+      "variation": ""
+    },
+    "choco-more-chocolate": {
+      "name": "ಚಾಕೊ ಹೆಚ್ಚು ಚಾಕೊಲೇಟ್",
+      "description": "ಚಾಕೊ ಹೆಚ್ಚು ಚಾಕೊಲೇಟ್ ರುಚಿಯ ಸಮೃದ್ಧ ತಂಪು ಪಾನೀಯ.",
+      "variation": ""
+    },
+    "black-current-shake": {
+      "name": "ಕಪ್ಪು ಕರಂಟ್ ಶೇಕ್",
+      "description": "ಕಪ್ಪು ಕರಂಟ್ ಶೇಕ್ ರುಚಿಯ ಸಿಹಿಯಾದ ಮತ್ತು ಹುಳಿ-ಸಿಹಿಯಾದ ತಂಪು ಪಾನೀಯ.",
+      "variation": ""
+    },
+    "pineapple-juice": {
+      "name": "ಅನಾನಸ್ ರಸ",
+      "description": "ಅನಾನಸ್ ರಸ ತಾಜಾ ಹಣ್ಣುಗಳಿಂದ ತಯಾರಿಸಿದ ತಾಜಾತನ ನೀಡುವ ಮತ್ತು ಹುಳಿ-ಸಿಹಿಯಾದ ರಸ.",
+      "variation": ""
+    },
+    "water-melon-juice": {
+      "name": "ನೀರು ಕಲ್ಲಂಗಡಿ ರಸ",
+      "description": "ನೀರು ಕಲ್ಲಂಗಡಿ ರಸ ತಾಜಾ ಹಣ್ಣುಗಳಿಂದ ತಯಾರಿಸಿದ ಸಿಹಿಯಾದ ಮತ್ತು ತಾಜಾ ರಸ.",
+      "variation": ""
+    },
+    "mosambi-juice": {
+      "name": "ಮೋಸಂಬಿ ರಸ",
+      "description": "ಮೋಸಂಬಿ ರಸ ತಾಜಾ ಹಣ್ಣುಗಳಿಂದ ತಯಾರಿಸಿದ ಸಿಹಿಯಾದ ಮತ್ತು ತಾಜಾ ರಸ.",
+      "variation": ""
+    },
+    "musk-melon-juice": {
+      "name": "ಮಸ್ಕ್ ಕಲ್ಲಂಗಡಿ ರಸ",
+      "description": "ಮಸ್ಕ್ ಕಲ್ಲಂಗಡಿ ರಸ ತಾಜಾ ಹಣ್ಣುಗಳಿಂದ ತಯಾರಿಸಿದ ಸಿಹಿಯಾದ ಮತ್ತು ತಾಜಾ ರಸ.",
+      "variation": ""
+    },
+    "fresh-lime-juice": {
+      "name": "ತಾಜಾ ನಿಂಬೆ ರಸ",
+      "description": "ತಾಜಾ ನಿಂಬೆ ರಸ ತಾಜಾ ಹಣ್ಣುಗಳಿಂದ ತಯಾರಿಸಿದ ಸಾಂಪ್ರದಾಯಿಕ ಮತ್ತು ಚುರುಕು ಹುಳಿರುಚಿಯ ರಸ.",
+      "variation": ""
+    },
+    "jaljeera-lime-juice": {
+      "name": "ಜೀರಿಗೆ ಮಸಾಲೆ ನಿಂಬೆ ರಸ",
+      "description": "ಜೀರಿಗೆ ಮಸಾಲೆ ನಿಂಬೆ ರಸ ತಾಜಾ ಹಣ್ಣುಗಳಿಂದ ತಯಾರಿಸಿದ ಸಾಂಪ್ರದಾಯಿಕ ಮತ್ತು ಖಾರವಾದ ರಸ.",
+      "variation": ""
+    },
+    "ginger-lime-juice": {
+      "name": "ಶುಂಠಿ ನಿಂಬೆ ರಸ",
+      "description": "ಶುಂಠಿ ನಿಂಬೆ ರಸ ತಾಜಾ ಹಣ್ಣುಗಳಿಂದ ತಯಾರಿಸಿದ ತಾಜಾತನ ನೀಡುವ ಮತ್ತು ಖಾರವಾದ ರಸ.",
+      "variation": ""
+    },
+    "morocan-mint-lime-juice": {
+      "name": "ಮೊರೊಕ್ಕನ್ ಪುದೀನಾ ನಿಂಬೆ ರಸ",
+      "description": "ಮೊರೊಕ್ಕನ್ ಪುದೀನಾ ನಿಂಬೆ ರಸ ತಾಜಾ ಹಣ್ಣುಗಳಿಂದ ತಯಾರಿಸಿದ ತಂಪಾದ ಮತ್ತು ಚೈತನ್ಯ ತುಂಬುವ ರಸ.",
+      "variation": ""
+    },
+    "sweet-lassi": {
+      "name": "ಸಿಹಿ ಲಸ್ಸಿ",
+      "description": "ಸಿಹಿ ಲಸ್ಸಿ ಸಾಂಪ್ರದಾಯಿಕ ಮತ್ತು ಕೆನೆಭರಿತ ಮೊಸರು ಪಾನೀಯ.",
+      "variation": ""
+    },
+    "banana-lassi": {
+      "name": "ಬಾಳೆಹಣ್ಣು ಲಸ್ಸಿ",
+      "description": "ಬಾಳೆಹಣ್ಣು ಲಸ್ಸಿ ಕೆನೆಭರಿತ ಮತ್ತು ಪೌಷ್ಟಿಕ ಮೊಸರು ಪಾನೀಯ.",
+      "variation": ""
+    },
+    "mango-lassi": {
+      "name": "ಮಾವು ಲಸ್ಸಿ",
+      "description": "ಮಾವು ಲಸ್ಸಿ ಸಮೃದ್ಧ ಮತ್ತು ಸಿಹಿಯಾದ ಮೊಸರು ಪಾನೀಯ.",
+      "variation": ""
+    },
+    "fruit-lassi": {
+      "name": "ಹಣ್ಣು ಲಸ್ಸಿ",
+      "description": "ಹಣ್ಣು ಲಸ್ಸಿ ತಾಜಾತನ ನೀಡುವ ಮತ್ತು ತಾಜಾ ಮೊಸರು ಪಾನೀಯ.",
+      "variation": ""
+    },
+    "strawberry-lassi": {
+      "name": "ಸ್ಟ್ರಾಬೆರಿ ಲಸ್ಸಿ",
+      "description": "ಸ್ಟ್ರಾಬೆರಿ ಲಸ್ಸಿ ಕೆನೆಭರಿತ ಮತ್ತು ಸಿಹಿಯಾದ ಮೊಸರು ಪಾನೀಯ.",
+      "variation": ""
+    },
+    "chocolate-lassi": {
+      "name": "ಚಾಕೊಲೇಟ್ ಲಸ್ಸಿ",
+      "description": "ಚಾಕೊಲೇಟ್ ಲಸ್ಸಿ ಸಮೃದ್ಧ ಮೊಸರು ಪಾನೀಯ.",
+      "variation": ""
+    },
+    "saffron-lassi": {
+      "name": "ಕೇಸರಿ ಲಸ್ಸಿ",
+      "description": "ಕೇಸರಿ ಲಸ್ಸಿ ರುಚಿಕರವಾದ ಮೊಸರು ಪಾನೀಯ.",
+      "variation": ""
+    },
+    "dry-fruit-lassi": {
+      "name": "ಒಣ ಹಣ್ಣು ಲಸ್ಸಿ",
+      "description": "ಒಣ ಹಣ್ಣು ಲಸ್ಸಿ ಸಮೃದ್ಧ ಮತ್ತು ಪೌಷ್ಟಿಕ ಮೊಸರು ಪಾನೀಯ.",
+      "variation": ""
+    },
+    "shahi-lassi": {
+      "name": "ಶಾಹಿ ಲಸ್ಸಿ",
+      "description": "ಶಾಹಿ ಲಸ್ಸಿ ಸಮೃದ್ಧ ಮತ್ತು ಸಮೃದ್ಧ ರುಚಿಯ ಮೊಸರು ಪಾನೀಯ.",
+      "variation": ""
+    },
+    "cream-falooda": {
+      "name": "ಕ್ರೀಮ್ ಫಲೂದಾ",
+      "description": "ಕ್ರೀಮ್ ಫಲೂದಾ ನೂಡಲ್ಸ್ ಮತ್ತು ಸಬ್ಜಾ ಬೀಜಗಳಿರುವ ರುಚಿಕರವಾದ ಭಾರತೀಯ ಸಿಹಿ ಪಾನೀಯ.",
+      "variation": ""
+    },
+    "kesar-falooda": {
+      "name": "ಕೇಸರಿ ಫಲೂದಾ",
+      "description": "ಕೇಸರಿ ಫಲೂದಾ ರುಚಿಕರವಾದ ಮತ್ತು ಸುಗಂಧಭರಿತ ಭಾರತೀಯ ಸಿಹಿ ಪಾನೀಯ.",
+      "variation": ""
+    },
+    "sweet-lime-soda": {
+      "name": "ಸಿಹಿ ನಿಂಬೆ ಸೊಡಾ",
+      "description": "ಸಿಹಿ ನಿಂಬೆ ಸೊಡಾ ತಾಜಾತನ ನೀಡುವ ಮತ್ತು ಸಿಹಿಯಾದ ತಂಪು ಪಾನೀಯ.",
+      "variation": ""
+    },
+    "salt-lime-soda": {
+      "name": "ಉಪ್ಪು ನಿಂಬೆ ಸೊಡಾ",
+      "description": "ಉಪ್ಪು ನಿಂಬೆ ಸೊಡಾ ತಾಜಾತನ ನೀಡುವ ಮತ್ತು ಸಿಹಿಯಾದ ತಂಪು ಪಾನೀಯ.",
+      "variation": ""
+    },
+    "blue-lime-soda": {
+      "name": "ನೀಲಿ ನಿಂಬೆ ಸೊಡಾ",
+      "description": "ನೀಲಿ ನಿಂಬೆ ಸೊಡಾ ತಾಜಾತನ ನೀಡುವ ಮತ್ತು ತಾಜಾ ತಂಪು ಪಾನೀಯ.",
+      "variation": ""
+    },
+    "ginger-lime-soda": {
+      "name": "ಶುಂಠಿ ನಿಂಬೆ ಸೊಡಾ",
+      "description": "ಶುಂಠಿ ನಿಂಬೆ ಸೊಡಾ ಖಾರವಾದ ಮತ್ತು ಚುರುಕು ಹುಳಿರುಚಿಯ ತಂಪು ಪಾನೀಯ.",
+      "variation": ""
+    },
+    "masala-lime-soda": {
+      "name": "ಮಸಾಲಾ ನಿಂಬೆ ಸೊಡಾ",
+      "description": "ಮಸಾಲಾ ನಿಂಬೆ ಸೊಡಾ ಸಾಂಪ್ರದಾಯಿಕ ಮತ್ತು ಹುಳಿ-ಸಿಹಿಯಾದ ತಂಪು ಪಾನೀಯ.",
+      "variation": ""
+    },
+    "jaljeera-lime-soda": {
+      "name": "ಜೀರಿಗೆ ಮಸಾಲೆ ನಿಂಬೆ ಸೊಡಾ",
+      "description": "ಜೀರಿಗೆ ಮಸಾಲೆ ನಿಂಬೆ ಸೊಡಾ ತಾಜಾತನ ನೀಡುವ ಮತ್ತು ಹುಳಿ-ಸಿಹಿಯಾದ ತಂಪು ಪಾನೀಯ.",
+      "variation": ""
+    },
+    "berry-pepper-shot": {
+      "name": "ಬೆರಿ ಮೆಣಸು ಶಾಟ್",
+      "description": "ಬೆರಿ ಮೆಣಸು ಶಾಟ್ ಚುರುಕು ಹುಳಿರುಚಿಯ ತಂಪು ಪಾನೀಯ.",
+      "variation": ""
+    },
+    "blue-lime": {
+      "name": "ನೀಲಿ ನಿಂಬೆ",
+      "description": "ನೀಲಿ ನಿಂಬೆ ತಾಜಾತನ ನೀಡುವ ಮತ್ತು ಚುರುಕು ಹುಳಿರುಚಿಯ ತಂಪು ಪಾನೀಯ.",
+      "variation": ""
+    },
+    "red-lime": {
+      "name": "ರೆಡ್ ನಿಂಬೆ",
+      "description": "ರೆಡ್ ನಿಂಬೆ ತಾಜಾತನ ನೀಡುವ ಮತ್ತು ಹುಳಿ-ಸಿಹಿಯಾದ ತಂಪು ಪಾನೀಯ.",
+      "variation": ""
+    },
+    "purple-lime": {
+      "name": "ನೇರಳೆ ನಿಂಬೆ",
+      "description": "ನೇರಳೆ ನಿಂಬೆ ತಾಜಾತನ ನೀಡುವ ಮತ್ತು ಚುರುಕು ಹುಳಿರುಚಿಯ ತಂಪು ಪಾನೀಯ.",
+      "variation": ""
+    },
+    "blue-lime-mojito": {
+      "name": "ನೀಲಿ ನಿಂಬೆ ಮೊಹಿಟೊ",
+      "description": "ನೀಲಿ ನಿಂಬೆ ಮೊಹಿಟೊ ತಾಜಾತನ ನೀಡುವ ಮತ್ತು ತಂಪಾದ ತಂಪು ಪಾನೀಯ.",
+      "variation": ""
+    },
+    "blue-berry-mojito": {
+      "name": "ನೀಲಿ ಬೆರಿ ಮೊಹಿಟೊ",
+      "description": "ನೀಲಿ ಬೆರಿ ಮೊಹಿಟೊ ತಾಜಾತನ ನೀಡುವ ಮತ್ತು ಸಿಹಿಯಾದ ತಂಪು ಪಾನೀಯ.",
+      "variation": ""
+    },
+    "mint-lime-mojito": {
+      "name": "ಪುದೀನಾ ನಿಂಬೆ ಮೊಹಿಟೊ",
+      "description": "ಪುದೀನಾ ನಿಂಬೆ ಮೊಹಿಟೊ ಸಾಂಪ್ರದಾಯಿಕ ಮತ್ತು ಚುರುಕು ಹುಳಿರುಚಿಯ ತಂಪು ಪಾನೀಯ.",
+      "variation": ""
+    },
+    "pineapple-lime-mojito": {
+      "name": "ಅನಾನಸ್ ನಿಂಬೆ ಮೊಹಿಟೊ",
+      "description": "ಅನಾನಸ್ ನಿಂಬೆ ಮೊಹಿಟೊ ತಾಜಾತನ ನೀಡುವ ಮತ್ತು ಸಿಹಿಯಾದ ತಂಪು ಪಾನೀಯ.",
+      "variation": ""
+    },
+    "avocado-dry-fruits": {
+      "name": "ಅವಕಾಡೊ ಒಣ ಫ್ರುಇಟ್ಸ್",
+      "description": "ಅವಕಾಡೊ ಒಣ ಫ್ರುಇಟ್ಸ್ ಕೆನೆಭರಿತ ಮತ್ತು ಪೌಷ್ಟಿಕ ಸಿಹಿತಿಂಡಿ.",
+      "variation": ""
+    },
+    "chocolate-master-shake": {
+      "name": "ಚಾಕೊಲೇಟ್ ಮಾಸ್ಟರ್ ಶೇಕ್",
+      "description": "ಚಾಕೊಲೇಟ್ ಮಾಸ್ಟರ್ ಶೇಕ್ ಸಮೃದ್ಧ ಸಿಹಿತಿಂಡಿ.",
+      "variation": ""
+    },
+    "vanilla-master-shake": {
+      "name": "ವೆನಿಲ್ಲಾ ಮಾಸ್ಟರ್ ಶೇಕ್",
+      "description": "ವೆನಿಲ್ಲಾ ಮಾಸ್ಟರ್ ಶೇಕ್ ಸಾಂಪ್ರದಾಯಿಕ ಸಿಹಿತಿಂಡಿ.",
+      "variation": ""
+    },
+    "strawberry-master-shake": {
+      "name": "ಸ್ಟ್ರಾಬೆರಿ ಮಾಸ್ಟರ್ ಶೇಕ್",
+      "description": "ಸ್ಟ್ರಾಬೆರಿ ಮಾಸ್ಟರ್ ಶೇಕ್ ಸಿಹಿಯಾದ ಮತ್ತು ತಾಜಾ ಸಿಹಿತಿಂಡಿ.",
+      "variation": ""
+    },
+    "mango-master-shake": {
+      "name": "ಮಾವು ಮಾಸ್ಟರ್ ಶೇಕ್",
+      "description": "ಮಾವು ಮಾಸ್ಟರ್ ಶೇಕ್ ಸಮೃದ್ಧ ಸಿಹಿತಿಂಡಿ.",
+      "variation": ""
+    },
+    "watermelon-sundae": {
+      "name": "ಕಲ್ಲಂಗಡಿ ಸಂಡೇ",
+      "description": "ಕಲ್ಲಂಗಡಿ ಸಂಡೇ ತಾಜಾತನ ನೀಡುವ ಮತ್ತು ಸಿಹಿಯಾದ ಸಿಹಿತಿಂಡಿ.",
+      "variation": ""
+    },
+    "kulfi-falooda": {
+      "name": "ಕುಲ್ಫಿ ಫಲೂದಾ",
+      "description": "ಕುಲ್ಫಿ ಫಲೂದಾ ಸಿಹಿಯಾದ ಭಾರತೀಯ ಸಿಹಿ ಪಾನೀಯ.",
+      "variation": ""
+    },
+    "anjeer-falooda": {
+      "name": "ಅಂಜೂರ ಫಲೂದಾ",
+      "description": "ಅಂಜೂರ ಫಲೂದಾ ಸಿಹಿಯಾದ ಭಾರತೀಯ ಸಿಹಿ ಪಾನೀಯ.",
+      "variation": ""
+    },
+    "delhi-style-falooda": {
+      "name": "ದೆಹಲಿ ಶೈಲಿ ಫಲೂದಾ",
+      "description": "ದೆಹಲಿ ಶೈಲಿ ಫಲೂದಾ ಸಿಹಿಯಾದ ಭಾರತೀಯ ಸಿಹಿ ಪಾನೀಯ.",
+      "variation": ""
+    },
+    "mango-falooda": {
+      "name": "ಮಾವು ಫಲೂದಾ",
+      "description": "ಮಾವು ಫಲೂದಾ ಸಿಹಿಯಾದ ಭಾರತೀಯ ಸಿಹಿ ಪಾನೀಯ.",
+      "variation": ""
+    },
+    "desert-falooda": {
+      "name": "ಡೆಸರ್ಟ್ ಫಲೂದಾ",
+      "description": "ಡೆಸರ್ಟ್ ಫಲೂದಾ ಸಿಹಿಯಾದ ಭಾರತೀಯ ಸಿಹಿ ಪಾನೀಯ.",
+      "variation": ""
+    },
+    "royal-falooda": {
+      "name": "ರಾಯಲ್ ಫಲೂದಾ",
+      "description": "ರಾಯಲ್ ಫಲೂದಾ ಸಮೃದ್ಧ ಮತ್ತು ಸಿಹಿಯಾದ ಭಾರತೀಯ ಸಿಹಿ ಪಾನೀಯ.",
+      "variation": ""
+    },
+    "malai-kulfi": {
+      "name": "ಮಲಾಯಿ ಕುಲ್ಫಿ",
+      "description": "ಮಲಾಯಿ ಕುಲ್ಫಿ ಸಾಂಪ್ರದಾಯಿಕ ಮತ್ತು ಕೆನೆಭರಿತ ಸಾಂಪ್ರದಾಯಿಕ ಭಾರತೀಯ ಹಾಲಿನ ಕುಲ್ಫಿ.",
+      "variation": ""
+    },
+    "badam-kulfi": {
+      "name": "ಬಾದಾಮಿ ಕುಲ್ಫಿ",
+      "description": "ಬಾದಾಮಿ ಕುಲ್ಫಿ ಸಾಂಪ್ರದಾಯಿಕ ಸಾಂಪ್ರದಾಯಿಕ ಭಾರತೀಯ ಹಾಲಿನ ಕುಲ್ಫಿ.",
+      "variation": ""
+    },
+    "pista-kulfi": {
+      "name": "ಪಿಸ್ತಾ ಕುಲ್ಫಿ",
+      "description": "ಪಿಸ್ತಾ ಕುಲ್ಫಿ ಸಾಂಪ್ರದಾಯಿಕ ಸಾಂಪ್ರದಾಯಿಕ ಭಾರತೀಯ ಹಾಲಿನ ಕುಲ್ಫಿ.",
+      "variation": ""
+    },
+    "natural-whey-protein": {
+      "name": "ನೈಸರ್ಗಿಕ ವ್ಹೇ ಪ್ರೋಟೀನ್",
+      "description": "ನೈಸರ್ಗಿಕ ವ್ಹೇ ಪ್ರೋಟೀನ್ ಹಾಲೊಡಕಿನಿಂದ ಪಡೆದ ಪ್ರೋಟೀನ್ ಪೂರಕ.",
+      "variation": ""
+    },
+    "whey-protein": {
+      "name": "ವ್ಹೇ ಪ್ರೋಟೀನ್",
+      "description": "ವ್ಹೇ ಪ್ರೋಟೀನ್ ಹಾಲೊಡಕಿನಿಂದ ಪಡೆದ ಪ್ರೋಟೀನ್ ಪೂರಕ.",
+      "variation": ""
+    },
+    "banana-smoothies": {
+      "name": "ಬಾಳೆಹಣ್ಣು ಸ್ಮೂದಿ",
+      "description": "ಬಾಳೆಹಣ್ಣು ಸ್ಮೂದಿ ತಾಜಾ ಹಣ್ಣುಗಳಿಂದ ಮಾಡಿದ ತಾಜಾತನ ನೀಡುವ ಮತ್ತು ತಾಜಾ ಸ್ಮೂದಿ.",
+      "variation": ""
+    },
+    "mango-smoothies": {
+      "name": "ಮಾವು ಸ್ಮೂದಿ",
+      "description": "ಮಾವು ಸ್ಮೂದಿ ತಾಜಾ ಹಣ್ಣುಗಳಿಂದ ಮಾಡಿದ ತಾಜಾತನ ನೀಡುವ ಮತ್ತು ತಾಜಾ ಸ್ಮೂದಿ.",
+      "variation": ""
+    },
+    "strawberry-smoothies": {
+      "name": "ಸ್ಟ್ರಾಬೆರಿ ಸ್ಮೂದಿ",
+      "description": "ಸ್ಟ್ರಾಬೆರಿ ಸ್ಮೂದಿ ತಾಜಾ ಹಣ್ಣುಗಳಿಂದ ಮಾಡಿದ ತಾಜಾತನ ನೀಡುವ ಮತ್ತು ತಾಜಾ ಸ್ಮೂದಿ.",
+      "variation": ""
+    },
+    "blueberry-smoothies": {
+      "name": "ಬ್ಲೂಬೆರಿ ಸ್ಮೂದಿ",
+      "description": "ಬ್ಲೂಬೆರಿ ಸ್ಮೂದಿ ತಾಜಾ ಹಣ್ಣುಗಳಿಂದ ಮಾಡಿದ ತಾಜಾತನ ನೀಡುವ ಮತ್ತು ತಾಜಾ ಸ್ಮೂದಿ.",
+      "variation": ""
+    },
+    "french-fries": {
+      "name": "ಫ್ರೆಂಚ್ ಫ್ರೈಸ್",
+      "description": "ಫ್ರೆಂಚ್ ಫ್ರೈಸ್ ಗರಿಗರಿಯಾದ ತಿಂಡಿ.",
+      "variation": ""
+    },
+    "masala-french-fries": {
+      "name": "ಮಸಾಲಾ ಫ್ರೆಂಚ್ ಫ್ರೈಸ್",
+      "description": "ಮಸಾಲಾ ಫ್ರೆಂಚ್ ಫ್ರೈಸ್ ರುಚಿಕರವಾದ ತಿಂಡಿ.",
+      "variation": ""
+    },
+    "cheese-mayo-fries": {
+      "name": "ಚೀಸ್ ಮಯೋ ಫ್ರೈಸ್",
+      "description": "ಚೀಸ್ ಮಯೋ ಫ್ರೈಸ್ ಕೆನೆಭರಿತ ಮತ್ತು ಗರಿಗರಿಯಾದ ತಿಂಡಿ.",
+      "variation": ""
+    },
+    "sweet-corn": {
+      "name": "ಸಿಹಿ ಜೋಳ",
+      "description": "ಸಿಹಿ ಜೋಳ ಸಿಹಿಯಾದ ತಿಂಡಿ.",
+      "variation": ""
+    },
+    "masala-sweet-corn": {
+      "name": "ಮಸಾಲಾ ಸಿಹಿ ಜೋಳ",
+      "description": "ಮಸಾಲಾ ಸಿಹಿ ಜೋಳ ಸಿಹಿಯಾದ ಮತ್ತು ರುಚಿಕರವಾದ ತಿಂಡಿ.",
+      "variation": ""
+    },
+    "aloo-tikki": {
+      "name": "ಆಲೂ ಟಿಕ್ಕಿ",
+      "description": "ಆಲೂ ಟಿಕ್ಕಿ ಗರಿಗರಿಯಾದ ತಿಂಡಿ.",
+      "variation": ""
+    },
+    "potato-wedges": {
+      "name": "ಆಲೂಗಡ್ಡೆ ವೆಜಸ್",
+      "description": "ಆಲೂಗಡ್ಡೆ ವೆಜಸ್ ರುಚಿಕರವಾದ ತಿಂಡಿ.",
+      "variation": ""
+    },
+    "potato-smileys": {
+      "name": "ಆಲೂಗಡ್ಡೆ ಸ್ಮೈಲಿಸ್",
+      "description": "ಆಲೂಗಡ್ಡೆ ಸ್ಮೈಲಿಸ್ ಗರಿಗರಿಯಾದ ತಿಂಡಿ.",
+      "variation": ""
+    },
+    "veg-nuggets": {
+      "name": "ವೆಜ್ ನಗ್ಗೆಟ್ಸ್",
+      "description": "ವೆಜ್ ನಗ್ಗೆಟ್ಸ್ ಗರಿಗರಿಯಾದ ತಿಂಡಿ.",
+      "variation": ""
+    },
+    "veggie-finger": {
+      "name": "ತರಕಾರಿ ಫಿಂಗರ್",
+      "description": "ತರಕಾರಿ ಫಿಂಗರ್ ಗರಿಗರಿಯಾದ ತಿಂಡಿ.",
+      "variation": ""
+    },
+    "chesse-mini-samosa": {
+      "name": "ಚೀಸ್ ಮಿನಿ ಸಮೋಸಾ",
+      "description": "ಚೀಸ್ ಮಿನಿ ಸಮೋಸಾ ಗರಿಗರಿಯಾದ ತಿಂಡಿ.",
+      "variation": ""
+    },
+    "garlic-potato-pops": {
+      "name": "ಬೆಳ್ಳುಳ್ಳಿ ಆಲೂಗಡ್ಡೆ ಪಾಪ್ಸ್",
+      "description": "ಬೆಳ್ಳುಳ್ಳಿ ಆಲೂಗಡ್ಡೆ ಪಾಪ್ಸ್ ರುಚಿಕರವಾದ ತಿಂಡಿ.",
+      "variation": ""
+    },
+    "chesse-shots": {
+      "name": "ಚೀಸ್ ಶಾಟ್ಸ್",
+      "description": "ಚೀಸ್ ಶಾಟ್ಸ್ ಗರಿಗರಿಯಾದ ತಿಂಡಿ.",
+      "variation": ""
+    },
+    "chicken-loaded": {
+      "name": "ಚಿಕನ್ ಲೋಡೆಡ್",
+      "description": "ಚಿಕನ್ ಲೋಡೆಡ್ ಸಾಂಪ್ರದಾಯಿಕ ಮತ್ತು ರುಚಿಕರವಾದ ತಿಂಡಿ.",
+      "variation": ""
+    },
+    "peri-peri-chicken-loaded": {
+      "name": "ಪೆರಿ ಪೆರಿ ಚಿಕನ್ ಲೋಡೆಡ್",
+      "description": "ಪೆರಿ ಪೆರಿ ಚಿಕನ್ ಲೋಡೆಡ್ ಸಾಂಪ್ರದಾಯಿಕ ಮತ್ತು ರುಚಿಕರವಾದ ತಿಂಡಿ.",
+      "variation": ""
+    },
+    "plain-veg-sandwich": {
+      "name": "ಸರಳ ವೆಜ್ ಸ್ಯಾಂಡ್‌ವಿಚ್",
+      "description": "ಸರಳ ವೆಜ್ ಸ್ಯಾಂಡ್‌ವಿಚ್ ಸಾಂಪ್ರದಾಯಿಕ ಖಾದ್ಯ.",
+      "variation": ""
+    },
+    "veg-chesse-sandwich": {
+      "name": "ವೆಜ್ ಚೀಸ್ ಸ್ಯಾಂಡ್‌ವಿಚ್",
+      "description": "ವೆಜ್ ಚೀಸ್ ಸ್ಯಾಂಡ್‌ವಿಚ್ ರುಚಿಕರವಾದ ಖಾದ್ಯ.",
+      "variation": ""
+    },
+    "corn-chesse-sandwich": {
+      "name": "ಜೋಳ ಚೀಸ್ ಸ್ಯಾಂಡ್‌ವಿಚ್",
+      "description": "ಜೋಳ ಚೀಸ್ ಸ್ಯಾಂಡ್‌ವಿಚ್ ಸಿಹಿಯಾದ ಖಾದ್ಯ.",
+      "variation": ""
+    },
+    "paneer-cheese-sandwich": {
+      "name": "ಪನೀರ್ ಚೀಸ್ ಸ್ಯಾಂಡ್‌ವಿಚ್",
+      "description": "ಪನೀರ್ ಚೀಸ್ ಸ್ಯಾಂಡ್‌ವಿಚ್ ಸಮೃದ್ಧ ಮತ್ತು ರುಚಿಕರವಾದ ಖಾದ್ಯ.",
+      "variation": ""
+    },
+    "chicken-cheese-sandwich": {
+      "name": "ಚಿಕನ್ ಚೀಸ್ ಸ್ಯಾಂಡ್‌ವಿಚ್",
+      "description": "ಚಿಕನ್ ಚೀಸ್ ಸ್ಯಾಂಡ್‌ವಿಚ್ ರುಚಿಕರವಾದ ಖಾದ್ಯ.",
+      "variation": ""
+    },
+    "veg-chesse-burger": {
+      "name": "ವೆಜ್ ಚೀಸ್ ಬರ್ಗರ್",
+      "description": "ವೆಜ್ ಚೀಸ್ ಬರ್ಗರ್ ರುಚಿಕರವಾದ ಖಾದ್ಯ.",
+      "variation": ""
+    },
+    "veg-chesse-burger-jumbo": {
+      "name": "ವೆಜ್ ಚೀಸ್ ಬರ್ಗರ್ ಜಂಬೋ",
+      "description": "ವೆಜ್ ಚೀಸ್ ಬರ್ಗರ್ ಜಂಬೋ ರುಚಿಕರವಾದ ಖಾದ್ಯ.",
+      "variation": ""
+    },
+    "chicken-cheese-burger": {
+      "name": "ಚಿಕನ್ ಚೀಸ್ ಬರ್ಗರ್",
+      "description": "ಚಿಕನ್ ಚೀಸ್ ಬರ್ಗರ್ ರುಚಿಕರವಾದ ಖಾದ್ಯ.",
+      "variation": ""
+    },
+    "chicken-cheese-burger-jumbo": {
+      "name": "ಚಿಕನ್ ಚೀಸ್ ಬರ್ಗರ್ ಜಂಬೋ",
+      "description": "ಚಿಕನ್ ಚೀಸ್ ಬರ್ಗರ್ ಜಂಬೋ ರುಚಿಕರವಾದ ಖಾದ್ಯ.",
+      "variation": ""
+    },
+    "veg-cheese-burger-fries-cold": {
+      "name": "ವೆಜ್ ಚೀಸ್ ಬರ್ಗರ್+ಫ್ರೈಸ್+ಕೊಲ್ಡ್",
+      "description": "ವೆಜ್ ಚೀಸ್ ಬರ್ಗರ್+ಫ್ರೈಸ್+ಕೊಲ್ಡ್ ರುಚಿಕರವಾದ ಖಾದ್ಯ.",
+      "variation": ""
+    },
+    "chicken-cheese-burger-fries-cold": {
+      "name": "ಚಿಕನ್ ಚೀಸ್ ಬರ್ಗರ್+ಫ್ರೈಸ್ +ಕೊಲ್ಡ್",
+      "description": "ಚಿಕನ್ ಚೀಸ್ ಬರ್ಗರ್+ಫ್ರೈಸ್ +ಕೊಲ್ಡ್ ರುಚಿಕರವಾದ ಖಾದ್ಯ.",
+      "variation": ""
+    },
+    "garlic-cheese-bread": {
+      "name": "ಬೆಳ್ಳುಳ್ಳಿ ಚೀಸ್ ಬ್ರೆಡ್",
+      "description": "ಬೆಳ್ಳುಳ್ಳಿ ಚೀಸ್ ಬ್ರೆಡ್ ರುಚಿಕರವಾದ ಖಾದ್ಯ.",
+      "variation": ""
+    },
+    "margherita-pizza": {
+      "name": "ಮಾರ್ಗರಿಟಾ ಪಿಜ್ಜಾ",
+      "description": "ಮಾರ್ಗರಿಟಾ ಪಿಜ್ಜಾ ಚೀಸ್ ಮತ್ತು ರುಚಿಕರ ಪದಾರ್ಥಗಳಿಂದ ತಯಾರಿಸಿದ ಪಿಜ್ಜಾ.",
+      "variation": ""
+    },
+    "veg-chesse-pizza": {
+      "name": "ವೆಜ್ ಚೀಸ್ ಪಿಜ್ಜಾ",
+      "description": "ವೆಜ್ ಚೀಸ್ ಪಿಜ್ಜಾ ಚೀಸ್ ಮತ್ತು ರುಚಿಕರ ಪದಾರ್ಥಗಳಿಂದ ತಯಾರಿಸಿದ ಪಿಜ್ಜಾ.",
+      "variation": ""
+    },
+    "corn-chesse-pizza": {
+      "name": "ಜೋಳ ಚೀಸ್ ಪಿಜ್ಜಾ",
+      "description": "",
+      "variation": ""
+    },
+    "paneer-cheese-pizza": {
+      "name": "ಪನೀರ್ ಚೀಸ್ ಪಿಜ್ಜಾ",
+      "description": "",
+      "variation": ""
+    },
+    "crispy-chicken-pizza": {
+      "name": "ಕ್ರಿಸ್ಪಿ ಚಿಕನ್ ಪಿಜ್ಜಾ",
+      "description": "",
+      "variation": ""
+    },
+    "cheese-burst-pizza": {
+      "name": "ಚೀಸ್ ಬರ್ಸ್ಟ್ ಪಿಜ್ಜಾ",
+      "description": "ಚೀಸ್ ಬರ್ಸ್ಟ್ ಪಿಜ್ಜಾ ಚೀಸ್ ಮತ್ತು ರುಚಿಕರ ಪದಾರ್ಥಗಳಿಂದ ತಯಾರಿಸಿದ ಪಿಜ್ಜಾ.",
+      "variation": ""
+    },
+    "veg-cheese-burst-pizza": {
+      "name": "ವೆಜ್ ಚೀಸ್ ಬರ್ಸ್ಟ್ ಪಿಜ್ಜಾ",
+      "description": "ವೆಜ್ ಚೀಸ್ ಬರ್ಸ್ಟ್ ಪಿಜ್ಜಾ ಚೀಸ್ ಮತ್ತು ರುಚಿಕರ ಪದಾರ್ಥಗಳಿಂದ ತಯಾರಿಸಿದ ಪಿಜ್ಜಾ.",
+      "variation": ""
+    },
+    "corn-cheese-burst-pizza": {
+      "name": "ಜೋಳ ಚೀಸ್ ಬರ್ಸ್ಟ್ ಪಿಜ್ಜಾ",
+      "description": "ಜೋಳ ಚೀಸ್ ಬರ್ಸ್ಟ್ ಪಿಜ್ಜಾ ಚೀಸ್ ಮತ್ತು ರುಚಿಕರ ಪದಾರ್ಥಗಳಿಂದ ತಯಾರಿಸಿದ ಪಿಜ್ಜಾ.",
+      "variation": ""
+    },
+    "paneer-cheese-burst-pizza": {
+      "name": "ಪನೀರ್ ಚೀಸ್ ಬರ್ಸ್ಟ್ ಪಿಜ್ಜಾ",
+      "description": "ಪನೀರ್ ಚೀಸ್ ಬರ್ಸ್ಟ್ ಪಿಜ್ಜಾ ಚೀಸ್ ಮತ್ತು ರುಚಿಕರ ಪದಾರ್ಥಗಳಿಂದ ತಯಾರಿಸಿದ ಪಿಜ್ಜಾ.",
+      "variation": ""
+    },
+    "chicken-cheese-burst-pizza": {
+      "name": "ಚಿಕನ್ ಚೀಸ್ ಬರ್ಸ್ಟ್ ಪಿಜ್ಜಾ",
+      "description": "ಚಿಕನ್ ಚೀಸ್ ಬರ್ಸ್ಟ್ ಪಿಜ್ಜಾ ಚೀಸ್ ಮತ್ತು ರುಚಿಕರ ಪದಾರ್ಥಗಳಿಂದ ತಯಾರಿಸಿದ ಪಿಜ್ಜಾ.",
+      "variation": ""
+    },
+    "chicken-tikka-pizza": {
+      "name": "ಚಿಕನ್ ಟಿಕ್ಕಾ ಪಿಜ್ಜಾ",
+      "description": "ಚಿಕನ್ ಟಿಕ್ಕಾ ಪಿಜ್ಜಾ ಚೀಸ್ ಮತ್ತು ರುಚಿಕರ ಪದಾರ್ಥಗಳಿಂದ ತಯಾರಿಸಿದ ಪಿಜ್ಜಾ.",
+      "variation": ""
+    },
+    "french-fries-small": {
+      "name": "ಫ್ರೆಂಚ್ ಫ್ರೈಸ್ (ಸಣ್ಣ)",
+      "description": "ಫ್ರೆಂಚ್ ಫ್ರೈಸ್ (ಸಣ್ಣ) ಗರಿಗರಿಯಾದ ತಿಂಡಿ.",
+      "variation": "ಸಣ್ಣ"
+    },
+    "french-fries-large": {
+      "name": "ಫ್ರೆಂಚ್ ಫ್ರೈಸ್ (ದೊಡ್ಡ)",
+      "description": "ಫ್ರೆಂಚ್ ಫ್ರೈಸ್ (ದೊಡ್ಡ) ಗರಿಗರಿಯಾದ ತಿಂಡಿ.",
+      "variation": "ದೊಡ್ಡ"
+    },
+    "masala-french-fries-regular": {
+      "name": "ಮಸಾಲಾ ಫ್ರೆಂಚ್ ಫ್ರೈಸ್ (ಸಾಮಾನ್ಯ)",
+      "description": "ಮಸಾಲಾ ಫ್ರೆಂಚ್ ಫ್ರೈಸ್ (ಸಾಮಾನ್ಯ) ರುಚಿಕರವಾದ ತಿಂಡಿ.",
+      "variation": "ಸಾಮಾನ್ಯ"
+    },
+    "masala-french-fries-large": {
+      "name": "ಮಸಾಲಾ ಫ್ರೆಂಚ್ ಫ್ರೈಸ್ (ದೊಡ್ಡ)",
+      "description": "ಮಸಾಲಾ ಫ್ರೆಂಚ್ ಫ್ರೈಸ್ (ದೊಡ್ಡ) ರುಚಿಕರವಾದ ತಿಂಡಿ.",
+      "variation": "ದೊಡ್ಡ"
+    },
+    "cheese-mayo-fries-regular": {
+      "name": "ಚೀಸ್ ಮಯೋ ಫ್ರೈಸ್ (ಸಾಮಾನ್ಯ)",
+      "description": "ಚೀಸ್ ಮಯೋ ಫ್ರೈಸ್ (ಸಾಮಾನ್ಯ) ಕೆನೆಭರಿತ ಮತ್ತು ಗರಿಗರಿಯಾದ ತಿಂಡಿ.",
+      "variation": "ಸಾಮಾನ್ಯ"
+    },
+    "cheese-mayo-fries-large": {
+      "name": "ಚೀಸ್ ಮಯೋ ಫ್ರೈಸ್ (ದೊಡ್ಡ)",
+      "description": "ಚೀಸ್ ಮಯೋ ಫ್ರೈಸ್ (ದೊಡ್ಡ) ಕೆನೆಭರಿತ ಮತ್ತು ಗರಿಗರಿಯಾದ ತಿಂಡಿ.",
+      "variation": "ದೊಡ್ಡ"
+    },
+    "margherita-pizza-small": {
+      "name": "ಮಾರ್ಗರಿಟಾ ಪಿಜ್ಜಾ (ಸಣ್ಣ)",
+      "description": "ಮಾರ್ಗರಿಟಾ ಪಿಜ್ಜಾ (ಸಣ್ಣ) ಚೀಸ್ ಮತ್ತು ರುಚಿಕರ ಪದಾರ್ಥಗಳಿಂದ ತಯಾರಿಸಿದ ಪಿಜ್ಜಾ.",
+      "variation": "ಸಣ್ಣ"
+    },
+    "margherita-pizza-large": {
+      "name": "ಮಾರ್ಗರಿಟಾ ಪಿಜ್ಜಾ (ದೊಡ್ಡ)",
+      "description": "ಮಾರ್ಗರಿಟಾ ಪಿಜ್ಜಾ (ದೊಡ್ಡ) ಚೀಸ್ ಮತ್ತು ರುಚಿಕರ ಪದಾರ್ಥಗಳಿಂದ ತಯಾರಿಸಿದ ಪಿಜ್ಜಾ.",
+      "variation": "ದೊಡ್ಡ"
+    },
+    "veg-chesse-pizza-small": {
+      "name": "ವೆಜ್ ಚೀಸ್ ಪಿಜ್ಜಾ (ಸಣ್ಣ)",
+      "description": "ವೆಜ್ ಚೀಸ್ ಪಿಜ್ಜಾ (ಸಣ್ಣ) ಚೀಸ್ ಮತ್ತು ರುಚಿಕರ ಪದಾರ್ಥಗಳಿಂದ ತಯಾರಿಸಿದ ಪಿಜ್ಜಾ.",
+      "variation": "ಸಣ್ಣ"
+    },
+    "veg-chesse-pizza-large": {
+      "name": "ವೆಜ್ ಚೀಸ್ ಪಿಜ್ಜಾ (ದೊಡ್ಡ)",
+      "description": "ವೆಜ್ ಚೀಸ್ ಪಿಜ್ಜಾ (ದೊಡ್ಡ) ಚೀಸ್ ಮತ್ತು ರುಚಿಕರ ಪದಾರ್ಥಗಳಿಂದ ತಯಾರಿಸಿದ ಪಿಜ್ಜಾ.",
+      "variation": "ದೊಡ್ಡ"
+    },
+    "corn-chesse-pizza-small": {
+      "name": "ಜೋಳ ಚೀಸ್ ಪಿಜ್ಜಾ (ಸಣ್ಣ)",
+      "description": "",
+      "variation": "ಸಣ್ಣ"
+    },
+    "corn-chesse-pizza-large": {
+      "name": "ಜೋಳ ಚೀಸ್ ಪಿಜ್ಜಾ (ದೊಡ್ಡ)",
+      "description": "",
+      "variation": "ದೊಡ್ಡ"
+    },
+    "paneer-cheese-pizza-small": {
+      "name": "ಪನೀರ್ ಚೀಸ್ ಪಿಜ್ಜಾ (ಸಣ್ಣ)",
+      "description": "",
+      "variation": "ಸಣ್ಣ"
+    },
+    "paneer-cheese-pizza-large": {
+      "name": "ಪನೀರ್ ಚೀಸ್ ಪಿಜ್ಜಾ (ದೊಡ್ಡ)",
+      "description": "",
+      "variation": "ದೊಡ್ಡ"
+    },
+    "crispy-chicken-pizza-small": {
+      "name": "ಕ್ರಿಸ್ಪಿ ಚಿಕನ್ ಪಿಜ್ಜಾ (ಸಣ್ಣ)",
+      "description": "",
+      "variation": "ಸಣ್ಣ"
+    },
+    "crispy-chicken-pizza-large": {
+      "name": "ಕ್ರಿಸ್ಪಿ ಚಿಕನ್ ಪಿಜ್ಜಾ (ದೊಡ್ಡ)",
+      "description": "",
+      "variation": "ದೊಡ್ಡ"
+    },
+    "pepsi": {
+      "name": "ಪೆಪ್ಸಿ",
+      "description": "",
+      "variation": ""
+    },
+    "pepsi-small": {
+      "name": "ಪೆಪ್ಸಿ (ಸಣ್ಣ)",
+      "description": "",
+      "variation": "ಸಣ್ಣ"
+    },
+    "pepsi-regular": {
+      "name": "ಪೆಪ್ಸಿ (ಸಾಮಾನ್ಯ)",
+      "description": "",
+      "variation": "ಸಾಮಾನ್ಯ"
+    },
+    "pepsi-large": {
+      "name": "ಪೆಪ್ಸಿ (ದೊಡ್ಡ)",
+      "description": "",
+      "variation": "ದೊಡ್ಡ"
+    },
+    "coca-cola": {
+      "name": "ಕೋಕಾ ಕೋಲಾ",
+      "description": "",
+      "variation": ""
+    },
+    "coca-cola-small": {
+      "name": "ಕೋಕಾ ಕೋಲಾ (ಸಣ್ಣ)",
+      "description": "",
+      "variation": "ಸಣ್ಣ"
+    },
+    "coca-cola-regular": {
+      "name": "ಕೋಕಾ ಕೋಲಾ (ಸಾಮಾನ್ಯ)",
+      "description": "",
+      "variation": "ಸಾಮಾನ್ಯ"
+    },
+    "coca-cola-large": {
+      "name": "ಕೋಕಾ ಕೋಲಾ (ದೊಡ್ಡ)",
+      "description": "",
+      "variation": "ದೊಡ್ಡ"
+    },
+    "veg-cheese-burger": {
+      "name": "ವೆಜ್ ಚೀಸ್ ಬರ್ಗರ್",
+      "description": "",
+      "variation": ""
+    },
+    "veg-cheese-sandwich": {
+      "name": "ವೆಜ್ ಚೀಸ್ ಸ್ಯಾಂಡ್‌ವಿಚ್",
+      "description": "",
+      "variation": ""
+    },
+    "water-bottle": {
+      "name": "ನೀರಿನ ಬಾಟಲಿ",
+      "description": "ತಣ್ಣಗೆ ಅಥವಾ ಸಾಮಾನ್ಯ ತಾಪಮಾನದಲ್ಲಿ ನೀಡಬಹುದಾದ ನೀರಿನ ಬಾಟಲಿ.",
+      "variation": ""
+    },
+    "water-bottle-small": {
+      "name": "ನೀರಿನ ಬಾಟಲಿ (ಸಣ್ಣ)",
+      "description": "ತಣ್ಣಗೆ ಅಥವಾ ಸಾಮಾನ್ಯ ತಾಪಮಾನದಲ್ಲಿ ನೀಡಬಹುದಾದ ನೀರಿನ ಬಾಟಲಿ.",
+      "variation": "ಸಣ್ಣ"
+    },
+    "water-bottle-regular": {
+      "name": "ನೀರಿನ ಬಾಟಲಿ (ಸಾಮಾನ್ಯ)",
+      "description": "ತಣ್ಣಗೆ ಅಥವಾ ಸಾಮಾನ್ಯ ತಾಪಮಾನದಲ್ಲಿ ನೀಡಬಹುದಾದ ನೀರಿನ ಬಾಟಲಿ.",
+      "variation": "ಸಾಮಾನ್ಯ"
+    },
+    "water-bottle-large": {
+      "name": "ನೀರಿನ ಬಾಟಲಿ (ದೊಡ್ಡ)",
+      "description": "ತಣ್ಣಗೆ ಅಥವಾ ಸಾಮಾನ್ಯ ತಾಪಮಾನದಲ್ಲಿ ನೀಡಬಹುದಾದ ನೀರಿನ ಬಾಟಲಿ.",
+      "variation": "ದೊಡ್ಡ"
+    },
+    "chicken-pizza": {
+      "name": "ಚಿಕನ್ ಪಿಜ್ಜಾ",
+      "description": "ಚಿಕನ್ ಪಿಜ್ಜಾ ಚೀಸ್ ಮತ್ತು ರುಚಿಕರ ಪದಾರ್ಥಗಳಿಂದ ತಯಾರಿಸಿದ ಪಿಜ್ಜಾ.",
+      "variation": ""
+    },
+    "chicken-pizza-small": {
+      "name": "ಚಿಕನ್ ಪಿಜ್ಜಾ (ಸಣ್ಣ)",
+      "description": "ಚಿಕನ್ ಪಿಜ್ಜಾ (ಸಣ್ಣ) ಚೀಸ್ ಮತ್ತು ರುಚಿಕರ ಪದಾರ್ಥಗಳಿಂದ ತಯಾರಿಸಿದ ಪಿಜ್ಜಾ.",
+      "variation": "ಸಣ್ಣ"
+    },
+    "chicken-pizza-large": {
+      "name": "ಚಿಕನ್ ಪಿಜ್ಜಾ (ದೊಡ್ಡ)",
+      "description": "ಚಿಕನ್ ಪಿಜ್ಜಾ (ದೊಡ್ಡ) ಚೀಸ್ ಮತ್ತು ರುಚಿಕರ ಪದಾರ್ಥಗಳಿಂದ ತಯಾರಿಸಿದ ಪಿಜ್ಜಾ.",
+      "variation": "ದೊಡ್ಡ"
+    },
+    "chicken-popcorn": {
+      "name": "ಚಿಕನ್ ಪಾಪ್‌ಕಾರ್ನ್",
+      "description": "",
+      "variation": ""
+    },
+    "chicken-popcorn-small": {
+      "name": "ಚಿಕನ್ ಪಾಪ್‌ಕಾರ್ನ್ (ಸಣ್ಣ)",
+      "description": "",
+      "variation": "ಸಣ್ಣ"
+    },
+    "chicken-popcorn-large": {
+      "name": "ಚಿಕನ್ ಪಾಪ್‌ಕಾರ್ನ್ (ದೊಡ್ಡ)",
+      "description": "",
+      "variation": "ದೊಡ್ಡ"
+    },
+    "shawarma-roll": {
+      "name": "ಶಾವರ್ಮಾ ರೋಲ್",
+      "description": "",
+      "variation": ""
+    },
+    "plate-shawarma": {
+      "name": "ಪ್ಲೇಟ್ ಶಾವರ್ಮಾ",
+      "description": "",
+      "variation": ""
+    },
+    "paneer-paradise-roll": {
+      "name": "ಪನೀರ್ ಪ್ಯಾರಡೈಸ್ ರೋಲ್",
+      "description": "",
+      "variation": ""
+    },
+    "chicken-tikka-roll": {
+      "name": "ಚಿಕನ್ ಟಿಕ್ಕಾ ರೋಲ್",
+      "description": "",
+      "variation": ""
+    },
+    "crispy-chicken-roll": {
+      "name": "ಕ್ರಿಸ್ಪಿ ಚಿಕನ್ ರೋಲ್",
+      "description": "",
+      "variation": ""
+    },
+    "only-chicken-shawerma": {
+      "name": "ಮಾತ್ರ ಚಿಕನ್ ಅವೆರ್ಮಾ",
+      "description": "",
+      "variation": ""
+    },
+    "green-pista": {
+      "name": "ಹಸಿರು ಪಿಸ್ತಾ",
+      "description": "",
+      "variation": ""
+    },
+    "chicken-cheese-burst": {
+      "name": "ಚಿಕನ್ ಚೀಸ್ ಬರ್ಸ್ಟ್",
+      "description": "ಚಿಕನ್ ಚೀಸ್ ಬರ್ಸ್ಟ್ ಚೀಸ್ ಮತ್ತು ರುಚಿಕರ ಪದಾರ್ಥಗಳಿಂದ ತಯಾರಿಸಿದ ಪಿಜ್ಜಾ.",
+      "variation": ""
+    },
+    "paneer-cheese-burst": {
+      "name": "ಪನೀರ್ ಚೀಸ್ ಬರ್ಸ್ಟ್",
+      "description": "ಪನೀರ್ ಚೀಸ್ ಬರ್ಸ್ಟ್ ಚೀಸ್ ಮತ್ತು ರುಚಿಕರ ಪದಾರ್ಥಗಳಿಂದ ತಯಾರಿಸಿದ ಪಿಜ್ಜಾ.",
+      "variation": ""
+    },
+    "veg-cheese-burst": {
+      "name": "ವೆಜ್ ಚೀಸ್ ಬರ್ಸ್ಟ್",
+      "description": "",
+      "variation": ""
+    },
+    "ice-5": {
+      "name": "ಐಸ್ 5",
+      "description": "",
+      "variation": ""
+    },
+    "ice-10": {
+      "name": "ಐಸ್ 10",
+      "description": "",
+      "variation": ""
+    },
+    "ice-15": {
+      "name": "ಐಸ್ 15",
+      "description": "",
+      "variation": ""
+    },
+    "ice-20": {
+      "name": "ಐಸ್ 20",
+      "description": "",
+      "variation": ""
+    },
+    "ice-25": {
+      "name": "ಐಸ್ 25",
+      "description": "",
+      "variation": ""
+    },
+    "ice-30": {
+      "name": "ಐಸ್ 30",
+      "description": "",
+      "variation": ""
+    },
+    "ice-35": {
+      "name": "ಐಸ್ 35",
+      "description": "",
+      "variation": ""
+    },
+    "ice-40": {
+      "name": "ಐಸ್ 40",
+      "description": "",
+      "variation": ""
+    },
+    "ice-45": {
+      "name": "ಐಸ್ 45",
+      "description": "",
+      "variation": ""
+    },
+    "ice-50": {
+      "name": "ಐಸ್ 50",
+      "description": "",
+      "variation": ""
+    },
+    "ice-60": {
+      "name": "ಐಸ್ 60",
+      "description": "",
+      "variation": ""
+    },
+    "cone-ice": {
+      "name": "ಕೋನ್ ಐಸ್",
+      "description": "",
+      "variation": ""
+    },
+    "cone-ice-30": {
+      "name": "ಕೋನ್ ಐಸ್ 30",
+      "description": "",
+      "variation": ""
+    },
+    "cone-ice-35": {
+      "name": "ಕೋನ್ ಐಸ್ 35",
+      "description": "",
+      "variation": ""
+    },
+    "cone-ice-50": {
+      "name": "ಕೋನ್ ಐಸ್ 50",
+      "description": "",
+      "variation": ""
+    },
+    "ice-family-pack": {
+      "name": "ಐಸ್ ಫ್ಯಾಮಿಲಿ ಪ್ಯಾಕ್",
+      "description": "",
+      "variation": ""
+    },
+    "family-pack-125": {
+      "name": "ಫ್ಯಾಮಿಲಿ ಪ್ಯಾಕ್ 125",
+      "description": "",
+      "variation": ""
+    },
+    "ice-fp": {
+      "name": "ಐಸ್ ಫ್ಯಾಮಿಲಿ ಪ್ಯಾಕ್",
+      "description": "",
+      "variation": ""
+    },
+    "ice-pf-150": {
+      "name": "ಐಸ್ ಫ್ಯಾಮಿಲಿ ಪ್ಯಾಕ್ 150",
+      "description": "",
+      "variation": ""
+    },
+    "ice-fp-160": {
+      "name": "ಐಸ್ ಫ್ಯಾಮಿಲಿ ಪ್ಯಾಕ್ 160",
+      "description": "",
+      "variation": ""
+    },
+    "ifp-190": {
+      "name": "ಐಸ್ ಕ್ರೀಮ್ ಫ್ಯಾಮಿಲಿ ಪ್ಯಾಕ್ 190",
+      "description": "",
+      "variation": ""
+    },
+    "family-pack-1-1": {
+      "name": "ಫ್ಯಾಮಿಲಿ ಪ್ಯಾಕ್ 1+1",
+      "description": "",
+      "variation": ""
+    },
+    "family-pack-1-1-buy-1-get-1": {
+      "name": "ಫ್ಯಾಮಿಲಿ ಪ್ಯಾಕ್ 1+1 (1 ಕೊಂಡರೆ 1 ಉಚಿತ)",
+      "description": "",
+      "variation": "1 ಕೊಂಡರೆ 1 ಉಚಿತ"
+    },
+    "family-pack-1-1-one-one": {
+      "name": "ಫ್ಯಾಮಿಲಿ ಪ್ಯಾಕ್ 1+1 (ಒಂದು + ಒಂದು)",
+      "description": "",
+      "variation": "ಒಂದು + ಒಂದು"
+    },
+    "amul-family-pack": {
+      "name": "ಅಮುಲ್ ಫ್ಯಾಮಿಲಿ ಪ್ಯಾಕ್",
+      "description": "",
+      "variation": ""
+    },
+    "amul-family-pack-buy-1-get-1": {
+      "name": "ಅಮುಲ್ ಫ್ಯಾಮಿಲಿ ಪ್ಯಾಕ್ (1 ಕೊಂಡರೆ 1 ಉಚಿತ)",
+      "description": "",
+      "variation": "1 ಕೊಂಡರೆ 1 ಉಚಿತ"
+    },
+    "amul-family-pack-one-one": {
+      "name": "ಅಮುಲ್ ಫ್ಯಾಮಿಲಿ ಪ್ಯಾಕ್ (ಒಂದು + ಒಂದು)",
+      "description": "",
+      "variation": "ಒಂದು + ಒಂದು"
+    },
+    "amul-fp": {
+      "name": "ಅಮುಲ್ ಫ್ಯಾಮಿಲಿ ಪ್ಯಾಕ್",
+      "description": "",
+      "variation": ""
+    },
+    "ice-100": {
+      "name": "ಐಸ್ 100",
+      "description": "",
+      "variation": ""
+    },
+    "amul-fp1": {
+      "name": "ಅಮುಲ್ ಫ್ಯಾಮಿಲಿ ಪ್ಯಾಕ್1",
+      "description": "",
+      "variation": ""
+    },
+    "master-shake": {
+      "name": "ಮಾಸ್ಟರ್ ಶೇಕ್",
+      "description": "",
+      "variation": ""
+    },
+    "master-shake-chocolate": {
+      "name": "ಮಾಸ್ಟರ್ ಶೇಕ್ (ಚಾಕೊಲೇಟ್)",
+      "description": "",
+      "variation": "ಚಾಕೊಲೇಟ್"
+    },
+    "master-shake-butterscotch": {
+      "name": "ಮಾಸ್ಟರ್ ಶೇಕ್ (ಬಟರ್‌ಸ್ಕಾಚ್)",
+      "description": "",
+      "variation": "ಬಟರ್‌ಸ್ಕಾಚ್"
+    },
+    "master-shake-mango": {
+      "name": "ಮಾಸ್ಟರ್ ಶೇಕ್ (ಮಾವು)",
+      "description": "",
+      "variation": "ಮಾವು"
+    },
+    "master-shake-strawberry": {
+      "name": "ಮಾಸ್ಟರ್ ಶೇಕ್ (ಸ್ಟ್ರಾಬೆರಿ)",
+      "description": "",
+      "variation": "ಸ್ಟ್ರಾಬೆರಿ"
+    },
+    "master-shake-vanilla": {
+      "name": "ಮಾಸ್ಟರ್ ಶೇಕ್ (ವೆನಿಲ್ಲಾ)",
+      "description": "",
+      "variation": "ವೆನಿಲ್ಲಾ"
+    },
+    "mango-kulfi": {
+      "name": "ಮಾವು ಕುಲ್ಫಿ",
+      "description": "",
+      "variation": ""
+    },
+    "anjeer-shake": {
+      "name": "ಅಂಜೂರ ಶೇಕ್",
+      "description": "",
+      "variation": ""
+    },
+    "only-chicken-roll": {
+      "name": "ಮಾತ್ರ ಚಿಕನ್ ರೋಲ್",
+      "description": "",
+      "variation": ""
+    },
+    "extra-mayonnaise": {
+      "name": "ಹೆಚ್ಚುವರಿ ಮಯೊನೀಸ್",
+      "description": "",
+      "variation": ""
+    },
+    "extra-mayonnaise-small": {
+      "name": "ಹೆಚ್ಚುವರಿ ಮಯೊನೀಸ್ (ಸಣ್ಣ)",
+      "description": "",
+      "variation": "ಸಣ್ಣ"
+    },
+    "extra-mayonnaise-medium": {
+      "name": "ಹೆಚ್ಚುವರಿ ಮಯೊನೀಸ್ (ಮಧ್ಯಮ)",
+      "description": "",
+      "variation": "ಮಧ್ಯಮ"
+    },
+    "extra-mayonnaise-large": {
+      "name": "ಹೆಚ್ಚುವರಿ ಮಯೊನೀಸ್ (ದೊಡ್ಡ)",
+      "description": "",
+      "variation": "ದೊಡ್ಡ"
+    },
+    "extra-cheese": {
+      "name": "ಹೆಚ್ಚುವರಿ ಚೀಸ್",
+      "description": "",
+      "variation": ""
+    },
+    "extra-cheese-small": {
+      "name": "ಹೆಚ್ಚುವರಿ ಚೀಸ್ (ಸಣ್ಣ)",
+      "description": "",
+      "variation": "ಸಣ್ಣ"
+    },
+    "extra-cheese-large": {
+      "name": "ಹೆಚ್ಚುವರಿ ಚೀಸ್ (ದೊಡ್ಡ)",
+      "description": "",
+      "variation": "ದೊಡ್ಡ"
+    },
+    "pepsi-medium": {
+      "name": "ಪೆಪ್ಸಿ (ಮಧ್ಯಮ)",
+      "description": "",
+      "variation": "ಮಧ್ಯಮ"
+    },
+    "chicken-burger-buy-1-get-1": {
+      "name": "ಚಿಕನ್ ಬರ್ಗರ್ 1 ಕೊಂಡರೆ 1 ಉಚಿತ",
+      "description": "",
+      "variation": ""
+    },
+    "veg-cheese-burger-buy-1-get-1": {
+      "name": "ವೆಜ್ ಚೀಸ್ ಬರ್ಗರ್ 1 ಕೊಂಡರೆ 1 ಉಚಿತ",
+      "description": "",
+      "variation": ""
+    },
+    "veg-burger-2-1": {
+      "name": "ವೆಜ್ ಬರ್ಗರ್ 2+1",
+      "description": "",
+      "variation": ""
+    },
+    "chicken-burger-2-1": {
+      "name": "ಚಿಕನ್ ಬರ್ಗರ್ 2+1",
+      "description": "",
+      "variation": ""
+    },
+    "chicken-sandwich-1-1": {
+      "name": "ಚಿಕನ್ ಸ್ಯಾಂಡ್‌ವಿಚ್ 1+1",
+      "description": "",
+      "variation": ""
+    },
+    "paneer-sandwich-1-1": {
+      "name": "ಪನೀರ್ ಸ್ಯಾಂಡ್‌ವಿಚ್ 1+1",
+      "description": "",
+      "variation": ""
+    },
+    "kit-kat-shake": {
+      "name": "ಕಿಟ್ ಕ್ಯಾಟ್ ಶೇಕ್",
+      "description": "",
+      "variation": ""
+    },
+    "grape-pulpy": {
+      "name": "ದ್ರಾಕ್ಷಿ ಪಲ್ಪಿ",
+      "description": "",
+      "variation": ""
+    },
+    "pulpy-grape-2-1": {
+      "name": "ಪಲ್ಪಿ ದ್ರಾಕ್ಷಿ 2+1",
+      "description": "",
+      "variation": ""
+    },
+    "grape-pulpy1": {
+      "name": "ದ್ರಾಕ್ಷಿ ಪಲ್ಪಿ1",
+      "description": "",
+      "variation": ""
+    },
+    "grape-pulpy-buy-2-get-1": {
+      "name": "ದ್ರಾಕ್ಷಿ ಪಲ್ಪಿ ಕೊಳ್ಳಿ 2 ಪಡೆಯಿರಿ 1",
+      "description": "",
+      "variation": ""
+    },
+    "thumsup": {
+      "name": "ಥಮ್ಸ್ ಅಪ್",
+      "description": "",
+      "variation": ""
+    },
+    "grape-pulpy-full-pack": {
+      "name": "ದ್ರಾಕ್ಷಿ ಪಲ್ಪಿ ಪೂರ್ಣ ಪ್ಯಾಕ್",
+      "description": "",
+      "variation": ""
+    },
+    "thumsup-small": {
+      "name": "ಥಮ್ಸ್ ಅಪ್ (ಸಣ್ಣ)",
+      "description": "",
+      "variation": "ಸಣ್ಣ"
+    },
+    "thumsup-regular": {
+      "name": "ಥಮ್ಸ್ ಅಪ್ (ಸಾಮಾನ್ಯ)",
+      "description": "",
+      "variation": "ಸಾಮಾನ್ಯ"
+    },
+    "thumsup-large": {
+      "name": "ಥಮ್ಸ್ ಅಪ್ (ದೊಡ್ಡ)",
+      "description": "",
+      "variation": "ದೊಡ್ಡ"
+    },
+    "shawarma-offer": {
+      "name": "ಶಾವರ್ಮಾ ಒಫ್ಫೆರ್",
+      "description": "",
+      "variation": ""
+    },
+    "corn-sandwich-1-1": {
+      "name": "ಜೋಳ ಸ್ಯಾಂಡ್‌ವಿಚ್ 1+1",
+      "description": "",
+      "variation": ""
+    },
+    "maaza-10": {
+      "name": "ಮಾಜಾ 10",
+      "description": "",
+      "variation": ""
+    },
+    "monster": {
+      "name": "ಮಾನ್ಸ್ಟರ್",
+      "description": "",
+      "variation": ""
+    },
+    "khabus": {
+      "name": "ಅಬುಸ್",
+      "description": "",
+      "variation": ""
+    },
+    "mountain-dew": {
+      "name": "ಮೌಂಟನ್ ಡ್ಯೂ",
+      "description": "",
+      "variation": ""
+    },
+    "7-up": {
+      "name": "7 ಅಪ್",
+      "description": "",
+      "variation": ""
+    },
+    "veg-cheese-sandwich-1-1": {
+      "name": "ವೆಜ್ ಚೀಸ್ ಸ್ಯಾಂಡ್‌ವಿಚ್ 1+1",
+      "description": "",
+      "variation": ""
+    },
+    "chicken-lolipop": {
+      "name": "ಚಿಕನ್ ಲಾಲಿಪಾಪ್",
+      "description": "",
+      "variation": ""
+    },
+    "chicken-lolipop-4-pieces": {
+      "name": "ಚಿಕನ್ ಲಾಲಿಪಾಪ್ (4 ಪಿಎಕೆಸ್)",
+      "description": "",
+      "variation": "4 ತುಂಡುಗಳು"
+    },
+    "chicken-lolipop-6-pieces": {
+      "name": "ಚಿಕನ್ ಲಾಲಿಪಾಪ್ (6 ಪಿಎಕೆಸ್)",
+      "description": "",
+      "variation": "6 ತುಂಡುಗಳು"
+    },
+    "chicken-wings": {
+      "name": "ಚಿಕನ್ ವಿಂಗ್ಸ್",
+      "description": "",
+      "variation": ""
+    },
+    "chicken-wings-4-pieces": {
+      "name": "ಚಿಕನ್ ವಿಂಗ್ಸ್ (4 ಪಿಎಕೆಸ್)",
+      "description": "",
+      "variation": "4 ತುಂಡುಗಳು"
+    },
+    "chicken-wings-6-pieces": {
+      "name": "ಚಿಕನ್ ವಿಂಗ್ಸ್ (6 ಪಿಎಕೆಸ್)",
+      "description": "",
+      "variation": "6 ತುಂಡುಗಳು"
+    },
+    "crispy-chicken-broast": {
+      "name": "ಕ್ರಿಸ್ಪಿ ಚಿಕನ್ ಬ್ರೋಸ್ಟ್",
+      "description": "",
+      "variation": ""
+    },
+    "crispy-chicken-broast-5-pieces": {
+      "name": "ಕ್ರಿಸ್ಪಿ ಚಿಕನ್ ಬ್ರೋಸ್ಟ್ (5 ಪಿಎಕೆಸ್)",
+      "description": "",
+      "variation": "5 ತುಂಡುಗಳು"
+    },
+    "crispy-chicken-broast-10-pieces": {
+      "name": "ಕ್ರಿಸ್ಪಿ ಚಿಕನ್ ಬ್ರೋಸ್ಟ್ (10 ಪಿಎಕೆಸ್)",
+      "description": "",
+      "variation": "10 ತುಂಡುಗಳು"
+    },
+    "sting": {
+      "name": "ಸ್ಟಿಂಗ್",
+      "description": "",
+      "variation": ""
+    },
+    "limca": {
+      "name": "ಲಿಮ್ಕಾ",
+      "description": "",
+      "variation": ""
+    },
+    "mountain-dew-small": {
+      "name": "ಮೌಂಟನ್ ಡ್ಯೂ (ಸಣ್ಣ)",
+      "description": "",
+      "variation": "ಸಣ್ಣ"
+    },
+    "mountain-dew-large": {
+      "name": "ಮೌಂಟನ್ ಡ್ಯೂ (ದೊಡ್ಡ)",
+      "description": "",
+      "variation": "ದೊಡ್ಡ"
+    },
+    "redbull": {
+      "name": "ರೆಡ್ ಬುಲ್",
+      "description": "",
+      "variation": ""
+    },
+    "mango-slice": {
+      "name": "ಮಾವು ಸ್ಲೈಸ್",
+      "description": "",
+      "variation": ""
+    },
+    "mango-slice-small": {
+      "name": "ಮಾವು ಸ್ಲೈಸ್ (ಸಣ್ಣ)",
+      "description": "",
+      "variation": "ಸಣ್ಣ"
+    },
+    "mango-slice-regular": {
+      "name": "ಮಾವು ಸ್ಲೈಸ್ (ಸಾಮಾನ್ಯ)",
+      "description": "",
+      "variation": "ಸಾಮಾನ್ಯ"
+    },
+    "family-pack-2-ltr-340": {
+      "name": "ಫ್ಯಾಮಿಲಿ ಪ್ಯಾಕ್ 2 ಲೀಟರ್ 340",
+      "description": "",
+      "variation": ""
+    },
+    "sprite": {
+      "name": "ಸ್ಪ್ರೈಟ್",
+      "description": "",
+      "variation": ""
+    },
+    "sprite-1-ltr": {
+      "name": "ಸ್ಪ್ರೈಟ್ 1 ಲೀಟರ್",
+      "description": "",
+      "variation": ""
+    },
+    "fp-vanila": {
+      "name": "ಫ್ಯಾಮಿಲಿ ಪ್ಯಾಕ್ ವೆನಿಲ್ಲಾ",
+      "description": "",
+      "variation": ""
+    },
+    "fp-butterscotch": {
+      "name": "ಫ್ಯಾಮಿಲಿ ಪ್ಯಾಕ್ ಬಟರ್‌ಸ್ಕಾಚ್",
+      "description": "",
+      "variation": ""
+    },
+    "pepsi-tin": {
+      "name": "ಪೆಪ್ಸಿ ಟಿನ್",
+      "description": "",
+      "variation": ""
+    },
+    "amul-fp-ice-130": {
+      "name": "ಅಮುಲ್ ಫ್ಯಾಮಿಲಿ ಪ್ಯಾಕ್ ಐಸ್  130",
+      "description": "",
+      "variation": ""
+    },
+    "amul-fp-115": {
+      "name": "ಅಮುಲ್ ಫ್ಯಾಮಿಲಿ ಪ್ಯಾಕ್ 115",
+      "description": "",
+      "variation": ""
+    },
+    "amulfp-120": {
+      "name": "ಅಮುಲ್ಫ್ಪ್ 120",
+      "description": "",
+      "variation": ""
+    },
+    "amul-fp-300": {
+      "name": "ಅಮುಲ್ ಫ್ಯಾಮಿಲಿ ಪ್ಯಾಕ್ 300",
+      "description": "",
+      "variation": ""
+    },
+    "extra-roti": {
+      "name": "ಹೆಚ್ಚುವರಿ ರೊಟಿ",
+      "description": "",
+      "variation": ""
+    },
+    "ice-55": {
+      "name": "ಐಸ್ 55",
+      "description": "",
+      "variation": ""
+    },
+    "amultub-210": {
+      "name": "ಅಮುಲ್ ಟಬ್ 210",
+      "description": "",
+      "variation": ""
+    },
+    "fp200": {
+      "name": "ಫ್ಯಾಮಿಲಿ ಪ್ಯಾಕ್200",
+      "description": "",
+      "variation": ""
+    },
+    "fp310": {
+      "name": "ಫ್ಯಾಮಿಲಿ ಪ್ಯಾಕ್310",
+      "description": "",
+      "variation": ""
+    },
+    "tub230": {
+      "name": "ಟಬ್230",
+      "description": "",
+      "variation": ""
+    },
+    "fp145": {
+      "name": "ಫ್ಯಾಮಿಲಿ ಪ್ಯಾಕ್145",
+      "description": "",
+      "variation": ""
+    },
+    "tub270": {
+      "name": "ಟಬ್270",
+      "description": "",
+      "variation": ""
+    },
+    "tub210": {
+      "name": "ಟಬ್210",
+      "description": "",
+      "variation": ""
+    },
+    "fp-105": {
+      "name": "ಫ್ಯಾಮಿಲಿ ಪ್ಯಾಕ್ 105",
+      "description": "",
+      "variation": ""
+    },
+    "energy-drink-60rs": {
+      "name": "ಎನರ್ಜಿ ಪಾನೀಯ 60ರೂಪಾಯಿ",
+      "description": "",
+      "variation": ""
+    },
+    "fp-180": {
+      "name": "ಫ್ಯಾಮಿಲಿ ಪ್ಯಾಕ್ 180",
+      "description": "",
+      "variation": ""
+    },
+    "veg-burger": {
+      "name": "ವೆಜ್ ಬರ್ಗರ್",
+      "description": "",
+      "variation": ""
+    },
+    "extra-sauce": {
+      "name": "ಹೆಚ್ಚುವರಿ ಸಾಸ್",
+      "description": "",
+      "variation": ""
+    },
+    "veg-momos": {
+      "name": "ವೆಜ್ ಮೊಮೊಸ್",
+      "description": "",
+      "variation": ""
+    },
+    "chicken-momos": {
+      "name": "ಚಿಕನ್ ಮೊಮೊಸ್",
+      "description": "",
+      "variation": ""
+    },
+    "veg-fried-momos": {
+      "name": "ವೆಜ್ ಫ್ರೈಡ್ ಮೊಮೊಸ್",
+      "description": "",
+      "variation": ""
+    },
+    "chicken-fried-momos": {
+      "name": "ಚಿಕನ್ ಫ್ರೈಡ್ ಮೊಮೊಸ್",
+      "description": "",
+      "variation": ""
+    },
+    "chicken-loaded-no-fries": {
+      "name": "ಚಿಕನ್ ಲೋಡೆಡ್ ಇಲ್ಲದ ಫ್ರೈಸ್",
+      "description": "",
+      "variation": ""
+    },
+    "fp-135rs": {
+      "name": "ಫ್ಯಾಮಿಲಿ ಪ್ಯಾಕ್ 135ರೂಪಾಯಿ",
+      "description": "",
+      "variation": ""
+    },
+    "fp-170rs": {
+      "name": "ಫ್ಯಾಮಿಲಿ ಪ್ಯಾಕ್ 170ರೂಪಾಯಿ",
+      "description": "",
+      "variation": ""
+    },
+    "fp-225": {
+      "name": "ಫ್ಯಾಮಿಲಿ ಪ್ಯಾಕ್ 225",
+      "description": "",
+      "variation": ""
+    },
+    "ice-125": {
+      "name": "ಐಸ್ 125",
+      "description": "",
+      "variation": ""
+    },
+    "3-veg-burger-1-fries-3-cd-s": {
+      "name": "3 ವೆಜ್ ಬರ್ಗರ್ + 1 ಫ್ರೈಸ್+ 3 ಕೋಲ್ಡ್ ಡ್ರಿಂಕ್()",
+      "description": "",
+      "variation": ""
+    },
+    "3chkn-burger-1fries-3cd-s": {
+      "name": "3ಚಿಕನ್ ಬರ್ಗರ್+1ಫ್ರೈಸ್+3ಕೋಲ್ಡ್ ಡ್ರಿಂಕ್()",
+      "description": "",
+      "variation": ""
+    },
+    "1-veg-burger-1fries-1-veg-sandwich-cd-s": {
+      "name": "1 ವೆಜ್ ಬರ್ಗರ್+1ಫ್ರೈಸ್+1 ವೆಜ್ ಸ್ಯಾಂಡ್‌ವಿಚ್ +ಕೋಲ್ಡ್ ಡ್ರಿಂಕ್()",
+      "description": "",
+      "variation": ""
+    },
+    "1chkn-burger-1ckn-sandwich-1fries-1cd-s": {
+      "name": "1ಚಿಕನ್ ಬರ್ಗರ್ + 1ಚಿಕನ್ ಸ್ಯಾಂಡ್‌ವಿಚ್ + 1ಫ್ರೈಸ್ + 1ಕೋಲ್ಡ್ ಡ್ರಿಂಕ್()",
+      "description": "",
+      "variation": ""
+    },
+    "1veg-pizza-s-1fries-1cd-s": {
+      "name": "1ವೆಜ್ ಪಿಜ್ಜಾ()+1ಫ್ರೈಸ್+1ಕೋಲ್ಡ್ ಡ್ರಿಂಕ್()",
+      "description": "",
+      "variation": ""
+    },
+    "1margarita-s-1fries-1cd-s": {
+      "name": "1ಮಾರ್ಗರಿಟಾ() +1ಫ್ರೈಸ್ + 1ಕೋಲ್ಡ್ ಡ್ರಿಂಕ್()",
+      "description": "",
+      "variation": ""
+    },
+    "slice-70": {
+      "name": "ಸ್ಲೈಸ್ 70",
+      "description": "",
+      "variation": ""
+    },
+    "slice-95": {
+      "name": "ಸ್ಲೈಸ್ 95",
+      "description": "",
+      "variation": ""
+    },
+    "sting-30": {
+      "name": "ಸ್ಟಿಂಗ್ 30",
+      "description": "",
+      "variation": ""
+    },
+    "dry-fruit-shake-small": {
+      "name": "ಒಣ ಹಣ್ಣು ಶೇಕ್ (ಸಣ್ಣ)",
+      "description": "ಒಣ ಹಣ್ಣು ಶೇಕ್ (ಸಣ್ಣ) ರುಚಿಯ ಸಮೃದ್ಧ ಮತ್ತು ಪೌಷ್ಟಿಕ ತಂಪು ಪಾನೀಯ.",
+      "variation": "ಸಣ್ಣ"
+    },
+    "ckn-sandwich-fries-cd-s": {
+      "name": "ಚಿಕನ್ ಸ್ಯಾಂಡ್‌ವಿಚ್ + ಫ್ರೈಸ್ + ಕೋಲ್ಡ್ ಡ್ರಿಂಕ್ ()",
+      "description": "",
+      "variation": ""
+    },
+    "orange-pulpy": {
+      "name": "ಕಿತ್ತಳೆ ಪಲ್ಪಿ",
+      "description": "",
+      "variation": ""
+    },
+    "only-chicken-plate-shawarma": {
+      "name": "ಮಾತ್ರ ಚಿಕನ್ ಪ್ಲೇಟ್ ಶಾವರ್ಮಾ",
+      "description": "",
+      "variation": ""
+    },
+    "sckn-pizza1-ckn-popcorn1-fries2-watermelon2": {
+      "name": "ಚಿಕನ್ ಪಿಜ್ಜಾ1 ಚಿಕನ್ ಪಾಪ್‌ಕಾರ್ನ್1 ಫ್ರೈಸ್2 ಕಲ್ಲಂಗಡಿ2",
+      "description": "ಆಗಸ್ಟ್ 15ರ ವಿಶೇಷ ಆಫರ್.",
+      "variation": ""
+    },
+    "crispy-fried-strips": {
+      "name": "ಕ್ರಿಸ್ಪಿ ಫ್ರೈಡ್ ಸ್ಟ್ರಿಪ್ಸ್",
+      "description": "ಫ್ರೈಡ್ ಸ್ಟ್ರಿಪ್ಸ್"
+    },
+    "scoop-ice-cream-chocolate": {
+      "variation": "ಚಾಕೊಲೇಟ್"
+    },
+    "scoop-ice-cream-vanilla": {
+      "variation": "ವೆನಿಲ್ಲಾ"
+    },
+    "scoop-ice-cream-black-current": {
+      "variation": "ಬ್ಲ್ಯಾಕ್ ಕರಂಟ್"
+    }
+  }
+}

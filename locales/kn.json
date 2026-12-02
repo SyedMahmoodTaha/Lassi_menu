@@ -18,6 +18,7 @@
     "Sandwichs": "ಸ್ಯಾಂಡ್‌ವಿಚ್‌ಗಳು",
     "Burger": "ಬರ್ಗರ್‌ಗಳು",
     "Combo Offers": "ಕಾಂಬೊ ಆಫರ್‌ಗಳು",
+    "Today's Offers": "ಇಂದಿನ ಆಫರ್‌ಗಳು",
     "Pizzas": "ಪಿಜ್ಜಾಗಳು",
     "Special Pizzas": "ವಿಶೇಷ ಪಿಜ್ಜಾಗಳು",
     "Cold Drinks": "ತಂಪು ಪಾನೀಯಗಳು",
@@ -1400,16 +1401,6 @@
       "description": "",
       "variation": ""
     },
-    "paneer-burger": {
-      "name": "ಪನೀರ್ ಬರ್ಗರ್",
-      "description": "",
-      "variation": ""
-    },
-    "paneer-burger-1-1": {
-      "name": "ಪನೀರ್ ಬರ್ಗರ್ 1+1",
-      "description": "",
-      "variation": ""
-    },
     "monster": {
       "name": "ಮಾನ್ಸ್ಟರ್",
       "description": "",
@@ -1754,6 +1745,19 @@
       "name": "ಚಿಕನ್ ಪಿಜ್ಜಾ1 ಚಿಕನ್ ಪಾಪ್‌ಕಾರ್ನ್1 ಫ್ರೈಸ್2 ಕಲ್ಲಂಗಡಿ2",
       "description": "ಆಗಸ್ಟ್ 15ರ ವಿಶೇಷ ಆಫರ್.",
       "variation": ""
+    },
+    "crispy-fried-strips": {
+      "name": "ಕ್ರಿಸ್ಪಿ ಫ್ರೈಡ್ ಸ್ಟ್ರಿಪ್ಸ್",
+      "description": "ಫ್ರೈಡ್ ಸ್ಟ್ರಿಪ್ಸ್"
+    },
+    "scoop-ice-cream-chocolate": {
+      "variation": "ಚಾಕೊಲೇಟ್"
+    },
+    "scoop-ice-cream-vanilla": {
+      "variation": "ವೆನಿಲ್ಲಾ"
+    },
+    "scoop-ice-cream-black-current": {
+      "variation": "ಬ್ಲ್ಯಾಕ್ ಕರಂಟ್"
     }
   }
 }
