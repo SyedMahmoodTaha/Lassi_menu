@@ -34,7 +34,7 @@
               "name": "Vanilla",
               "price": 60,
               "description": "Vanilla",
-              "image": "pictures/Vanila_Scoop_Ice_cream.jpeg"
+             "image" : "pictures/Chocolate_Scoop_Ice_Cream.jpeg"
             },
             {
               "id": "scoop-ice-cream-Black_current",
