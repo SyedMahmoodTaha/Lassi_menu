@@ -1422,6 +1422,12 @@
           "description": "Delicious chicken prepared in two exciting flavors: classic or spicy Peri Peri."
         },
         {
+          "id": "chicken-loaded-no-fries",
+          "name": "Chicken Loaded No Fries",
+          "price": 180,
+          "description": ""
+        },
+        {
           "id": "peri-peri-chicken-loaded",
           "name": "Peri Peri Chicken Loaded",
           "price": 190,
@@ -2271,13 +2277,8 @@
               "price": 530
             }
           ]
-        },
-        {
-          "id": "chicken-loaded-no-fries",
-          "name": "Chicken Loaded No Fries",
-          "price": 180,
-          "description": ""
         }
+
       ]
     }
   ]
