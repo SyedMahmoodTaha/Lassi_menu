@@ -19,24 +19,21 @@
       <img class="brand-mark" src="./Logo.png" alt="" width="40" height="40">
       <span class="brand-copy"><strong id="shop-title">Lassi Shop</strong><small id="shop-tagline">Fresh, fast &amp; tasty</small></span>
     </a>
-    <div class="language-wrap" id="language-picker"></div>
-    <label class="search-wrap">
-      <span class="visually-hidden">Search menu</span>
-      <span class="search-icon" aria-hidden="true">⌕</span>
-      <input id="search" type="search" placeholder="Search the menu" autocomplete="off">
-    </label>
-    <label class="dietary-filter-wrap">
-      <span class="visually-hidden">Dietary filter</span>
-      <select id="dietary-filter" aria-label="Dietary filter">
-        <option value="all">All items</option>
-        <option value="veg">Veg</option>
-        <option value="non-veg">Non-Veg</option>
-      </select>
-    </label>
+    <div class="search-wrap" role="search">
+      <label class="visually-hidden" for="search">Search menu</label>
+      <div class="search-field">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="search" type="search" placeholder="Search the menu" autocomplete="off">
+        <button class="search-clear" id="clear-search" type="button" aria-label="Clear search" hidden>×</button>
+      </div>
+    </div>
+    <div class="dietary-filter-wrap" id="dietary-filter" role="group" aria-label="Dietary filter"></div>
+    <div class="category-rail-wrap">
+      <nav class="category-rail" id="categories" aria-label="Menu categories"></nav>
+    </div>
   </header>
 
   <div class="page-layout">
-    <nav class="category-rail" id="categories" aria-label="Menu categories"></nav>
     <main class="menu-main" id="menu" aria-live="polite">
     </main>
   </div>

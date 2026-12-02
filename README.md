@@ -38,6 +38,7 @@ For example, upload `pictures/mango-lassi.jpg` and add `"image": "pictures/mango
 - Set `whatsapp` in `menu.json` to the shop's international phone number using digits only, including the country code.
 - Publish the repository with GitHub Pages. Keep this folder's files together; the app can be opened at `/lassi-menu-app/` when Pages serves the repository root.
 - Use the browser's own **Install app** option on Android/desktop, or Safari's **Share → Add to Home Screen** on iPhone. Installation is not available from a `file://` URL.
+- When the app is resumed, it checks for service-worker updates and reloads once if a new worker takes control.
 - Browsers do not always show an automatic install prompt. On Chrome, use the browser menu's **Install app** or **Install page as app** option. If it is missing after publishing, open the HTTPS Pages URL, reload once, and clear the site's stored data in browser settings before trying again.
 
 For a local preview, run `python3 -m http.server 8000` from the repository root and open `http://localhost:8000/lassi-menu-app/`.

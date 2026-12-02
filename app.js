@@ -6,56 +6,64 @@ const cart = new Map();
 const selectedOptions = new Map();
 const labels = {
   en: {
-    all: 'All', search: 'Search the menu', selectLanguage: 'Language', categories: 'Menu categories',
+    all: 'All', search: 'Search the menu', clearSearch: 'Clear search', selectLanguage: 'Language', categories: 'Menu categories',
     dietaryFilter: 'Dietary filter', allItems: 'All items', veg: 'Veg', nonVeg: 'Non-Veg',
     tagline: 'Fresh, fast & tasty',
-    noResults: 'No menu items match the selected filters.', add: 'Add',
+    noResults: 'No menu items match the selected filters.', searchHint: 'Try a shorter search or check the spelling.', add: 'Add',
     chooseOption: 'Choose an option', chooseShort: 'Choose', item: 'item', items: 'items',
     ready: 'Ready to order on WhatsApp', placeOrder: 'Place order',
     viewCart: 'View cart', yourCart: 'Your cart', cartEmpty: 'Your cart is empty.',
     cartHelp: 'Review items and quantities before placing your order.',
     subtotal: 'Subtotal', remove: 'Remove', continueShopping: 'Continue shopping',
     orderTitle: 'Your details', orderHelp: 'Your order will open in WhatsApp so you can send it to the shop.',
-    nameOptional: 'Name (optional)', yourName: 'Your name', phone: 'Phone number',
+    orderType: 'Order type', delivery: 'Delivery', takeaway: 'Takeaway',
+    name: 'Name', nameOptional: 'Name (optional)', yourName: 'Your name', phone: 'Phone number',
     yourPhone: 'Your phone number', address: 'Delivery address',
     addressPlaceholder: 'House number, street, area', cancel: 'Cancel',
-    continueWhatsApp: 'Continue to WhatsApp', invalidDetails: 'Enter a valid phone number and delivery address.',
+    continueWhatsApp: 'Continue to WhatsApp', invalidPhone: 'Enter a valid phone number.',
+    invalidDeliveryDetails: 'Enter a valid phone number and delivery address.',
     missingShopPhone: 'The shop WhatsApp number is missing or invalid in menu.json.',
     orderIntro: 'I’d like to order:', customerName: 'Name', phoneLabel: 'Phone', addressLabel: 'Address'
   },
   kn: {
-    all: 'ಎಲ್ಲಾ', search: 'ಮೆನು ಹುಡುಕಿ', selectLanguage: 'ಭಾಷೆ', categories: 'ಮೆನು ವಿಭಾಗಗಳು',
+    all: 'ಎಲ್ಲಾ', search: 'ಮೆನು ಹುಡುಕಿ', clearSearch: 'ಹುಡುಕಾಟ ತೆರವುಗೊಳಿಸಿ', selectLanguage: 'ಭಾಷೆ', categories: 'ಮೆನು ವಿಭಾಗಗಳು',
     dietaryFilter: 'ಆಹಾರ ಫಿಲ್ಟರ್', allItems: 'ಎಲ್ಲಾ ಐಟಂಗಳು', veg: 'ಸಸ್ಯಾಹಾರಿ', nonVeg: 'ಮಾಂಸಾಹಾರಿ',
     tagline: 'ತಾಜಾ, ತ್ವರಿತ ಮತ್ತು ರುಚಿಕರ',
-    noResults: 'ಆಯ್ಕೆ ಮಾಡಿದ ಫಿಲ್ಟರ್‌ಗಳಿಗೆ ಹೊಂದುವ ತಿನಿಸುಗಳು ಸಿಗಲಿಲ್ಲ.', add: 'ಸೇರಿಸಿ',
+    noResults: 'ಆಯ್ಕೆ ಮಾಡಿದ ಫಿಲ್ಟರ್‌ಗಳಿಗೆ ಹೊಂದುವ ತಿನಿಸುಗಳು ಸಿಗಲಿಲ್ಲ.',
+    searchHint: 'ಕಡಿಮೆ ಅಕ್ಷರಗಳನ್ನು ಬಳಸಿ ಅಥವಾ ಕಾಗುಣಿತ ಪರಿಶೀಲಿಸಿ.', add: 'ಸೇರಿಸಿ',
     chooseOption: 'ಆಯ್ಕೆಯನ್ನು ಆರಿಸಿ', chooseShort: 'ಆಯ್ಕೆ', item: 'ಐಟಂ', items: 'ಐಟಂಗಳು',
     ready: 'ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಆರ್ಡರ್ ಮಾಡಲು ಸಿದ್ಧ', placeOrder: 'ಆರ್ಡರ್ ಮಾಡಿ',
     viewCart: 'ಕಾರ್ಟ್ ನೋಡಿ', yourCart: 'ನಿಮ್ಮ ಕಾರ್ಟ್', cartEmpty: 'ನಿಮ್ಮ ಕಾರ್ಟ್ ಖಾಲಿಯಿದೆ.',
     cartHelp: 'ಆರ್ಡರ್ ಮಾಡುವ ಮೊದಲು ಐಟಂಗಳು ಮತ್ತು ಪ್ರಮಾಣವನ್ನು ಪರಿಶೀಲಿಸಿ.',
     subtotal: 'ಉಪಮೊತ್ತ', remove: 'ತೆಗೆದುಹಾಕಿ', continueShopping: 'ಮೆನುಗೆ ಹಿಂತಿರುಗಿ',
     orderTitle: 'ನಿಮ್ಮ ವಿವರಗಳು', orderHelp: 'ಆರ್ಡರ್ ಕಳುಹಿಸಲು ವಾಟ್ಸಾಪ್ ತೆರೆಯುತ್ತದೆ.',
-    nameOptional: 'ಹೆಸರು (ಐಚ್ಛಿಕ)', yourName: 'ನಿಮ್ಮ ಹೆಸರು', phone: 'ಫೋನ್ ಸಂಖ್ಯೆ',
+    orderType: 'ಆರ್ಡರ್ ವಿಧ', delivery: 'ಡೆಲಿವರಿ', takeaway: 'ಟೇಕ್‌ಅವೇ',
+    name: 'ಹೆಸರು', nameOptional: 'ಹೆಸರು (ಐಚ್ಛಿಕ)', yourName: 'ನಿಮ್ಮ ಹೆಸರು', phone: 'ಫೋನ್ ಸಂಖ್ಯೆ',
     yourPhone: 'ನಿಮ್ಮ ಫೋನ್ ಸಂಖ್ಯೆ', address: 'ವಿತರಣೆಯ ವಿಳಾಸ',
     addressPlaceholder: 'ಮನೆ ಸಂಖ್ಯೆ, ರಸ್ತೆ, ಪ್ರದೇಶ', cancel: 'ರದ್ದುಮಾಡಿ',
-    continueWhatsApp: 'ವಾಟ್ಸಾಪ್‌ಗೆ ಮುಂದುವರಿಯಿರಿ', invalidDetails: 'ಸರಿಯಾದ ಫೋನ್ ಸಂಖ್ಯೆ ಮತ್ತು ವಿತರಣೆಯ ವಿಳಾಸ ನಮೂದಿಸಿ.',
+    continueWhatsApp: 'ವಾಟ್ಸಾಪ್‌ಗೆ ಮುಂದುವರಿಯಿರಿ', invalidPhone: 'ಸರಿಯಾದ ಫೋನ್ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ.',
+    invalidDeliveryDetails: 'ಸರಿಯಾದ ಫೋನ್ ಸಂಖ್ಯೆ ಮತ್ತು ವಿತರಣೆಯ ವಿಳಾಸ ನಮೂದಿಸಿ.',
     missingShopPhone: 'menu.json ನಲ್ಲಿ ಅಂಗಡಿಯ ವಾಟ್ಸಾಪ್ ಸಂಖ್ಯೆ ಇಲ್ಲ ಅಥವಾ ತಪ್ಪಾಗಿದೆ.',
     orderIntro: 'ನನಗೆ ಈ ಆರ್ಡರ್ ಬೇಕು:', customerName: 'ಹೆಸರು', phoneLabel: 'ಫೋನ್', addressLabel: 'ವಿಳಾಸ'
   },
   ur: {
-    all: 'سب', search: 'مینو تلاش کریں', selectLanguage: 'زبان', categories: 'مینو کی اقسام',
+    all: 'سب', search: 'مینو تلاش کریں', clearSearch: 'تلاش صاف کریں', selectLanguage: 'زبان', categories: 'مینو کی اقسام',
     dietaryFilter: 'غذائی فلٹر', allItems: 'تمام آئٹمز', veg: 'ویج', nonVeg: 'نان ویج',
     tagline: 'تازہ، جلدی اور مزیدار',
-    noResults: 'منتخب فلٹرز کے مطابق کوئی آئٹم نہیں ملا۔', add: 'شامل کریں',
+    noResults: 'منتخب فلٹرز کے مطابق کوئی آئٹم نہیں ملا۔',
+    searchHint: 'کم حروف سے تلاش کریں یا ہجے درست کریں۔', add: 'شامل کریں',
     chooseOption: 'آپشن چنیں', chooseShort: 'آپشن', item: 'آئٹم', items: 'آئٹمز',
     ready: 'واٹس ایپ پر آرڈر بھیجنے کو تیار', placeOrder: 'آرڈر بھیجیں',
     viewCart: 'کارٹ دیکھیں', yourCart: 'آپ کا کارٹ', cartEmpty: 'آپ کا کارٹ خالی ہے۔',
     cartHelp: 'آرڈر دینے سے پہلے آئٹمز اور تعداد دیکھ لیں۔',
     subtotal: 'کل رقم', remove: 'ہٹائیں', continueShopping: 'مینو پر واپس جائیں',
     orderTitle: 'آپ کی تفصیل', orderHelp: 'آرڈر دکان کو بھیجنے کے لیے واٹس ایپ کھلے گا۔',
-    nameOptional: 'نام (ضروری نہیں)', yourName: 'اپنا نام', phone: 'فون نمبر',
+    orderType: 'آرڈر کی قسم', delivery: 'ڈیلیوری', takeaway: 'ٹیک اوے',
+    name: 'نام', nameOptional: 'نام (ضروری نہیں)', yourName: 'اپنا نام', phone: 'فون نمبر',
     yourPhone: 'اپنا فون نمبر', address: 'ڈیلیوری کا پتہ',
     addressPlaceholder: 'مکان نمبر، گلی، علاقہ', cancel: 'منسوخ',
-    continueWhatsApp: 'واٹس ایپ پر آگے بڑھیں', invalidDetails: 'صحیح فون نمبر اور ڈیلیوری کا پتہ درج کریں۔',
+    continueWhatsApp: 'واٹس ایپ پر آگے بڑھیں', invalidPhone: 'درست فون نمبر درج کریں۔',
+    invalidDeliveryDetails: 'صحیح فون نمبر اور ڈیلیوری کا پتہ درج کریں۔',
     missingShopPhone: 'menu.json میں دکان کا واٹس ایپ نمبر موجود نہیں یا غلط ہے۔',
     orderIntro: 'مجھے یہ آرڈر دینا ہے:', customerName: 'نام', phoneLabel: 'فون', addressLabel: 'پتہ'
   }
@@ -66,9 +74,79 @@ let currentLanguage = 'en';
 let selectedCategory = 'all';
 let searchTerm = '';
 let selectedDietary = 'all';
+let searchDebounce;
 
 function t(key) {
   return labels[currentLanguage][key] || labels.en[key];
+}
+
+function normalizeSearchText(value) {
+  return value.normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLocaleLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .trim();
+}
+
+function editDistanceWithin(left, right, limit) {
+  if (Math.abs(left.length - right.length) > limit) return limit + 1;
+  let previous = Array.from({ length: right.length + 1 }, (_, index) => index);
+
+  for (let i = 1; i <= left.length; i++) {
+    const current = [i];
+    let rowMinimum = i;
+    for (let j = 1; j <= right.length; j++) {
+      current[j] = Math.min(
+        current[j - 1] + 1,
+        previous[j] + 1,
+        previous[j - 1] + (left[i - 1] === right[j - 1] ? 0 : 1)
+      );
+      rowMinimum = Math.min(rowMinimum, current[j]);
+    }
+    if (rowMinimum > limit) return limit + 1;
+    previous = current;
+  }
+  return previous[right.length];
+}
+
+function scoreSearchText(value, queryTokens) {
+  const normalized = normalizeSearchText(value);
+  const words = normalized.split(/\s+/).filter(Boolean);
+  let score = 0;
+
+  for (const queryToken of queryTokens) {
+    let bestScore = 0;
+    for (const word of words) {
+      if (word === queryToken) bestScore = Math.max(bestScore, 100);
+      else if (word.startsWith(queryToken)) bestScore = Math.max(bestScore, 80);
+      else if (queryToken.length >= 4 && word.length >= 4) {
+        const distanceLimit = queryToken.length >= 6 ? 2 : 1;
+        const distance = editDistanceWithin(queryToken, word, distanceLimit);
+        if (distance <= distanceLimit) bestScore = Math.max(bestScore, 60 - distance * 10);
+      }
+    }
+    if (!bestScore) return -1;
+    score += bestScore;
+  }
+
+  return score + (normalized.includes(queryTokens.join(' ')) ? 150 : 0);
+}
+
+function scoreMenuItem(category, item, queryTokens) {
+  const localized = localizedItem(item);
+  const categoryName = localizedCategory(category);
+  const fullText = [
+    category.name, categoryName, item.name, item.description,
+    localized.name, localized.description
+  ].join(' ');
+  const fullScore = scoreSearchText(fullText, queryTokens);
+  if (fullScore < 0) return -1;
+
+  const titleScore = scoreSearchText(
+    `${category.name} ${categoryName} ${item.name} ${localized.name}`,
+    queryTokens
+  );
+  return fullScore + (titleScore >= 0 ? 120 : 0);
 }
 
 function localizedCategory(category) {
@@ -92,16 +170,14 @@ function setLanguage(language) {
   document.documentElement.lang = currentLanguage === 'ur' ? 'ur-IN' : currentLanguage;
   document.documentElement.dir = currentLanguage === 'ur' ? 'rtl' : 'ltr';
   $('#search').placeholder = t('search');
-  const dietarySelect = $('#dietary-filter');
-  dietarySelect.setAttribute('aria-label', t('dietaryFilter'));
-  dietarySelect.options[0].textContent = t('allItems');
-  dietarySelect.options[1].textContent = t('veg');
-  dietarySelect.options[2].textContent = t('nonVeg');
-  $('#language-picker').replaceChildren(renderLanguagePicker());
+  $('#search').setAttribute('aria-label', t('search'));
+  $('#clear-search').setAttribute('aria-label', t('clearSearch'));
+  $('#dietary-filter').setAttribute('aria-label', t('dietaryFilter'));
   $('#categories').setAttribute('aria-label', t('categories'));
   $('#brand-home').setAttribute('aria-label', menuData.title);
   $('#view-cart').textContent = t('viewCart');
   $('#open-order').textContent = t('placeOrder');
+  renderDietaryFilter();
   renderCategories();
   renderMenu();
 }
@@ -141,6 +217,26 @@ function showDialog(title, helpText) {
   if (helpText) dialogContent.append(element('p', 'dialog-help', helpText));
 }
 
+function updateCategoryRailHint() {
+  const rail = $('#categories');
+  const wrapper = rail.parentElement;
+  const lastCategory = rail.lastElementChild;
+  if (!lastCategory) {
+    wrapper.classList.remove('has-overflow', 'is-at-end');
+    return;
+  }
+
+  const hasOverflow = rail.scrollWidth > rail.clientWidth + 1;
+  const rtl = getComputedStyle(rail).direction === 'rtl';
+  const railBounds = rail.getBoundingClientRect();
+  const lastBounds = lastCategory.getBoundingClientRect();
+  const atEnd = rtl
+    ? lastBounds.left >= railBounds.left - 1
+    : lastBounds.right <= railBounds.right + 1;
+  wrapper.classList.toggle('has-overflow', hasOverflow);
+  wrapper.classList.toggle('is-at-end', hasOverflow && atEnd);
+}
+
 function renderCategories() {
   const root = $('#categories');
   root.replaceChildren();
@@ -162,6 +258,7 @@ function renderCategories() {
     choice.append(icon, element('span', '', category.id === 'all' ? category.name : localizedCategory(category)));
     root.append(choice);
   }
+  requestAnimationFrame(updateCategoryRailHint);
 }
 
 function renderMenu() {
@@ -172,33 +269,45 @@ function renderMenu() {
 
   const tagline = currentLanguage === 'en' ? (menuData.tagline || t('tagline')) : t('tagline');
   if (tagline) menuRoot.append(element('p', 'tagline', tagline));
-  const query = searchTerm.trim().toLocaleLowerCase();
+  const query = normalizeSearchText(searchTerm);
+  const queryTokens = query.split(/\s+/).filter(Boolean);
   let matches = 0;
 
-  const appendCategory = category => {
-    const items = category.items.filter(item => {
-      if (selectedDietary !== 'all' && item.dietary !== selectedDietary) return false;
-      const localized = localizedItem(item);
-      const searchable = `${item.name} ${item.description || ''} ${localized.name} ${localized.description}`.toLocaleLowerCase();
-      return !query || searchable.includes(query);
-    });
-    if (!items.length) return;
-
-    menuRoot.append(element('h2', 'category-title', localizedCategory(category)));
-    const grid = element('div', 'product-grid');
-    for (const item of items) grid.append(renderProduct(category, item));
-    menuRoot.append(grid);
-    matches += items.length;
-  };
-
+  const categoryResults = [];
   for (const category of menuData.categories) {
     if (category.visible === false) continue;
     if (selectedCategory === 'all' && category.id === 'todays-offers') continue;
     if (selectedCategory !== 'all' && selectedCategory !== category.id) continue;
-    appendCategory(category);
+
+    const items = category.items.map(item => ({
+      item,
+      score: queryTokens.length ? scoreMenuItem(category, item, queryTokens) : 0
+    })).filter(result => {
+      if (selectedDietary !== 'all' && result.item.dietary !== selectedDietary) return false;
+      return result.score >= 0;
+    });
+    if (!items.length) continue;
+    if (queryTokens.length) items.sort((left, right) => right.score - left.score);
+    categoryResults.push({ category, items });
   }
 
-  if (!matches) menuRoot.append(element('p', 'empty-state', t('noResults')));
+  if (queryTokens.length) {
+    categoryResults.sort((left, right) => right.items[0].score - left.items[0].score);
+  }
+
+  for (const { category, items } of categoryResults) {
+    menuRoot.append(element('h2', 'category-title', localizedCategory(category)));
+    const grid = element('div', 'product-grid');
+    for (const { item } of items) grid.append(renderProduct(category, item));
+    menuRoot.append(grid);
+    matches += items.length;
+  }
+
+  if (!matches) {
+    const emptyState = element('p', 'empty-state', t('noResults'));
+    if (queryTokens.length) emptyState.append(element('small', 'empty-state-hint', t('searchHint')));
+    menuRoot.append(emptyState);
+  }
   renderCart();
 }
 
@@ -231,7 +340,16 @@ function renderProduct(category, item) {
 
   if (item.size) photo.append(element('span', 'size-label', item.size));
   card.append(photo);
-  card.append(element('div', 'product-name', localized.name));
+  const productName = element('div', 'product-name');
+  productName.append(element('span', 'product-name-text', localized.name));
+  if (item.dietary === 'veg' || item.dietary === 'non-veg') {
+    const markerClass = item.dietary === 'veg' ? 'dietary-marker--veg' : 'dietary-marker--non-veg';
+    const marker = element('span', `dietary-marker ${markerClass}`);
+    marker.setAttribute('role', 'img');
+    marker.setAttribute('aria-label', item.dietary === 'veg' ? t('veg') : t('nonVeg'));
+    productName.append(marker);
+  }
+  card.append(productName);
   if (localized.description) card.append(element('div', 'product-description', localized.description));
   if (item.options?.length) {
     card.append(renderOptionPicker(item));
@@ -266,23 +384,6 @@ function renderOptionPicker(item) {
   });
 }
 
-function renderLanguagePicker() {
-  const options = [
-    { id: 'en', label: 'English', display: 'English' },
-    { id: 'kn', label: 'ಕನ್ನಡ', display: 'ಕನ್ನಡ' },
-    { id: 'ur', label: 'اردو (دکنی)', display: 'اردو (دکنی)' }
-  ];
-  return renderCustomDropdown({
-    id: 'language',
-    className: 'language-picker',
-    label: t('selectLanguage'),
-    placeholder: t('selectLanguage'),
-    selectedId: currentLanguage,
-    options,
-    onSelect: setLanguage
-  });
-}
-
 function renderCustomDropdown({ id, className, label, placeholder, selectedId, options, onSelect }) {
   const selectedIndex = options.findIndex(option => option.id === selectedId);
   const selectedOption = options[selectedIndex];
@@ -298,7 +399,16 @@ function renderCustomDropdown({ id, className, label, placeholder, selectedId, o
     optionNode.id = `${listbox.id}-${index}`;
     optionNode.setAttribute('role', 'option');
     optionNode.setAttribute('aria-selected', String(option.id === selectedId));
-    optionNode.append(element('span', 'custom-dropdown-option-name', option.label));
+    const optionName = element('span', 'custom-dropdown-option-name', option.label);
+    if (option.indicator) {
+      const optionLabel = element('span', 'custom-dropdown-option-label');
+      const indicator = element('span', `dietary-marker ${option.indicator}`);
+      indicator.setAttribute('aria-hidden', 'true');
+      optionLabel.append(optionName, indicator);
+      optionNode.append(optionLabel);
+    } else {
+      optionNode.append(optionName);
+    }
     const details = element('span', 'custom-dropdown-option-details');
     if (option.detail) details.append(element('span', 'custom-dropdown-option-detail', option.detail));
     const check = element('span', 'custom-dropdown-option-check', '✓');
@@ -327,6 +437,19 @@ function renderCustomDropdown({ id, className, label, placeholder, selectedId, o
   const value = element('span', 'custom-dropdown-value', selectedOption?.display || placeholder);
   const chevron = element('span', 'custom-dropdown-chevron');
   chevron.setAttribute('aria-hidden', 'true');
+  const chevronIcon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  chevronIcon.setAttribute('viewBox', '0 0 16 16');
+  chevronIcon.setAttribute('width', '16');
+  chevronIcon.setAttribute('height', '16');
+  const chevronPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  chevronPath.setAttribute('d', 'M4 6 8 10 12 6');
+  chevronPath.setAttribute('fill', 'none');
+  chevronPath.setAttribute('stroke', 'currentColor');
+  chevronPath.setAttribute('stroke-width', '1.8');
+  chevronPath.setAttribute('stroke-linecap', 'round');
+  chevronPath.setAttribute('stroke-linejoin', 'round');
+  chevronIcon.append(chevronPath);
+  chevron.append(chevronIcon);
   trigger.append(value, chevron);
 
   function setActiveOption(index) {
@@ -391,6 +514,27 @@ function closeCustomDropdown(picker) {
   const trigger = picker.querySelector('.custom-dropdown-trigger');
   trigger.setAttribute('aria-expanded', 'false');
   trigger.removeAttribute('aria-activedescendant');
+}
+
+function renderDietaryFilter() {
+  const root = $('#dietary-filter');
+  root.replaceChildren(renderCustomDropdown({
+    id: 'dietary-filter',
+    className: 'dietary-picker',
+    label: t('dietaryFilter'),
+    placeholder: t('allItems'),
+    selectedId: selectedDietary,
+    options: [
+      { id: 'all', label: t('allItems'), display: t('allItems') },
+      { id: 'veg', label: t('veg'), display: t('veg'), indicator: 'dietary-marker--veg' },
+      { id: 'non-veg', label: t('nonVeg'), display: t('nonVeg'), indicator: 'dietary-marker--non-veg' }
+    ],
+    onSelect: dietary => {
+      selectedDietary = dietary;
+      renderDietaryFilter();
+      renderMenu();
+    }
+  }));
 }
 
 function cartKey(itemId, optionId) {
@@ -533,24 +677,51 @@ function orderMessage(details) {
     lines.push(`${entry.quantity} × ${localized.name}${optionText} · ₹${price}`);
   }
   const greeting = currentLanguage === 'ur' ? 'السلام علیکم' : currentLanguage === 'kn' ? 'ನಮಸ್ಕಾರ' : 'Hello';
-  return `${greeting} ${menuData.title}! ${t('orderIntro')}\n\n${lines.join('\n')}\n\n${t('customerName')}: ${details.name || '-'}\n${t('phoneLabel')}: ${details.phone}\n${t('addressLabel')}: ${details.address}`;
+  const orderDetails = [
+    `${t('orderType')}: ${t(details.orderType)}`,
+    `${t('customerName')}: ${details.name || '-'}`,
+    `${t('phoneLabel')}: ${details.phone}`
+  ];
+  if (details.orderType === 'delivery') orderDetails.push(`${t('addressLabel')}: ${details.address}`);
+  return `${greeting} ${menuData.title}! ${t('orderIntro')}\n\n${lines.join('\n')}\n\n${orderDetails.join('\n')}`;
 }
 
 function openOrderDialog() {
   showDialog(t('orderTitle'), t('orderHelp'));
   const form = document.createElement('form');
   form.className = 'order-form';
-  const details = { name: '', phone: '', address: '' };
+  const details = { name: '', phone: '', address: '', orderType: 'delivery' };
   const name = field(t('nameOptional'), '', value => { details.name = value; }, 'text', t('yourName'));
   const phone = field(t('phone'), '', value => { details.phone = value; }, 'tel', t('yourPhone'));
   phone.input.required = true;
   phone.input.inputMode = 'tel';
+  phone.input.autocomplete = 'tel';
   const address = element('label', 'field', t('address'));
   const addressInput = document.createElement('textarea');
-  addressInput.required = true;
+  address.classList.add('order-address');
   addressInput.placeholder = t('addressPlaceholder');
   addressInput.addEventListener('input', () => { details.address = addressInput.value; });
   address.append(addressInput);
+  const orderTypeControl = element('div', 'order-type-control');
+  orderTypeControl.append(element('span', 'order-type-label', t('orderType')));
+  const orderTypeButtons = element('div', 'order-type-toggle');
+  orderTypeButtons.setAttribute('role', 'group');
+  orderTypeButtons.setAttribute('aria-label', t('orderType'));
+  const updateOrderType = orderType => {
+    details.orderType = orderType;
+    const isTakeaway = orderType === 'takeaway';
+    deliveryButton.setAttribute('aria-pressed', String(!isTakeaway));
+    takeawayButton.setAttribute('aria-pressed', String(isTakeaway));
+    name.input.required = isTakeaway;
+    name.label.firstChild.textContent = isTakeaway ? t('name') : t('nameOptional');
+    address.hidden = isTakeaway;
+    addressInput.required = !isTakeaway;
+  };
+  const deliveryButton = button(t('delivery'), 'order-type-button', () => updateOrderType('delivery'));
+  const takeawayButton = button(t('takeaway'), 'order-type-button', () => updateOrderType('takeaway'));
+  orderTypeButtons.append(deliveryButton, takeawayButton);
+  orderTypeControl.append(orderTypeButtons);
+  updateOrderType('delivery');
   const status = element('p', 'dialog-status');
   status.setAttribute('role', 'alert');
   const actions = element('div', 'dialog-actions');
@@ -558,12 +729,12 @@ function openOrderDialog() {
   const submit = element('button', 'button button-primary', t('continueWhatsApp'));
   submit.type = 'submit';
   actions.append(submit);
-  form.append(name.label, phone.label, address, status, actions);
+  form.append(orderTypeControl, name.label, phone.label, address, status, actions);
   form.addEventListener('submit', event => {
     event.preventDefault();
     const phoneDigits = details.phone.replace(/\D/g, '');
-    if (phoneDigits.length < 10 || !details.address.trim()) {
-      status.textContent = t('invalidDetails');
+    if (phoneDigits.length < 10 || (details.orderType === 'delivery' && !details.address.trim())) {
+      status.textContent = details.orderType === 'delivery' ? t('invalidDeliveryDetails') : t('invalidPhone');
       return;
     }
     const shopNumber = String(menuData.whatsapp || '').replace(/\D/g, '');
@@ -603,13 +774,24 @@ async function start() {
     return;
   }
 
-  $('#search').addEventListener('input', event => {
-    searchTerm = event.target.value;
-    renderMenu();
+  const searchInput = $('#search');
+  const clearSearch = $('#clear-search');
+  const categoryRail = $('#categories');
+  categoryRail.addEventListener('scroll', () => requestAnimationFrame(updateCategoryRailHint), { passive: true });
+  window.addEventListener('resize', updateCategoryRailHint);
+  searchInput.addEventListener('input', () => {
+    searchTerm = searchInput.value;
+    clearSearch.hidden = !searchTerm.trim();
+    window.clearTimeout(searchDebounce);
+    searchDebounce = window.setTimeout(renderMenu, 100);
   });
-  $('#dietary-filter').addEventListener('change', event => {
-    selectedDietary = event.target.value;
+  clearSearch.addEventListener('click', () => {
+    window.clearTimeout(searchDebounce);
+    searchInput.value = '';
+    searchTerm = '';
+    clearSearch.hidden = true;
     renderMenu();
+    searchInput.focus();
   });
   $('#view-cart').addEventListener('click', openCartDialog);
   $('#open-order').addEventListener('click', openOrderDialog);
@@ -624,7 +806,30 @@ async function start() {
   setLanguage('en');
 
   if ('serviceWorker' in navigator && window.isSecureContext && location.protocol !== 'file:') {
+    let firstControllerChange = !navigator.serviceWorker.controller;
+    let updateCheckInProgress = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (firstControllerChange) {
+        firstControllerChange = false;
+        return;
+      }
+      window.location.reload();
+    });
     navigator.serviceWorker.register('./sw.js')
+      .then(registration => {
+        const checkForUpdates = () => {
+          if (!navigator.onLine || document.visibilityState !== 'visible' || updateCheckInProgress) return;
+          updateCheckInProgress = true;
+          registration.update()
+            .catch(error => console.error('Menu service worker update check failed:', error))
+            .finally(() => { updateCheckInProgress = false; });
+        };
+        document.addEventListener('visibilitychange', checkForUpdates);
+        window.addEventListener('pageshow', event => {
+          if (event.persisted) checkForUpdates();
+        });
+        window.addEventListener('online', checkForUpdates);
+      })
       .catch(error => console.error('Menu service worker registration failed:', error));
   }
 }

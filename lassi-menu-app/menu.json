@@ -4,6 +4,79 @@
   "whatsapp": "919611648843",
   "categories": [
     {
+      "id": "combo-offers",
+      "name": "Combo Offers",
+      "emoji": "🍱",
+      "items": [
+        {
+          "id": "veg-cheese-burger-fries-cold",
+          "name": "Veg Cheese Burger+fries+cold",
+          "price": 160,
+          "image": "pictures/Veg_Burger_Combo.jpeg",
+          "description": "Combo: veg cheese burger, fries, and cold drink.",
+          "dietary": "veg"
+        },
+        {
+          "id": "1margarita-s-1fries-1cd-s",
+          "name": "1margarita(s) +1fries + 1cd(s)",
+          "price": 220,
+          "description": "",
+          "dietary": "veg"
+        },
+        {
+          "id": "chicken-cheese-burger-fries-cold",
+          "name": "Chicken Cheese Burger+fries +cold",
+          "price": 190,
+          "image": "pictures/Chicken_Burger_combo_190.jpeg",
+          "description": "Combo: chicken cheese burger, fries, and cold drink.",
+          "dietary": "non-veg"
+        },
+        {
+          "id": "small-ckn-pizza1-ckn-popcorn1-fries2-watermelon2",
+          "name": "Small ckn Pizza1 Ckn Popcorn1 Fries2 Watermelon2",
+          "price": 560,
+          "description": "Special Offer",
+          "image": "pictures/Special_Pizza_combo_560.jpeg",
+          "dietary": "non-veg"
+        },
+        {
+          "id": "ckn-sandwich-fries-cd-s",
+          "name": "Ckn Sandwich + Fries + Cd (s)",
+          "price": 190,
+          "description": "",
+          "dietary": "non-veg"
+        },
+        {
+          "id": "3-veg-burger-1-fries-3-cd-s",
+          "name": "3 Veg Burger + 1 Fries+ 3 Cd(s)",
+          "price": 390,
+          "description": "",
+          "dietary": "veg"
+        },
+        {
+          "id": "3chkn-burger-1fries-3cd-s",
+          "name": "3chkn Burger+1fries+3cd(s)",
+          "price": 470,
+          "description": "",
+          "dietary": "non-veg"
+        },
+        {
+          "id": "1-veg-burger-1fries-1-veg-sandwich-cd-s",
+          "name": "1 Veg Burger+1fries+1 Veg Sandwich +cd(s)",
+          "price": 270,
+          "description": "",
+          "dietary": "veg"
+        },
+        {
+          "id": "1chkn-burger-1ckn-sandwich-1fries-1cd-s",
+          "name": "1chkn Burger + 1ckn Sandwich + 1fries + 1cd(s)",
+          "price": 300,
+          "description": "",
+          "dietary": "non-veg"
+        }
+      ]
+    },
+    {
       "id": "todays-offers",
       "name": "Today's Offers",
       "emoji": "🔥",
@@ -264,6 +337,7 @@
         },
         {
           "id": "garlic-cheese-bread",
+          "image": "pictures/Garlic_Bread_170.jpeg",
           "name": "Garlic Cheese Bread",
           "price": 170,
           "description": "Toasted bread with garlic and cheese.",
@@ -322,12 +396,252 @@
       ]
     },
     {
+      "id": "snacks",
+      "name": "Snacks",
+      "emoji": "🍟",
+      "items": [
+        {
+          "id": "french-fries",
+          "name": "French Fries",
+          "price": null,
+          "description": "Crispy fried potato sticks, available in small and large portions.",
+          "options": [
+            {
+              "id": "french-fries-small",
+              "name": "small",
+              "price": 80,
+              "description": "Crispy fried potato sticks, available in small and large portions."
+            },
+            {
+              "id": "french-fries-large",
+              "name": "large",
+              "price": 150,
+              "description": "Crispy fried potato sticks, available in small and large portions."
+            }
+          ],
+          "dietary": "veg"
+        },
+        {
+          "id": "masala-french-fries",
+          "name": "Masala French Fries",
+          "price": null,
+          "description": "French fries seasoned with a special blend of masala spices.",
+          "options": [
+            {
+              "id": "masala-french-fries-regular",
+              "name": "Regular",
+              "price": 100,
+              "description": "French fries seasoned with a special blend of masala spices."
+            },
+            {
+              "id": "masala-french-fries-large",
+              "name": "large",
+              "price": 190,
+              "description": "French fries seasoned with a special blend of masala spices."
+            }
+          ],
+          "dietary": "veg"
+        },
+        {
+          "id": "cheese-mayo-fries",
+          "name": "Cheese Mayo Fries",
+          "price": null,
+          "description": "Crispy fries topped with a creamy cheese and mayonnaise sauce.",
+          "options": [
+            {
+              "id": "cheese-mayo-fries-regular",
+              "name": "Regular",
+              "price": 100,
+              "description": "Crispy fries topped with a creamy cheese and mayonnaise sauce."
+            },
+            {
+              "id": "cheese-mayo-fries-large",
+              "name": "large",
+              "price": 200,
+              "description": "Crispy fries topped with a creamy cheese and mayonnaise sauce."
+            }
+          ],
+          "dietary": "veg"
+        },
+        {
+          "id": "sweet-corn",
+          "name": "Sweet Corn",
+          "price": 60,
+          "description": "Boiled sweet corn kernels, a simple and tasty snack.",
+          "dietary": "veg"
+        },
+        {
+          "id": "masala-sweet-corn",
+          "name": "Masala Sweet Corn",
+          "price": 60,
+          "description": "Sweet corn kernels seasoned with a flavorful masala spice blend.",
+          "dietary": "veg"
+        },
+        {
+          "id": "aloo-tikki",
+          "name": "Aloo Tikki",
+          "price": 90,
+          "description": "Spiced potato patty, fried until golden and crispy.",
+          "dietary": "veg"
+        },
+        {
+          "id": "potato-wedges",
+          "name": "Potato Wedges",
+          "price": 90,
+          "description": "Thick-cut potato wedges, seasoned and fried to perfection.",
+          "dietary": "veg"
+        },
+        {
+          "id": "potato-smileys",
+          "name": "Potato Smileys",
+          "price": 90,
+          "description": "Fun, smile-shaped potato bites, crispy on the outside and soft inside.",
+          "dietary": "veg"
+        },
+        {
+          "id": "veg-nuggets",
+          "name": "Veg Nuggets",
+          "price": 90,
+          "description": "Crispy fried nuggets made with a mix of vegetables.",
+          "dietary": "veg"
+        },
+        {
+          "id": "veggie-finger",
+          "name": "Veggie Finger",
+          "price": 90,
+          "description": "Long, crispy sticks made from mixed vegetables.",
+          "dietary": "veg"
+        },
+        {
+          "id": "chesse-mini-samosa",
+          "name": "Chesse Mini Samosa",
+          "price": 90,
+          "description": "Small, crispy samosas filled with savory cheese.",
+          "dietary": "veg"
+        },
+        {
+          "id": "garlic-potato-pops",
+          "name": "Garlic Potato Pops",
+          "price": 90,
+          "description": "Bite-sized potato snacks infused with garlic flavor.",
+          "dietary": "veg"
+        },
+        {
+          "id": "chesse-shots",
+          "name": "Chesse Shots",
+          "price": 90,
+          "description": "Crispy, cheesy bites, perfect for a quick snack.",
+          "dietary": "veg"
+        },
+        {
+          "id": "chicken-loaded",
+          "image": "pictures/Chicken_Loaded_170.jpeg",
+          "name": "Chicken Loaded",
+          "price": 170,
+          "description": "Delicious chicken prepared in two exciting flavors: classic or spicy Peri Peri.",
+          "dietary": "non-veg"
+        },
+        {
+          "id": "chicken-loaded-no-fries",
+          "name": "Chicken Loaded No Fries",
+          "price": 180,
+          "description": "",
+          "dietary": "non-veg"
+        },
+        {
+          "id": "peri-peri-chicken-loaded",
+          "name": "Peri Peri Chicken Loaded",
+          "price": 190,
+          "description": "Delicious chicken prepared in two exciting flavors: classic or spicy Peri Peri.",
+          "dietary": "non-veg"
+        },
+        {
+          "id": "chicken-popcorn",
+          "name": "Chicken Popcorn",
+          "price": null,
+          "description": "",
+          "image": "pictures/Popcorn.jpeg",
+          "options": [
+            {
+              "id": "chicken-popcorn-small",
+              "name": "Small",
+              "price": 150
+            },
+            {
+              "id": "chicken-popcorn-large",
+              "name": "Large",
+              "price": 290
+            }
+          ],
+          "dietary": "non-veg"
+        },
+        {
+          "id": "extra-mayonnaise",
+          "name": "Extra Mayonnaise",
+          "price": null,
+          "description": "",
+          "options": [
+            {
+              "id": "extra-mayonnaise-small",
+              "name": "Small",
+              "price": 30
+            },
+            {
+              "id": "extra-mayonnaise-medium",
+              "name": "Medium",
+              "price": 50
+            },
+            {
+              "id": "extra-mayonnaise-large",
+              "name": "Large",
+              "price": 60
+            }
+          ],
+          "dietary": "veg"
+        },
+        {
+          "id": "extra-cheese",
+          "name": "Extra Cheese",
+          "price": null,
+          "description": "",
+          "options": [
+            {
+              "id": "extra-cheese-small",
+              "name": "Small",
+              "price": 60
+            },
+            {
+              "id": "extra-cheese-large",
+              "name": "Large",
+              "price": 100
+            }
+          ],
+          "dietary": "veg"
+        },
+        {
+          "id": "extra-roti",
+          "name": "Extra Roti",
+          "price": 10,
+          "description": "",
+          "dietary": "veg"
+        },
+        {
+          "id": "extra-sauce",
+          "name": "Extra Sauce",
+          "price": 30,
+          "description": "",
+          "dietary": "veg"
+        }
+      ]
+    },
+    {
       "id": "burger",
       "name": "Burger",
       "emoji": "🍔",
       "items": [
         {
           "id": "veg-chesse-burger",
+          "image": "pictures/Veg_Cheese_Burger_100.jpeg",
           "name": "Veg Chesse Burger",
           "price": 100,
           "description": "A delicious vegetarian cheese burger.",
@@ -356,6 +670,7 @@
         },
         {
           "id": "veg-burger-2-1",
+          "image": "pictures/Veg_2+1_Burger_260.jpeg",
           "name": "Veg Burger 2+1",
           "price": 260,
           "description": "",
@@ -573,75 +888,72 @@
       ]
     },
     {
-      "id": "combo-offers",
-      "name": "Combo Offers",
-      "emoji": "🍱",
+      "id": "lassis",
+      "name": "Lassis",
+      "emoji": "🥛",
       "items": [
         {
-          "id": "veg-cheese-burger-fries-cold",
-          "name": "Veg Cheese Burger+fries+cold",
-          "price": 160,
-          "image": "pictures/Veg_Burger_Combo.jpeg",
-          "description": "Combo: veg cheese burger, fries, and cold drink.",
+          "id": "sweet-lassi",
+          "name": "Sweet Lassi",
+          "price": 50,
+          "description": "A traditional Indian yogurt-based drink, sweet and creamy.",
           "dietary": "veg"
         },
         {
-          "id": "1margarita-s-1fries-1cd-s",
-          "name": "1margarita(s) +1fries + 1cd(s)",
-          "price": 220,
-          "description": "",
+          "id": "banana-lassi",
+          "name": "Banana Lassi",
+          "price": 60,
+          "description": "A creamy and wholesome lassi blended with fresh bananas.",
           "dietary": "veg"
         },
         {
-          "id": "chicken-cheese-burger-fries-cold",
-          "name": "Chicken Cheese Burger+fries +cold",
-          "price": 190,
-          "image": "pictures/Chicken_Burger_combo_190.jpeg",
-          "description": "Combo: chicken cheese burger, fries, and cold drink.",
-          "dietary": "non-veg"
-        },
-        {
-          "id": "small-ckn-pizza1-ckn-popcorn1-fries2-watermelon2",
-          "name": "Small ckn Pizza1 Ckn Popcorn1 Fries2 Watermelon2",
-          "price": 560,
-          "description": "Special Offer",
-          "image": "pictures/Special_Pizza_combo_560.jpeg",
-          "dietary": "non-veg"
-        },
-        {
-          "id": "ckn-sandwich-fries-cd-s",
-          "name": "Ckn Sandwich + Fries + Cd (s)",
-          "price": 190,
-          "description": "",
-          "dietary": "non-veg"
-        },
-        {
-          "id": "3-veg-burger-1-fries-3-cd-s",
-          "name": "3 Veg Burger + 1 Fries+ 3 Cd(s)",
-          "price": 390,
-          "description": "",
+          "id": "mango-lassi",
+          "name": "Mango Lassi",
+          "price": 60,
+          "description": "A rich and fruity lassi made with sweet mango pulp.",
           "dietary": "veg"
         },
         {
-          "id": "3chkn-burger-1fries-3cd-s",
-          "name": "3chkn Burger+1fries+3cd(s)",
-          "price": 470,
-          "description": "",
-          "dietary": "non-veg"
-        },
-        {
-          "id": "1-veg-burger-1fries-1-veg-sandwich-cd-s",
-          "name": "1 Veg Burger+1fries+1 Veg Sandwich +cd(s)",
-          "price": 270,
-          "description": "",
+          "id": "fruit-lassi",
+          "name": "Fruit Lassi",
+          "price": 70,
+          "description": "A refreshing lassi blended with a medley of various fruits.",
           "dietary": "veg"
         },
         {
-          "id": "1chkn-burger-1ckn-sandwich-1fries-1cd-s",
-          "name": "1chkn Burger + 1ckn Sandwich + 1fries + 1cd(s)",
-          "price": 300,
-          "description": "",
-          "dietary": "non-veg"
+          "id": "strawberry-lassi",
+          "name": "Strawberry Lassi",
+          "price": 70,
+          "description": "A delightful and creamy lassi featuring the sweet taste of strawberries.",
+          "dietary": "veg"
+        },
+        {
+          "id": "chocolate-lassi",
+          "name": "Chocolate Lassi",
+          "price": 70,
+          "description": "A decadent lassi with a rich and satisfying chocolate flavor.",
+          "dietary": "veg"
+        },
+        {
+          "id": "saffron-lassi",
+          "name": "Saffron Lassi",
+          "price": 70,
+          "description": "A luxurious lassi infused with the delicate aroma and color of saffron.",
+          "dietary": "veg"
+        },
+        {
+          "id": "dry-fruit-lassi",
+          "name": "Dry Fruit Lassi",
+          "price": 100,
+          "description": "A nutritious and rich lassi blended with a variety of healthy dry fruits.",
+          "dietary": "veg"
+        },
+        {
+          "id": "shahi-lassi",
+          "name": "Shahi Lassi",
+          "price": 100,
+          "description": "A royal and indulgent lassi, often richer and creamier with added nuts.",
+          "dietary": "veg"
         }
       ]
     },
@@ -659,6 +971,7 @@
         },
         {
           "id": "coffee-on-the-rocks",
+          "image": "pictures/Coffee_On_The_Rocks_70.jpeg",
           "name": "Coffee On The Rocks",
           "price": 70,
           "description": "A classic cold coffee served over ice.",
@@ -673,6 +986,7 @@
         },
         {
           "id": "mud-coffee",
+          "image": "pictures/Mud_Coffee_100.jpeg",
           "name": "Mud Coffee",
           "price": 100,
           "description": "A thick and rich cold coffee, similar to a 'mudslide' consistency.",
@@ -680,6 +994,7 @@
         },
         {
           "id": "ferrerro-coffee",
+          "image": "pictures/Ferror_Coffee_100.jpeg",
           "name": "Ferrerro Coffee",
           "price": 100,
           "description": "A luxurious cold coffee flavored with Ferrero Rocher or Belgian chocolate notes.",
@@ -687,9 +1002,83 @@
         },
         {
           "id": "belgium-coffee",
+          "image": "pictures/Blegium_coffee_100.jpeg",
           "name": "Belgium Coffee",
           "price": 100,
           "description": "A luxurious cold coffee flavored with Ferrero Rocher or Belgian chocolate notes.",
+          "dietary": "veg"
+        }
+      ]
+    },
+    {
+      "id": "fresh-juice",
+      "name": "Fresh Juice",
+      "emoji": "🍹",
+      "items": [
+        {
+          "id": "pineapple-juice",
+          "image": "pictures/Pineapple_60.jpeg",
+          "name": "Pineapple Juice",
+          "price": 60,
+          "description": "A refreshing and tangy juice made from fresh pineapples.",
+          "dietary": "veg"
+        },
+        {
+          "id": "water-melon-juice",
+          "name": "Water Melon Juice",
+          "price": 60,
+          "description": "A hydrating and sweet juice made from fresh watermelon.",
+          "dietary": "veg"
+        },
+        {
+          "id": "mosambi-juice",
+          "name": "Mosambi Juice",
+          "price": 60,
+          "description": "A sweet and slightly tart juice made from fresh mosambi (sweet lime).",
+          "dietary": "veg"
+        },
+        {
+          "id": "musk-melon-juice",
+          "name": "Musk Melon Juice",
+          "price": 60,
+          "description": "A fragrant and sweet juice made from fresh musk melon.",
+          "dietary": "veg"
+        },
+        {
+          "id": "grape-pulpy",
+          "image": "pictures/Grape_Pulpy_60.jpeg",
+          "name": "Grape Pulpy",
+          "price": 60,
+          "description": "",
+          "dietary": "veg"
+        },
+        {
+          "id": "pulpy-grape-2-1",
+          "name": "Pulpy Grape 2+1",
+          "price": 130,
+          "description": "",
+          "dietary": "veg"
+        },
+        {
+          "id": "grape-pulpy1",
+          "image": "pictures/Grape_Pulpy_60.jpeg",
+          "name": "Grape Pulpy1",
+          "price": 60,
+          "description": "",
+          "dietary": "veg"
+        },
+        {
+          "id": "grape-pulpy-buy-2-get-1",
+          "name": "Grape Pulpy Buy 2 Get 1",
+          "price": 130,
+          "description": "",
+          "dietary": "veg"
+        },
+        {
+          "id": "grape-pulpy-full-pack",
+          "name": "Grape Pulpy Full Pack",
+          "price": 290,
+          "description": "",
           "dietary": "veg"
         }
       ]
@@ -775,6 +1164,7 @@
         },
         {
           "id": "death-by-chocolate",
+          "image": "pictures/Death_By_Choclate_130.jpeg",
           "name": "Death By Chocolate",
           "price": 130,
           "description": "An intensely rich chocolate dessert, a chocoholic's dream.",
@@ -789,6 +1179,7 @@
         },
         {
           "id": "gudbud",
+          "image": "pictures/Gudbud_130.jpeg",
           "name": "Gudbud",
           "price": 130,
           "description": "A mixed ice cream sundae with various toppings and flavors.",
@@ -817,6 +1208,7 @@
         },
         {
           "id": "sizzling-brownie-hot-chocolate",
+          "image": "pictures/Sizzling_Brownie_Hot_140.jpeg",
           "name": "Sizzling Brownie - Hot Chocolate",
           "price": 140,
           "description": "A warm, sizzling brownie served with hot chocolate.",
@@ -1141,7 +1533,7 @@
     },
     {
       "id": "specials",
-      "name": "Specials",
+      "name": "Ice Cream Special",
       "emoji": "✨",
       "items": [
         {
@@ -1205,365 +1597,6 @@
           "name": "Watermelon Sundae",
           "price": 320,
           "description": "A refreshing and sweet sundae featuring fresh and juicy watermelon.",
-          "dietary": "veg"
-        }
-      ]
-    },
-    {
-      "id": "mocktails",
-      "name": "Mocktails",
-      "emoji": "🥤",
-      "items": [
-        {
-          "id": "banana-milkshake",
-          "name": "Banana Milkshake",
-          "price": 60,
-          "description": "A refreshing banana-flavored mocktail.",
-          "dietary": "veg"
-        },
-        {
-          "id": "chickoo-sapota",
-          "name": "Chickoo / Sapota",
-          "price": 80,
-          "description": "A sweet mocktail made from chickoo (sapota).",
-          "dietary": "veg"
-        },
-        {
-          "id": "sapota",
-          "name": "Sapota",
-          "price": 70,
-          "description": "A sweet mocktail made from chickoo (sapota).",
-          "dietary": "veg"
-        },
-        {
-          "id": "musk-melon",
-          "name": "Musk Melon",
-          "price": 60,
-          "description": "A cool and refreshing musk melon mocktail.",
-          "dietary": "veg"
-        },
-        {
-          "id": "anar",
-          "name": "Anar",
-          "price": 80,
-          "description": "A delightful blend of pomegranate (anar) and apple in a mocktail.",
-          "dietary": "veg"
-        },
-        {
-          "id": "apple-shake",
-          "name": "Apple Shake",
-          "price": 80,
-          "description": "A delightful blend of pomegranate (anar) and apple in a mocktail.",
-          "dietary": "veg"
-        },
-        {
-          "id": "avocado",
-          "name": "Avocado",
-          "price": 80,
-          "description": "A creamy mocktail featuring avocado, also known as butter fruit.",
-          "dietary": "veg"
-        },
-        {
-          "id": "butter-fruit",
-          "name": "Butter Fruit",
-          "price": 80,
-          "description": "A creamy mocktail featuring avocado, also known as butter fruit.",
-          "dietary": "veg"
-        },
-        {
-          "id": "mango-avocado",
-          "name": "Mango Avocado",
-          "price": 80,
-          "description": "A tropical mocktail combining mango and creamy avocado.",
-          "dietary": "veg"
-        },
-        {
-          "id": "strawberry-avocado",
-          "name": "Strawberry Avocado",
-          "price": 80,
-          "description": "A unique mocktail with the sweet tartness of strawberry and creamy avocado.",
-          "dietary": "veg"
-        },
-        {
-          "id": "frozen-bourbon",
-          "name": "Frozen Bourbon",
-          "price": 90,
-          "description": "A chilled and refreshing mocktail with a bourbon flavor profile.",
-          "dietary": "veg"
-        },
-        {
-          "id": "hopschotch-butterscotch",
-          "name": "Hopschotch Butterscotch",
-          "price": 90,
-          "description": "A sweet and fun mocktail with a butterscotch flavor.",
-          "dietary": "veg"
-        },
-        {
-          "id": "blue-berry-dryfruit",
-          "name": "Blue Berry Dryfruit",
-          "price": 130,
-          "description": "A mocktail blending blueberry and dry fruit flavors.",
-          "dietary": "veg"
-        },
-        {
-          "id": "blue-berry-lychee",
-          "name": "Blue Berry Lychee",
-          "price": 130,
-          "description": "A sweet and tangy mocktail with blueberry and lychee.",
-          "dietary": "veg"
-        },
-        {
-          "id": "lychee-lychee",
-          "name": "Lychee & Lychee",
-          "price": 130,
-          "description": "A mocktail featuring a double dose of refreshing lychee flavor.",
-          "dietary": "veg"
-        },
-        {
-          "id": "lychee-mango",
-          "name": "Lychee & Mango",
-          "price": 130,
-          "description": "A tropical mocktail combining sweet lychee and ripe mango.",
-          "dietary": "veg"
-        },
-        {
-          "id": "berry-blue-berry-shake",
-          "name": "Berry Blue Berry Shake",
-          "price": 120,
-          "description": "A sweet shake with mixed berries and blueberries.",
-          "dietary": "veg"
-        },
-        {
-          "id": "nutella-shake",
-          "name": "Nutella Shake",
-          "price": 130,
-          "description": "A creamy and rich shake made with Nutella.",
-          "dietary": "veg"
-        },
-        {
-          "id": "banana-bonkers",
-          "name": "Banana Bonkers",
-          "price": 70,
-          "description": "A refreshing mocktail featuring the sweet and creamy flavor of banana.",
-          "dietary": "veg"
-        },
-        {
-          "id": "belgian-chocolate",
-          "name": "Belgian Chocolate",
-          "price": 70,
-          "description": "A rich and indulgent mocktail crafted with the decadent taste of Belgian chocolate.",
-          "dietary": "veg"
-        },
-        {
-          "id": "mango-alphonso",
-          "name": "Mango Alphonso",
-          "price": 70,
-          "description": "A tropical mocktail highlighting the sweet and aromatic flavor of Alphonso mango.",
-          "dietary": "veg"
-        },
-        {
-          "id": "very-bery-strawberry",
-          "name": "Very Bery Strawberry",
-          "price": 70,
-          "description": "A delightful mocktail bursting with the sweet and fruity essence of fresh strawberries.",
-          "dietary": "veg"
-        },
-        {
-          "id": "ferraro-automatic",
-          "name": "Ferraro Automatic",
-          "price": 70,
-          "description": "A unique and luxurious mocktail inspired by the classic Ferraro Rocher chocolate.",
-          "dietary": "veg"
-        },
-        {
-          "id": "green-mojito",
-          "name": "Green Mojito",
-          "price": 70,
-          "description": "A refreshing mocktail available in vibrant green or rich kesar pista flavors.",
-          "dietary": "veg"
-        },
-        {
-          "id": "kesar-pista-shake",
-          "name": "Kesar Pista Shake",
-          "price": 70,
-          "description": "A refreshing mocktail available in vibrant green or rich kesar pista flavors.",
-          "dietary": "veg"
-        },
-        {
-          "id": "tropical-mixfruit",
-          "name": "Tropical Mixfruit",
-          "price": 70,
-          "description": "A lively mocktail blending a variety of sweet and tangy tropical fruits.",
-          "dietary": "veg"
-        },
-        {
-          "id": "vanilla-shake",
-          "name": "Vanilla Shake",
-          "price": 70,
-          "description": "A smooth and classic mocktail with the sweet and comforting flavor of vanilla.",
-          "dietary": "veg"
-        },
-        {
-          "id": "body-cooler",
-          "name": "Body Cooler",
-          "price": 70,
-          "description": "A revitalizing mocktail designed to cool and refresh, perfect for hot days.",
-          "dietary": "veg"
-        },
-        {
-          "id": "mango-strawberry",
-          "name": "Mango Strawberry",
-          "price": 80,
-          "description": "A delightful mocktail combining the sweet richness of mango with the fresh tartness of strawberry.",
-          "dietary": "veg"
-        },
-        {
-          "id": "belgian-chips",
-          "name": "Belgian Chips",
-          "price": 80,
-          "description": "A unique mocktail featuring the distinctive flavor inspired by Belgian chocolate chips.",
-          "dietary": "veg"
-        },
-        {
-          "id": "brownie-shake",
-          "name": "Brownie Shake",
-          "price": 90,
-          "description": "A rich and creamy shake infused with the irresistible taste of chocolate brownies.",
-          "dietary": "veg"
-        },
-        {
-          "id": "oreo-shake",
-          "name": "Oreo Shake",
-          "price": 90,
-          "description": "A delicious and creamy shake featuring the popular cookie flavor, Oroe.",
-          "dietary": "veg"
-        },
-        {
-          "id": "strawberry-with-ice",
-          "name": "Strawberry With Ice",
-          "price": 90,
-          "description": "A chilled and refreshing drink made with fresh strawberries, served over ice.",
-          "dietary": "veg"
-        },
-        {
-          "id": "tender-coconut",
-          "name": "Tender Coconut",
-          "price": 90,
-          "description": "A natural and hydrating drink made from the refreshing water of tender coconuts.",
-          "dietary": "veg"
-        },
-        {
-          "id": "sharjah",
-          "name": "Sharjah",
-          "price": 90,
-          "description": "A popular and refreshing Sharjah-style drink, often a blend of fruits and milk.",
-          "dietary": "veg"
-        },
-        {
-          "id": "dry-fruit-shake",
-          "name": "Dry Fruit Shake",
-          "price": null,
-          "description": "A nutritious and energy-boosting shake blended with a rich assortment of dry fruits.",
-          "options": [
-            {
-              "id": "dry-fruit-shake-small",
-              "name": "Small",
-              "price": 130,
-              "description": "A nutritious and energy-boosting shake blended with a rich assortment of dry fruits."
-            }
-          ],
-          "dietary": "veg"
-        },
-        {
-          "id": "mississippi-mud",
-          "name": "Mississippi Mud",
-          "price": 100,
-          "description": "A decadent and rich shake, inspired by the classic Mississippi Mud dessert.",
-          "dietary": "veg"
-        },
-        {
-          "id": "oreo-mud",
-          "name": "Oreo Mud",
-          "price": 100,
-          "description": "A delightful shake combining the flavors of rich Oreo mud and crunchy Kitkat.",
-          "image": "pictures/Oreo_Mud_100.jpeg",
-          "dietary": "veg"
-        },
-        {
-          "id": "kitkat-mud",
-          "name": "Kitkat Mud",
-          "price": 100,
-          "description": "A delightful shake combining the flavors of rich Oreo mud and crunchy Kitkat.",
-          "dietary": "veg"
-        },
-        {
-          "id": "choco-more-chocolate",
-          "name": "Choco More Chocolate",
-          "price": 100,
-          "description": "An intensely rich and extra chocolatey shake for true chocolate enthusiasts.",
-          "dietary": "veg"
-        },
-        {
-          "id": "black-current-shake",
-          "name": "Black Current Shake",
-          "price": 100,
-          "description": "A sweet and tangy shake made with the distinct flavor of black current berries.",
-          "dietary": "veg"
-        },
-        {
-          "id": "green-pista",
-          "name": "Green Pista",
-          "price": 70,
-          "description": "",
-          "dietary": "veg"
-        },
-        {
-          "id": "master-shake",
-          "name": "Master Shake",
-          "price": null,
-          "description": "",
-          "image": "pictures/Maste_Shake.jpeg",
-          "options": [
-            {
-              "id": "master-shake-chocolate",
-              "name": "Chocolate",
-              "price": 150
-            },
-            {
-              "id": "master-shake-butterscotch",
-              "name": "Butterscotch",
-              "price": 150
-            },
-            {
-              "id": "master-shake-mango",
-              "name": "Mango",
-              "price": 150
-            },
-            {
-              "id": "master-shake-strawberry",
-              "name": "Strawberry",
-              "price": 150
-            },
-            {
-              "id": "master-shake-vanilla",
-              "name": "Vanilla",
-              "price": 150
-            }
-          ],
-          "dietary": "veg"
-        },
-        {
-          "id": "anjeer-shake",
-          "name": "Anjeer Shake",
-          "price": 130,
-          "description": "",
-          "dietary": "veg"
-        },
-        {
-          "id": "kit-kat-shake",
-          "name": "Kit Kat Shake",
-          "price": 100,
-          "description": "",
           "dietary": "veg"
         }
       ]
@@ -1639,187 +1672,13 @@
       ]
     },
     {
-      "id": "fresh-juice",
-      "name": "Fresh Juice",
-      "emoji": "🍹",
-      "items": [
-        {
-          "id": "pineapple-juice",
-          "name": "Pineapple Juice",
-          "price": 60,
-          "description": "A refreshing and tangy juice made from fresh pineapples.",
-          "dietary": "veg"
-        },
-        {
-          "id": "water-melon-juice",
-          "name": "Water Melon Juice",
-          "price": 60,
-          "description": "A hydrating and sweet juice made from fresh watermelon.",
-          "dietary": "veg"
-        },
-        {
-          "id": "mosambi-juice",
-          "name": "Mosambi Juice",
-          "price": 60,
-          "description": "A sweet and slightly tart juice made from fresh mosambi (sweet lime).",
-          "dietary": "veg"
-        },
-        {
-          "id": "musk-melon-juice",
-          "name": "Musk Melon Juice",
-          "price": 60,
-          "description": "A fragrant and sweet juice made from fresh musk melon.",
-          "dietary": "veg"
-        },
-        {
-          "id": "grape-pulpy",
-          "name": "Grape Pulpy",
-          "price": 60,
-          "description": "",
-          "dietary": "veg"
-        },
-        {
-          "id": "pulpy-grape-2-1",
-          "name": "Pulpy Grape 2+1",
-          "price": 130,
-          "description": "",
-          "dietary": "veg"
-        },
-        {
-          "id": "grape-pulpy1",
-          "name": "Grape Pulpy1",
-          "price": 60,
-          "description": "",
-          "dietary": "veg"
-        },
-        {
-          "id": "grape-pulpy-buy-2-get-1",
-          "name": "Grape Pulpy Buy 2 Get 1",
-          "price": 130,
-          "description": "",
-          "dietary": "veg"
-        },
-        {
-          "id": "grape-pulpy-full-pack",
-          "name": "Grape Pulpy Full Pack",
-          "price": 290,
-          "description": "",
-          "dietary": "veg"
-        }
-      ]
-    },
-    {
-      "id": "lime-juices",
-      "name": "Lime Juices",
-      "emoji": "🍋",
-      "items": [
-        {
-          "id": "fresh-lime-juice",
-          "name": "Fresh Lime Juice",
-          "price": 50,
-          "description": "A classic and zesty juice made from freshly squeezed limes.",
-          "dietary": "veg"
-        },
-        {
-          "id": "jaljeera-lime-juice",
-          "name": "Jaljeera Lime Juice",
-          "price": 60,
-          "description": "A tangy and spicy lime juice infused with traditional jaljeera masala.",
-          "dietary": "veg"
-        },
-        {
-          "id": "ginger-lime-juice",
-          "name": "Ginger Lime Juice",
-          "price": 50,
-          "description": "A refreshing lime juice with a warm, spicy kick of ginger.",
-          "dietary": "veg"
-        },
-        {
-          "id": "morocan-mint-lime-juice",
-          "name": "Morocan Mint Lime Juice",
-          "price": 60,
-          "description": "A cool and invigorating lime juice infused with aromatic Moroccan mint.",
-          "dietary": "veg"
-        }
-      ]
-    },
-    {
-      "id": "lassis",
-      "name": "Lassis",
-      "emoji": "🥛",
-      "items": [
-        {
-          "id": "sweet-lassi",
-          "name": "Sweet Lassi",
-          "price": 50,
-          "description": "A traditional Indian yogurt-based drink, sweet and creamy.",
-          "dietary": "veg"
-        },
-        {
-          "id": "banana-lassi",
-          "name": "Banana Lassi",
-          "price": 60,
-          "description": "A creamy and wholesome lassi blended with fresh bananas.",
-          "dietary": "veg"
-        },
-        {
-          "id": "mango-lassi",
-          "name": "Mango Lassi",
-          "price": 60,
-          "description": "A rich and fruity lassi made with sweet mango pulp.",
-          "dietary": "veg"
-        },
-        {
-          "id": "fruit-lassi",
-          "name": "Fruit Lassi",
-          "price": 70,
-          "description": "A refreshing lassi blended with a medley of various fruits.",
-          "dietary": "veg"
-        },
-        {
-          "id": "strawberry-lassi",
-          "name": "Strawberry Lassi",
-          "price": 70,
-          "description": "A delightful and creamy lassi featuring the sweet taste of strawberries.",
-          "dietary": "veg"
-        },
-        {
-          "id": "chocolate-lassi",
-          "name": "Chocolate Lassi",
-          "price": 70,
-          "description": "A decadent lassi with a rich and satisfying chocolate flavor.",
-          "dietary": "veg"
-        },
-        {
-          "id": "saffron-lassi",
-          "name": "Saffron Lassi",
-          "price": 70,
-          "description": "A luxurious lassi infused with the delicate aroma and color of saffron.",
-          "dietary": "veg"
-        },
-        {
-          "id": "dry-fruit-lassi",
-          "name": "Dry Fruit Lassi",
-          "price": 100,
-          "description": "A nutritious and rich lassi blended with a variety of healthy dry fruits.",
-          "dietary": "veg"
-        },
-        {
-          "id": "shahi-lassi",
-          "name": "Shahi Lassi",
-          "price": 100,
-          "description": "A royal and indulgent lassi, often richer and creamier with added nuts.",
-          "dietary": "veg"
-        }
-      ]
-    },
-    {
       "id": "faloodas",
       "name": "Faloodas",
       "emoji": "🍧",
       "items": [
         {
           "id": "cream-falooda",
+          "image": "pictures/Cream_falooda_90.jpeg",
           "name": "Cream Falooda",
           "price": 90,
           "description": "A popular Indian cold dessert drink with vermicelli, basil seeds, and cream.",
@@ -1827,6 +1686,7 @@
         },
         {
           "id": "kesar-falooda",
+          "image": "pictures/Kesar_falooda_100.jpeg",
           "name": "Kesar Falooda",
           "price": 100,
           "description": "A fragrant and delicious falooda flavored with aromatic saffron (kesar).",
@@ -1834,6 +1694,7 @@
         },
         {
           "id": "kulfi-falooda",
+          "image": "pictures/Kulfi_falooda_100.jpeg",
           "name": "Kulfi Falooda",
           "price": 100,
           "description": "A sweet Indian dessert drink with Kulfi.",
@@ -1841,6 +1702,7 @@
         },
         {
           "id": "anjeer-falooda",
+          "image": "pictures/Anjeer_Falooda_100.jpeg",
           "name": "Anjeer Falooda",
           "price": 100,
           "description": "A sweet Indian dessert drink with figs.",
@@ -1848,6 +1710,7 @@
         },
         {
           "id": "delhi-style-falooda",
+          "image": "pictures/Delhi_Style_Falooda_100.jpeg",
           "name": "Delhi Style Falooda",
           "price": 100,
           "description": "A sweet Indian dessert drink prepared in Delhi style.",
@@ -1855,6 +1718,7 @@
         },
         {
           "id": "mango-falooda",
+          "image": "pictures/Mango_falooda_100.jpeg",
           "name": "Mango Falooda",
           "price": 100,
           "description": "A sweet Indian dessert drink featuring mango.",
@@ -1862,6 +1726,7 @@
         },
         {
           "id": "desert-falooda",
+          "image": "pictures/Desert_falooda_100.jpeg",
           "name": "Desert Falooda",
           "price": 100,
           "description": "A sweet Indian dessert drink featuring mango.",
@@ -1869,9 +1734,45 @@
         },
         {
           "id": "royal-falooda",
+          "image": "pictures/Royal_falooda_130.jpeg",
           "name": "Royal Falooda",
           "price": 130,
           "description": "A rich and grand sweet Indian dessert drink.",
+          "dietary": "veg"
+        }
+      ]
+    },
+    {
+      "id": "mojitos",
+      "name": "Mojitos",
+      "emoji": "🍃",
+      "items": [
+        {
+          "id": "blue-lime-mojito",
+          "name": "Blue Lime Mojito",
+          "price": 70,
+          "description": "A cool and refreshing mojito featuring vibrant blue lime flavor.",
+          "dietary": "veg"
+        },
+        {
+          "id": "blue-berry-mojito",
+          "name": "Blue Berry Mojito",
+          "price": 70,
+          "description": "A sweet and tangy mojito made with juicy blueberries and refreshing mint.",
+          "dietary": "veg"
+        },
+        {
+          "id": "mint-lime-mojito",
+          "name": "Mint Lime Mojito",
+          "price": 70,
+          "description": "A classic and invigorating mojito with fresh mint and zesty lime.",
+          "dietary": "veg"
+        },
+        {
+          "id": "pineapple-lime-mojito",
+          "name": "Pineapple Lime Mojito",
+          "price": 70,
+          "description": "A tropical and refreshing mojito combining sweet pineapple with tangy lime.",
           "dietary": "veg"
         }
       ]
@@ -1954,36 +1855,409 @@
       ]
     },
     {
-      "id": "mojitos",
-      "name": "Mojitos",
-      "emoji": "🍃",
+      "id": "lime-juices",
+      "name": "Lime Juices",
+      "emoji": "🍋",
       "items": [
         {
-          "id": "blue-lime-mojito",
-          "name": "Blue Lime Mojito",
-          "price": 70,
-          "description": "A cool and refreshing mojito featuring vibrant blue lime flavor.",
+          "id": "fresh-lime-juice",
+          "name": "Fresh Lime Juice",
+          "price": 50,
+          "description": "A classic and zesty juice made from freshly squeezed limes.",
           "dietary": "veg"
         },
         {
-          "id": "blue-berry-mojito",
-          "name": "Blue Berry Mojito",
-          "price": 70,
-          "description": "A sweet and tangy mojito made with juicy blueberries and refreshing mint.",
+          "id": "jaljeera-lime-juice",
+          "name": "Jaljeera Lime Juice",
+          "price": 60,
+          "description": "A tangy and spicy lime juice infused with traditional jaljeera masala.",
           "dietary": "veg"
         },
         {
-          "id": "mint-lime-mojito",
-          "name": "Mint Lime Mojito",
-          "price": 70,
-          "description": "A classic and invigorating mojito with fresh mint and zesty lime.",
+          "id": "ginger-lime-juice",
+          "name": "Ginger Lime Juice",
+          "price": 50,
+          "description": "A refreshing lime juice with a warm, spicy kick of ginger.",
           "dietary": "veg"
         },
         {
-          "id": "pineapple-lime-mojito",
-          "name": "Pineapple Lime Mojito",
+          "id": "morocan-mint-lime-juice",
+          "name": "Morocan Mint Lime Juice",
+          "price": 60,
+          "description": "A cool and invigorating lime juice infused with aromatic Moroccan mint.",
+          "dietary": "veg"
+        }
+      ]
+    },
+    {
+      "id": "mocktails",
+      "name": "Mocktails",
+      "emoji": "🥤",
+      "items": [
+        {
+          "id": "banana-milkshake",
+          "name": "Banana Milkshake",
+          "price": 60,
+          "description": "A refreshing banana-flavored mocktail.",
+          "dietary": "veg"
+        },
+        {
+          "id": "chickoo-sapota",
+          "name": "Chickoo / Sapota",
+          "price": 80,
+          "description": "A sweet mocktail made from chickoo (sapota).",
+          "dietary": "veg"
+        },
+        {
+          "id": "sapota",
+          "image": "pictures/Sapota_70.jpeg",
+          "name": "Sapota",
           "price": 70,
-          "description": "A tropical and refreshing mojito combining sweet pineapple with tangy lime.",
+          "description": "A sweet mocktail made from chickoo (sapota).",
+          "dietary": "veg"
+        },
+        {
+          "id": "musk-melon",
+          "image": "pictures/Musk_melon_60.jpeg",
+          "name": "Musk Melon",
+          "price": 60,
+          "description": "A cool and refreshing musk melon mocktail.",
+          "dietary": "veg"
+        },
+        {
+          "id": "anar",
+          "image": "pictures/Anar_80.jpeg",
+          "name": "Anar",
+          "price": 80,
+          "description": "A delightful blend of pomegranate (anar) and apple in a mocktail.",
+          "dietary": "veg"
+        },
+        {
+          "id": "apple-shake",
+          "image": "pictures/Apple_Shake_80.jpeg",
+          "name": "Apple Shake",
+          "price": 80,
+          "description": "A delightful blend of pomegranate (anar) and apple in a mocktail.",
+          "dietary": "veg"
+        },
+        {
+          "id": "avocado",
+          "image": "pictures/Avcodo_80.jpeg",
+          "name": "Avocado",
+          "price": 80,
+          "description": "A creamy mocktail featuring avocado, also known as butter fruit.",
+          "dietary": "veg"
+        },
+        {
+          "id": "butter-fruit",
+          "name": "Butter Fruit",
+          "price": 80,
+          "description": "A creamy mocktail featuring avocado, also known as butter fruit.",
+          "dietary": "veg"
+        },
+        {
+          "id": "mango-avocado",
+          "name": "Mango Avocado",
+          "price": 80,
+          "description": "A tropical mocktail combining mango and creamy avocado.",
+          "dietary": "veg"
+        },
+        {
+          "id": "strawberry-avocado",
+          "name": "Strawberry Avocado",
+          "price": 80,
+          "description": "A unique mocktail with the sweet tartness of strawberry and creamy avocado.",
+          "dietary": "veg"
+        },
+        {
+          "id": "frozen-bourbon",
+          "name": "Frozen Bourbon",
+          "price": 90,
+          "description": "A chilled and refreshing mocktail with a bourbon flavor profile.",
+          "dietary": "veg"
+        },
+        {
+          "id": "hopschotch-butterscotch",
+          "name": "Hopschotch Butterscotch",
+          "price": 90,
+          "description": "A sweet and fun mocktail with a butterscotch flavor.",
+          "dietary": "veg"
+        },
+        {
+          "id": "blue-berry-dryfruit",
+          "name": "Blue Berry Dryfruit",
+          "price": 130,
+          "description": "A mocktail blending blueberry and dry fruit flavors.",
+          "dietary": "veg"
+        },
+        {
+          "id": "blue-berry-lychee",
+          "name": "Blue Berry Lychee",
+          "price": 130,
+          "description": "A sweet and tangy mocktail with blueberry and lychee.",
+          "dietary": "veg"
+        },
+        {
+          "id": "lychee-lychee",
+          "image": "pictures/Lyche_Lyche_130.jpeg",
+          "name": "Lychee & Lychee",
+          "price": 130,
+          "description": "A mocktail featuring a double dose of refreshing lychee flavor.",
+          "dietary": "veg"
+        },
+        {
+          "id": "lychee-mango",
+          "name": "Lychee & Mango",
+          "price": 130,
+          "description": "A tropical mocktail combining sweet lychee and ripe mango.",
+          "dietary": "veg"
+        },
+        {
+          "id": "berry-blue-berry-shake",
+          "name": "Berry Blue Berry Shake",
+          "price": 120,
+          "description": "A sweet shake with mixed berries and blueberries.",
+          "dietary": "veg"
+        },
+        {
+          "id": "nutella-shake",
+          "image": "pictures/Nutella_shake_130.jpeg",
+          "name": "Nutella Shake",
+          "price": 130,
+          "description": "A creamy and rich shake made with Nutella.",
+          "dietary": "veg"
+        },
+        {
+          "id": "banana-bonkers",
+          "name": "Banana Bonkers",
+          "price": 70,
+          "description": "A refreshing mocktail featuring the sweet and creamy flavor of banana.",
+          "dietary": "veg"
+        },
+        {
+          "id": "belgian-chocolate",
+          "name": "Belgian Chocolate",
+          "price": 70,
+          "description": "A rich and indulgent mocktail crafted with the decadent taste of Belgian chocolate.",
+          "dietary": "veg"
+        },
+        {
+          "id": "mango-alphonso",
+          "name": "Mango Alphonso",
+          "price": 70,
+          "description": "A tropical mocktail highlighting the sweet and aromatic flavor of Alphonso mango.",
+          "dietary": "veg"
+        },
+        {
+          "id": "very-bery-strawberry",
+          "image": "pictures/Very_berry_Stawberry_70.jpeg",
+          "name": "Very Bery Strawberry",
+          "price": 70,
+          "description": "A delightful mocktail bursting with the sweet and fruity essence of fresh strawberries.",
+          "dietary": "veg"
+        },
+        {
+          "id": "ferraro-automatic",
+          "name": "Ferraro Automatic",
+          "price": 70,
+          "description": "A unique and luxurious mocktail inspired by the classic Ferraro Rocher chocolate.",
+          "dietary": "veg"
+        },
+        {
+          "id": "green-mojito",
+          "name": "Green Mojito",
+          "price": 70,
+          "description": "A refreshing mocktail available in vibrant green or rich kesar pista flavors.",
+          "dietary": "veg"
+        },
+        {
+          "id": "kesar-pista-shake",
+          "name": "Kesar Pista Shake",
+          "price": 70,
+          "description": "A refreshing mocktail available in vibrant green or rich kesar pista flavors.",
+          "dietary": "veg"
+        },
+        {
+          "id": "tropical-mixfruit",
+          "name": "Tropical Mixfruit",
+          "price": 70,
+          "description": "A lively mocktail blending a variety of sweet and tangy tropical fruits.",
+          "dietary": "veg"
+        },
+        {
+          "id": "vanilla-shake",
+          "name": "Vanilla Shake",
+          "price": 70,
+          "description": "A smooth and classic mocktail with the sweet and comforting flavor of vanilla.",
+          "dietary": "veg"
+        },
+        {
+          "id": "body-cooler",
+          "name": "Body Cooler",
+          "price": 70,
+          "description": "A revitalizing mocktail designed to cool and refresh, perfect for hot days.",
+          "dietary": "veg"
+        },
+        {
+          "id": "mango-strawberry",
+          "name": "Mango Strawberry",
+          "price": 80,
+          "description": "A delightful mocktail combining the sweet richness of mango with the fresh tartness of strawberry.",
+          "dietary": "veg"
+        },
+        {
+          "id": "belgian-chips",
+          "name": "Belgian Chips",
+          "price": 80,
+          "description": "A unique mocktail featuring the distinctive flavor inspired by Belgian chocolate chips.",
+          "dietary": "veg"
+        },
+        {
+          "id": "brownie-shake",
+          "image": "pictures/Brownie_shake_90.jpeg",
+          "name": "Brownie Shake",
+          "price": 90,
+          "description": "A rich and creamy shake infused with the irresistible taste of chocolate brownies.",
+          "dietary": "veg"
+        },
+        {
+          "id": "oreo-shake",
+          "name": "Oreo Shake",
+          "price": 90,
+          "description": "A delicious and creamy shake featuring the popular cookie flavor, Oroe.",
+          "dietary": "veg"
+        },
+        {
+          "id": "strawberry-with-ice",
+          "name": "Strawberry With Ice",
+          "price": 90,
+          "description": "A chilled and refreshing drink made with fresh strawberries, served over ice.",
+          "dietary": "veg"
+        },
+        {
+          "id": "tender-coconut",
+          "name": "Tender Coconut",
+          "price": 90,
+          "description": "A natural and hydrating drink made from the refreshing water of tender coconuts.",
+          "dietary": "veg"
+        },
+        {
+          "id": "sharjah",
+          "name": "Sharjah",
+          "price": 90,
+          "description": "A popular and refreshing Sharjah-style drink, often a blend of fruits and milk.",
+          "dietary": "veg"
+        },
+        {
+          "id": "dry-fruit-shake",
+          "image": "pictures/Dry_Fruit_Shake_130.jpeg",
+          "name": "Dry Fruit Shake",
+          "price": null,
+          "description": "A nutritious and energy-boosting shake blended with a rich assortment of dry fruits.",
+          "options": [
+            {
+              "id": "dry-fruit-shake-small",
+              "name": "Small",
+              "price": 130,
+              "description": "A nutritious and energy-boosting shake blended with a rich assortment of dry fruits."
+            }
+          ],
+          "dietary": "veg"
+        },
+        {
+          "id": "mississippi-mud",
+          "image": "pictures/Missisippi_Mud_100.jpeg",
+          "name": "Mississippi Mud",
+          "price": 100,
+          "description": "A decadent and rich shake, inspired by the classic Mississippi Mud dessert.",
+          "dietary": "veg"
+        },
+        {
+          "id": "oreo-mud",
+          "name": "Oreo Mud",
+          "price": 100,
+          "description": "A delightful shake combining the flavors of rich Oreo mud and crunchy Kitkat.",
+          "image": "pictures/Oreo_Mud_100.jpeg",
+          "dietary": "veg"
+        },
+        {
+          "id": "kitkat-mud",
+          "name": "Kitkat Mud",
+          "price": 100,
+          "description": "A delightful shake combining the flavors of rich Oreo mud and crunchy Kitkat.",
+          "dietary": "veg"
+        },
+        {
+          "id": "choco-more-chocolate",
+          "image": "pictures/Choco_more_Chocolate_100.jpeg",
+          "name": "Choco More Chocolate",
+          "price": 100,
+          "description": "An intensely rich and extra chocolatey shake for true chocolate enthusiasts.",
+          "dietary": "veg"
+        },
+        {
+          "id": "black-current-shake",
+          "name": "Black Current Shake",
+          "price": 100,
+          "description": "A sweet and tangy shake made with the distinct flavor of black current berries.",
+          "dietary": "veg"
+        },
+        {
+          "id": "green-pista",
+          "name": "Green Pista",
+          "price": 70,
+          "description": "",
+          "dietary": "veg"
+        },
+        {
+          "id": "master-shake",
+          "name": "Master Shake",
+          "price": null,
+          "description": "",
+          "image": "pictures/Maste_Shake.jpeg",
+          "options": [
+            {
+              "id": "master-shake-chocolate",
+              "name": "Chocolate",
+              "price": 150
+            },
+            {
+              "id": "master-shake-butterscotch",
+              "name": "Butterscotch",
+              "price": 150
+            },
+            {
+              "id": "master-shake-mango",
+              "name": "Mango",
+              "price": 150
+            },
+            {
+              "id": "master-shake-strawberry",
+              "name": "Strawberry",
+              "price": 150
+            },
+            {
+              "id": "master-shake-vanilla",
+              "name": "Vanilla",
+              "price": 150
+            }
+          ],
+          "dietary": "veg"
+        },
+        {
+          "id": "anjeer-shake",
+          "image": "pictures/Anjeer_shake_130.jpeg",
+          "name": "Anjeer Shake",
+          "price": 130,
+          "description": "",
+          "dietary": "veg"
+        },
+        {
+          "id": "kit-kat-shake",
+          "image": "pictures/KitKat_Shake_100.jpeg",
+          "name": "Kit Kat Shake",
+          "price": 100,
+          "description": "",
           "dietary": "veg"
         }
       ]
@@ -2075,244 +2349,6 @@
           "name": "Blueberry Smoothies",
           "price": 100,
           "description": "A refreshing blend of blueberries.",
-          "dietary": "veg"
-        }
-      ]
-    },
-    {
-      "id": "snacks",
-      "name": "Snacks",
-      "emoji": "🍟",
-      "items": [
-        {
-          "id": "french-fries",
-          "name": "French Fries",
-          "price": null,
-          "description": "Crispy fried potato sticks, available in small and large portions.",
-          "options": [
-            {
-              "id": "french-fries-small",
-              "name": "small",
-              "price": 80,
-              "description": "Crispy fried potato sticks, available in small and large portions."
-            },
-            {
-              "id": "french-fries-large",
-              "name": "large",
-              "price": 150,
-              "description": "Crispy fried potato sticks, available in small and large portions."
-            }
-          ],
-          "dietary": "veg"
-        },
-        {
-          "id": "masala-french-fries",
-          "name": "Masala French Fries",
-          "price": null,
-          "description": "French fries seasoned with a special blend of masala spices.",
-          "options": [
-            {
-              "id": "masala-french-fries-regular",
-              "name": "Regular",
-              "price": 100,
-              "description": "French fries seasoned with a special blend of masala spices."
-            },
-            {
-              "id": "masala-french-fries-large",
-              "name": "large",
-              "price": 190,
-              "description": "French fries seasoned with a special blend of masala spices."
-            }
-          ],
-          "dietary": "veg"
-        },
-        {
-          "id": "cheese-mayo-fries",
-          "name": "Cheese Mayo Fries",
-          "price": null,
-          "description": "Crispy fries topped with a creamy cheese and mayonnaise sauce.",
-          "options": [
-            {
-              "id": "cheese-mayo-fries-regular",
-              "name": "Regular",
-              "price": 100,
-              "description": "Crispy fries topped with a creamy cheese and mayonnaise sauce."
-            },
-            {
-              "id": "cheese-mayo-fries-large",
-              "name": "large",
-              "price": 200,
-              "description": "Crispy fries topped with a creamy cheese and mayonnaise sauce."
-            }
-          ],
-          "dietary": "veg"
-        },
-        {
-          "id": "sweet-corn",
-          "name": "Sweet Corn",
-          "price": 60,
-          "description": "Boiled sweet corn kernels, a simple and tasty snack.",
-          "dietary": "veg"
-        },
-        {
-          "id": "masala-sweet-corn",
-          "name": "Masala Sweet Corn",
-          "price": 60,
-          "description": "Sweet corn kernels seasoned with a flavorful masala spice blend.",
-          "dietary": "veg"
-        },
-        {
-          "id": "aloo-tikki",
-          "name": "Aloo Tikki",
-          "price": 90,
-          "description": "Spiced potato patty, fried until golden and crispy.",
-          "dietary": "veg"
-        },
-        {
-          "id": "potato-wedges",
-          "name": "Potato Wedges",
-          "price": 90,
-          "description": "Thick-cut potato wedges, seasoned and fried to perfection.",
-          "dietary": "veg"
-        },
-        {
-          "id": "potato-smileys",
-          "name": "Potato Smileys",
-          "price": 90,
-          "description": "Fun, smile-shaped potato bites, crispy on the outside and soft inside.",
-          "dietary": "veg"
-        },
-        {
-          "id": "veg-nuggets",
-          "name": "Veg Nuggets",
-          "price": 90,
-          "description": "Crispy fried nuggets made with a mix of vegetables.",
-          "dietary": "veg"
-        },
-        {
-          "id": "veggie-finger",
-          "name": "Veggie Finger",
-          "price": 90,
-          "description": "Long, crispy sticks made from mixed vegetables.",
-          "dietary": "veg"
-        },
-        {
-          "id": "chesse-mini-samosa",
-          "name": "Chesse Mini Samosa",
-          "price": 90,
-          "description": "Small, crispy samosas filled with savory cheese.",
-          "dietary": "veg"
-        },
-        {
-          "id": "garlic-potato-pops",
-          "name": "Garlic Potato Pops",
-          "price": 90,
-          "description": "Bite-sized potato snacks infused with garlic flavor.",
-          "dietary": "veg"
-        },
-        {
-          "id": "chesse-shots",
-          "name": "Chesse Shots",
-          "price": 90,
-          "description": "Crispy, cheesy bites, perfect for a quick snack.",
-          "dietary": "veg"
-        },
-        {
-          "id": "chicken-loaded",
-          "name": "Chicken Loaded",
-          "price": 170,
-          "description": "Delicious chicken prepared in two exciting flavors: classic or spicy Peri Peri.",
-          "dietary": "non-veg"
-        },
-        {
-          "id": "chicken-loaded-no-fries",
-          "name": "Chicken Loaded No Fries",
-          "price": 180,
-          "description": "",
-          "dietary": "non-veg"
-        },
-        {
-          "id": "peri-peri-chicken-loaded",
-          "name": "Peri Peri Chicken Loaded",
-          "price": 190,
-          "description": "Delicious chicken prepared in two exciting flavors: classic or spicy Peri Peri.",
-          "dietary": "non-veg"
-        },
-        {
-          "id": "chicken-popcorn",
-          "name": "Chicken Popcorn",
-          "price": null,
-          "description": "",
-          "image": "pictures/Popcorn.jpeg",
-          "options": [
-            {
-              "id": "chicken-popcorn-small",
-              "name": "Small",
-              "price": 150
-            },
-            {
-              "id": "chicken-popcorn-large",
-              "name": "Large",
-              "price": 290
-            }
-          ],
-          "dietary": "non-veg"
-        },
-        {
-          "id": "extra-mayonnaise",
-          "name": "Extra Mayonnaise",
-          "price": null,
-          "description": "",
-          "options": [
-            {
-              "id": "extra-mayonnaise-small",
-              "name": "Small",
-              "price": 30
-            },
-            {
-              "id": "extra-mayonnaise-medium",
-              "name": "Medium",
-              "price": 50
-            },
-            {
-              "id": "extra-mayonnaise-large",
-              "name": "Large",
-              "price": 60
-            }
-          ],
-          "dietary": "veg"
-        },
-        {
-          "id": "extra-cheese",
-          "name": "Extra Cheese",
-          "price": null,
-          "description": "",
-          "options": [
-            {
-              "id": "extra-cheese-small",
-              "name": "Small",
-              "price": 60
-            },
-            {
-              "id": "extra-cheese-large",
-              "name": "Large",
-              "price": 100
-            }
-          ],
-          "dietary": "veg"
-        },
-        {
-          "id": "extra-roti",
-          "name": "Extra Roti",
-          "price": 10,
-          "description": "",
-          "dietary": "veg"
-        },
-        {
-          "id": "extra-sauce",
-          "name": "Extra Sauce",
-          "price": 30,
-          "description": "",
           "dietary": "veg"
         }
       ]
