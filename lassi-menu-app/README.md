@@ -8,6 +8,8 @@ The source `Menu.csv` is imported into `menu.json`, except for the intentionally
 
 Categories are visible by default. Set `"visible": false` on a category to hide it from the category list and menu; set `"visible": true` to show it. Use unquoted JSON booleans. Today's Offers is hidden by default.
 
+Set each item's `dietary` value to `veg` or `non-veg` in `menu.json` to make it appear under the matching dietary filter.
+
 ```json
 {
   "id": "sample-pizza",

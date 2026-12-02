@@ -7,8 +7,9 @@ const selectedOptions = new Map();
 const labels = {
   en: {
     all: 'All', search: 'Search the menu', selectLanguage: 'Language', categories: 'Menu categories',
+    dietaryFilter: 'Dietary filter', allItems: 'All items', veg: 'Veg', nonVeg: 'Non-Veg',
     tagline: 'Fresh, fast & tasty',
-    noResults: 'No menu items match your search.', add: 'Add',
+    noResults: 'No menu items match the selected filters.', add: 'Add',
     chooseOption: 'Choose an option', chooseShort: 'Choose', item: 'item', items: 'items',
     ready: 'Ready to order on WhatsApp', placeOrder: 'Place order',
     viewCart: 'View cart', yourCart: 'Your cart', cartEmpty: 'Your cart is empty.',
@@ -24,8 +25,9 @@ const labels = {
   },
   kn: {
     all: 'ಎಲ್ಲಾ', search: 'ಮೆನು ಹುಡುಕಿ', selectLanguage: 'ಭಾಷೆ', categories: 'ಮೆನು ವಿಭಾಗಗಳು',
+    dietaryFilter: 'ಆಹಾರ ಫಿಲ್ಟರ್', allItems: 'ಎಲ್ಲಾ ಐಟಂಗಳು', veg: 'ಸಸ್ಯಾಹಾರಿ', nonVeg: 'ಮಾಂಸಾಹಾರಿ',
     tagline: 'ತಾಜಾ, ತ್ವರಿತ ಮತ್ತು ರುಚಿಕರ',
-    noResults: 'ಹುಡುಕಾಟಕ್ಕೆ ಹೊಂದುವ ತಿನಿಸುಗಳು ಸಿಗಲಿಲ್ಲ.', add: 'ಸೇರಿಸಿ',
+    noResults: 'ಆಯ್ಕೆ ಮಾಡಿದ ಫಿಲ್ಟರ್‌ಗಳಿಗೆ ಹೊಂದುವ ತಿನಿಸುಗಳು ಸಿಗಲಿಲ್ಲ.', add: 'ಸೇರಿಸಿ',
     chooseOption: 'ಆಯ್ಕೆಯನ್ನು ಆರಿಸಿ', chooseShort: 'ಆಯ್ಕೆ', item: 'ಐಟಂ', items: 'ಐಟಂಗಳು',
     ready: 'ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಆರ್ಡರ್ ಮಾಡಲು ಸಿದ್ಧ', placeOrder: 'ಆರ್ಡರ್ ಮಾಡಿ',
     viewCart: 'ಕಾರ್ಟ್ ನೋಡಿ', yourCart: 'ನಿಮ್ಮ ಕಾರ್ಟ್', cartEmpty: 'ನಿಮ್ಮ ಕಾರ್ಟ್ ಖಾಲಿಯಿದೆ.',
@@ -41,8 +43,9 @@ const labels = {
   },
   ur: {
     all: 'سب', search: 'مینو تلاش کریں', selectLanguage: 'زبان', categories: 'مینو کی اقسام',
+    dietaryFilter: 'غذائی فلٹر', allItems: 'تمام آئٹمز', veg: 'ویج', nonVeg: 'نان ویج',
     tagline: 'تازہ، جلدی اور مزیدار',
-    noResults: 'تلاش میں کوئی آئٹم نہیں ملا۔', add: 'شامل کریں',
+    noResults: 'منتخب فلٹرز کے مطابق کوئی آئٹم نہیں ملا۔', add: 'شامل کریں',
     chooseOption: 'آپشن چنیں', chooseShort: 'آپشن', item: 'آئٹم', items: 'آئٹمز',
     ready: 'واٹس ایپ پر آرڈر بھیجنے کو تیار', placeOrder: 'آرڈر بھیجیں',
     viewCart: 'کارٹ دیکھیں', yourCart: 'آپ کا کارٹ', cartEmpty: 'آپ کا کارٹ خالی ہے۔',
@@ -62,6 +65,7 @@ let translations = { kn: { categories: {}, items: {} }, ur: { categories: {}, it
 let currentLanguage = 'en';
 let selectedCategory = 'all';
 let searchTerm = '';
+let selectedDietary = 'all';
 
 function t(key) {
   return labels[currentLanguage][key] || labels.en[key];
@@ -88,6 +92,11 @@ function setLanguage(language) {
   document.documentElement.lang = currentLanguage === 'ur' ? 'ur-IN' : currentLanguage;
   document.documentElement.dir = currentLanguage === 'ur' ? 'rtl' : 'ltr';
   $('#search').placeholder = t('search');
+  const dietarySelect = $('#dietary-filter');
+  dietarySelect.setAttribute('aria-label', t('dietaryFilter'));
+  dietarySelect.options[0].textContent = t('allItems');
+  dietarySelect.options[1].textContent = t('veg');
+  dietarySelect.options[2].textContent = t('nonVeg');
   $('#language-picker').replaceChildren(renderLanguagePicker());
   $('#categories').setAttribute('aria-label', t('categories'));
   $('#brand-home').setAttribute('aria-label', menuData.title);
@@ -168,6 +177,7 @@ function renderMenu() {
 
   const appendCategory = category => {
     const items = category.items.filter(item => {
+      if (selectedDietary !== 'all' && item.dietary !== selectedDietary) return false;
       const localized = localizedItem(item);
       const searchable = `${item.name} ${item.description || ''} ${localized.name} ${localized.description}`.toLocaleLowerCase();
       return !query || searchable.includes(query);
@@ -595,6 +605,10 @@ async function start() {
 
   $('#search').addEventListener('input', event => {
     searchTerm = event.target.value;
+    renderMenu();
+  });
+  $('#dietary-filter').addEventListener('change', event => {
+    selectedDietary = event.target.value;
     renderMenu();
   });
   $('#view-cart').addEventListener('click', openCartDialog);

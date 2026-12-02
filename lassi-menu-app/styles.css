@@ -92,6 +92,18 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
   grid-row: 2;
 }
 
+.dietary-filter-wrap { grid-column: 1 / -1; grid-row: 3; }
+.dietary-filter-wrap select {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--tile);
+  color: var(--ink);
+}
+.dietary-filter-wrap select:focus { outline: 3px solid var(--red-soft); border-color: var(--red); }
+
 .search-wrap input {
   width: 100%;
   min-height: 42px;
@@ -132,9 +144,9 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 
 .category-rail {
   position: sticky;
-  top: 115px;
+  top: 165px;
   display: flex;
-  max-height: calc(100vh - 130px);
+  max-height: calc(100vh - 180px);
   flex-direction: column;
   gap: 10px;
   overflow: auto;
@@ -145,7 +157,7 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
   scrollbar-width: thin;
 }
 
-body.has-cart .category-rail { max-height: calc(100vh - 210px); }
+body.has-cart .category-rail { max-height: calc(100vh - 260px); }
 
 .category-button {
   display: grid;
@@ -374,11 +386,13 @@ body.has-cart .category-rail { max-height: calc(100vh - 210px); }
 .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; clip-path: inset(50%); }
 
 @media (min-width: 700px) {
-  .topbar { grid-template-columns: auto minmax(220px, 1fr) auto; max-width: 1200px; margin: 0 auto; padding: 12px 18px; }
-  .language-wrap { grid-column: 3; grid-row: 1; }
+  .topbar { grid-template-columns: auto minmax(180px, 1fr) auto auto; max-width: 1200px; margin: 0 auto; padding: 12px 18px; }
+  .language-wrap { grid-column: 4; grid-row: 1; }
   .search-wrap { grid-column: 2; grid-row: 1; }
+  .dietary-filter-wrap { grid-column: 3; grid-row: 1; width: 130px; }
   .page-layout { grid-template-columns: 94px minmax(0,1fr); max-width: 1200px; margin: 0 auto; }
   .category-rail { top: 70px; }
+  .category-rail { max-height: calc(100vh - 90px); }
   body.has-cart .category-rail { max-height: calc(100vh - 150px); }
   .category-emoji { width: 62px; height: 62px; }
   .menu-main { padding: 14px 20px 120px; }

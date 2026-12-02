@@ -13,49 +13,57 @@
           "id": "chicken-burger-buy-1-get-1",
           "name": "Chicken Burger Buy 1 Get 1",
           "price": 190,
-          "description": ""
+          "description": "",
+          "dietary": "non-veg"
         },
         {
           "id": "veg-cheese-burger-buy-1-get-1",
           "name": "Veg Cheese Burger Buy 1 Get 1",
           "price": 120,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "chicken-sandwich-1-1",
           "name": "Chicken Sandwich 1+1",
           "price": 140,
-          "description": ""
+          "description": "",
+          "dietary": "non-veg"
         },
         {
           "id": "paneer-sandwich-1-1",
           "name": "Paneer Sandwich 1+1",
           "price": 140,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "corn-sandwich-1-1",
           "name": "Corn Sandwich 1+1",
           "price": 120,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "veg-cheese-sandwich-1-1",
           "name": "Veg Cheese Sandwich 1+1",
           "price": 120,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "veg-cheese-burger",
           "name": "Veg Cheese Burger 1+1",
           "price": 100,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "veg-cheese-sandwich",
           "name": "Veg Cheese Sandwich 1+1",
           "price": 100,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "family-pack-1-1",
@@ -73,7 +81,8 @@
               "name": "One + One",
               "price": 380
             }
-          ]
+          ],
+          "dietary": "veg"
         },
         {
           "id": "amul-family-pack",
@@ -91,7 +100,8 @@
               "name": "One + One",
               "price": 250
             }
-          ]
+          ],
+          "dietary": "veg"
         }
       ]
     },
@@ -119,7 +129,8 @@
               "price": 250,
               "description": "Classic delight with tangy tomato sauce and gooey mozzarella cheese."
             }
-          ]
+          ],
+          "dietary": "veg"
         },
         {
           "id": "veg-chesse-pizza",
@@ -139,7 +150,8 @@
               "price": 250,
               "description": "Loaded with veggies and topped with a generous layer of melted cheese."
             }
-          ]
+          ],
+          "dietary": "veg"
         },
         {
           "id": "corn-chesse-pizza",
@@ -157,7 +169,8 @@
               "name": "large",
               "price": 250
             }
-          ]
+          ],
+          "dietary": "veg"
         },
         {
           "id": "paneer-cheese-pizza",
@@ -175,7 +188,8 @@
               "name": "large",
               "price": 350
             }
-          ]
+          ],
+          "dietary": "veg"
         },
         {
           "id": "crispy-chicken-pizza",
@@ -194,7 +208,8 @@
               "price": 410
             }
           ],
-          "image": "pictures/Crispy_Chicken_Pizza_210_410.jpeg"
+          "image": "pictures/Crispy_Chicken_Pizza_210_410.jpeg",
+          "dietary": "non-veg"
         },
         {
           "id": "chicken-pizza",
@@ -215,38 +230,44 @@
               "price": 350,
               "description": "chicken,cheese,veg"
             }
-          ]
+          ],
+          "dietary": "non-veg"
         },
         {
           "id": "chicken-cheese-burst",
           "name": "Chicken Cheese Burst",
           "price": 500,
-          "description": "Juicy chicken with extra cheese oozing from a soft, cheesy crust."
+          "description": "Juicy chicken with extra cheese oozing from a soft, cheesy crust.",
+          "dietary": "non-veg"
         },
         {
           "id": "paneer-cheese-burst",
           "name": "Paneer Cheese Burst",
           "price": 500,
-          "description": "Spiced paneer cubes with crunchy veggies and rich cheesy goodness."
+          "description": "Spiced paneer cubes with crunchy veggies and rich cheesy goodness.",
+          "dietary": "veg"
         },
         {
           "id": "veg-cheese-burst",
           "name": "Veg Cheese Burst",
           "price": 450,
           "image": "pictures/SP_Veg_cheese_BURST.jpeg",
-          "description": "Special Veg Pizza With Loaded Chesse And Taste"
+          "description": "Special Veg Pizza With Loaded Chesse And Taste",
+          "dietary": "veg"
         },
         {
           "id": "1veg-pizza-s-1fries-1cd-s",
           "name": "1veg Pizza(s)+1fries+1cd(s)",
           "price": 230,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "garlic-cheese-bread",
           "name": "Garlic Cheese Bread",
           "price": 170,
-          "description": "Toasted bread with garlic and cheese."
+          "description": "Toasted bread with garlic and cheese.",
+          "dietary": "veg"
         }
       ]
     },
@@ -259,38 +280,44 @@
           "id": "cheese-burst-pizza",
           "name": "Cheese Burst Pizza",
           "price": 370,
-          "description": "Special pizza with a delicious cheese burst crust."
+          "description": "Special pizza with a delicious cheese burst crust.",
+          "dietary": "veg"
         },
         {
           "id": "veg-cheese-burst-pizza",
           "name": "Veg Cheese Burst Pizza",
           "price": 450,
-          "description": "A delectable vegetarian pizza featuring a rich cheese burst crust."
+          "description": "A delectable vegetarian pizza featuring a rich cheese burst crust.",
+          "dietary": "veg"
         },
         {
           "id": "corn-cheese-burst-pizza",
           "name": "Corn Cheese Burst Pizza",
           "price": 450,
-          "description": "A delightful pizza topped with sweet corn and a delicious cheese burst crust."
+          "description": "A delightful pizza topped with sweet corn and a delicious cheese burst crust.",
+          "dietary": "veg"
         },
         {
           "id": "paneer-cheese-burst-pizza",
           "name": "Paneer Cheese Burst Pizza",
           "price": 500,
-          "description": "A vegetarian pizza made with tender paneer and a rich, cheesy burst crust."
+          "description": "A vegetarian pizza made with tender paneer and a rich, cheesy burst crust.",
+          "dietary": "veg"
         },
         {
           "id": "chicken-cheese-burst-pizza",
           "name": "Chicken Cheese Burst Pizza",
           "price": 500,
-          "description": "A savory pizza featuring chicken and a mouth-watering cheese burst crust."
+          "description": "A savory pizza featuring chicken and a mouth-watering cheese burst crust.",
+          "dietary": "non-veg"
         },
         {
           "id": "chicken-tikka-pizza",
           "name": "Chicken Tikka Pizza",
           "price": 500,
           "description": "A flavorful pizza generously topped with spicy chicken tikka pieces.",
-          "image": "pictures/Chicken_Tikka_Pizza_500.jpeg"
+          "image": "pictures/Chicken_Tikka_Pizza_500.jpeg",
+          "dietary": "non-veg"
         }
       ]
     },
@@ -303,44 +330,51 @@
           "id": "veg-chesse-burger",
           "name": "Veg Chesse Burger",
           "price": 100,
-          "description": "A delicious vegetarian cheese burger."
+          "description": "A delicious vegetarian cheese burger.",
+          "dietary": "veg"
         },
         {
           "id": "veg-chesse-burger-jumbo",
           "name": "Veg Chesse Burger Jumbo",
           "price": 120,
-          "description": "A larger vegetarian cheese burger."
+          "description": "A larger vegetarian cheese burger.",
+          "dietary": "veg"
         },
         {
           "id": "chicken-cheese-burger",
           "name": "Chicken Cheese Burger",
           "price": 140,
-          "description": "A savory chicken cheese burger."
+          "description": "A savory chicken cheese burger.",
+          "dietary": "non-veg"
         },
         {
           "id": "chicken-cheese-burger-jumbo",
           "name": "Chicken Cheese Burger Jumbo",
           "price": 150,
-          "description": "A larger savory chicken cheese burger."
+          "description": "A larger savory chicken cheese burger.",
+          "dietary": "non-veg"
         },
         {
           "id": "veg-burger-2-1",
           "name": "Veg Burger 2+1",
           "price": 260,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "chicken-burger-2-1",
           "name": "Chicken Burger 2+1",
           "price": 370,
           "description": "",
-          "image": "pictures/Chicken_2+1_Burger_370.jpeg"
+          "image": "pictures/Chicken_2+1_Burger_370.jpeg",
+          "dietary": "non-veg"
         },
         {
           "id": "veg-burger",
           "name": "Veg Burger",
           "price": 90,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         }
       ]
     },
@@ -353,31 +387,36 @@
           "id": "plain-veg-sandwich",
           "name": "Plain Veg Sandwich",
           "price": 90,
-          "description": "A simple vegetarian sandwich, a classic and light meal option."
+          "description": "A simple vegetarian sandwich, a classic and light meal option.",
+          "dietary": "veg"
         },
         {
           "id": "veg-chesse-sandwich",
           "name": "Veg Chesse Sandwich",
           "price": 100,
-          "description": "A delicious vegetarian sandwich filled with cheese and mixed vegetables."
+          "description": "A delicious vegetarian sandwich filled with cheese and mixed vegetables.",
+          "dietary": "veg"
         },
         {
           "id": "corn-chesse-sandwich",
           "name": "Corn Chesse Sandwich",
           "price": 100,
-          "description": "A delightful sandwich combining the sweetness of corn with savory cheese."
+          "description": "A delightful sandwich combining the sweetness of corn with savory cheese.",
+          "dietary": "veg"
         },
         {
           "id": "paneer-cheese-sandwich",
           "name": "Paneer Cheese Sandwich",
           "price": 120,
-          "description": "A rich and flavorful sandwich featuring Indian paneer cheese."
+          "description": "A rich and flavorful sandwich featuring Indian paneer cheese.",
+          "dietary": "veg"
         },
         {
           "id": "chicken-cheese-sandwich",
           "name": "Chicken Cheese Sandwich",
           "price": 120,
-          "description": "A savory sandwich packed with flavorful chicken and melted cheese."
+          "description": "A savory sandwich packed with flavorful chicken and melted cheese.",
+          "dietary": "non-veg"
         }
       ]
     },
@@ -391,61 +430,71 @@
           "name": "Shawarma Roll",
           "price": 90,
           "image": "pictures/Shawarma.jpeg",
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "plate-shawarma",
           "name": "Plate Shawarma",
           "price": 130,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "paneer-paradise-roll",
           "name": "Paneer Paradise Roll",
           "price": 100,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "chicken-tikka-roll",
           "name": "Chicken Tikka Roll",
           "price": 100,
-          "description": ""
+          "description": "",
+          "dietary": "non-veg"
         },
         {
           "id": "crispy-chicken-roll",
           "name": "Crispy Chicken Roll",
           "price": 100,
-          "description": ""
+          "description": "",
+          "dietary": "non-veg"
         },
         {
           "id": "only-chicken-shawerma",
           "name": "Only Chicken Shawerma",
           "price": 110,
-          "description": ""
+          "description": "",
+          "dietary": "non-veg"
         },
         {
           "id": "only-chicken-roll",
           "name": "Only Chicken Roll",
           "price": 110,
-          "description": ""
+          "description": "",
+          "dietary": "non-veg"
         },
         {
           "id": "shawarma-offer",
           "name": "Shawarma Offer",
           "price": 150,
-          "description": ""
+          "description": "",
+          "dietary": "non-veg"
         },
         {
           "id": "khabus",
           "name": "Khabus",
           "price": 10,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "only-chicken-plate-shawarma",
           "name": "Only Chicken Plate Shawarma",
           "price": 170,
-          "description": ""
+          "description": "",
+          "dietary": "non-veg"
         }
       ]
     },
@@ -471,7 +520,8 @@
               "price": 250
             }
           ],
-          "image": "pictures/Chicken_Lollipop_4_6.jpeg"
+          "image": "pictures/Chicken_Lollipop_4_6.jpeg",
+          "dietary": "non-veg"
         },
         {
           "id": "chicken-wings",
@@ -490,7 +540,8 @@
               "price": 210
             }
           ],
-          "image": "pictures/Chicken_Wings_4_6.jpeg"
+          "image": "pictures/Chicken_Wings_4_6.jpeg",
+          "dietary": "non-veg"
         },
         {
           "id": "crispy-chicken-broast",
@@ -508,14 +559,16 @@
               "name": "10 Pieces",
               "price": 530
             }
-          ]
+          ],
+          "dietary": "non-veg"
         },
         {
           "id": "crispy-fried-strips",
           "name": "Crispy Fried Strips",
           "price": 170,
           "description": "Fried Strips",
-          "image": "pictures/Strips_4pc_170.jpeg"
+          "image": "pictures/Strips_4pc_170.jpeg",
+          "dietary": "non-veg"
         }
       ]
     },
@@ -529,57 +582,66 @@
           "name": "Veg Cheese Burger+fries+cold",
           "price": 160,
           "image": "pictures/Veg_Burger_Combo.jpeg",
-          "description": "Combo: veg cheese burger, fries, and cold drink."
+          "description": "Combo: veg cheese burger, fries, and cold drink.",
+          "dietary": "veg"
         },
         {
           "id": "1margarita-s-1fries-1cd-s",
           "name": "1margarita(s) +1fries + 1cd(s)",
           "price": 220,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "chicken-cheese-burger-fries-cold",
           "name": "Chicken Cheese Burger+fries +cold",
           "price": 190,
           "image": "pictures/Chicken_Burger_combo_190.jpeg",
-          "description": "Combo: chicken cheese burger, fries, and cold drink."
+          "description": "Combo: chicken cheese burger, fries, and cold drink.",
+          "dietary": "non-veg"
         },
         {
           "id": "small-ckn-pizza1-ckn-popcorn1-fries2-watermelon2",
           "name": "Small ckn Pizza1 Ckn Popcorn1 Fries2 Watermelon2",
           "price": 560,
           "description": "Special Offer",
-          "image": "pictures/Special_Pizza_combo_560.jpeg"
+          "image": "pictures/Special_Pizza_combo_560.jpeg",
+          "dietary": "non-veg"
         },
         {
           "id": "ckn-sandwich-fries-cd-s",
           "name": "Ckn Sandwich + Fries + Cd (s)",
           "price": 190,
-          "description": ""
+          "description": "",
+          "dietary": "non-veg"
         },
         {
           "id": "3-veg-burger-1-fries-3-cd-s",
           "name": "3 Veg Burger + 1 Fries+ 3 Cd(s)",
           "price": 390,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "3chkn-burger-1fries-3cd-s",
           "name": "3chkn Burger+1fries+3cd(s)",
           "price": 470,
-          "description": ""
+          "description": "",
+          "dietary": "non-veg"
         },
         {
           "id": "1-veg-burger-1fries-1-veg-sandwich-cd-s",
           "name": "1 Veg Burger+1fries+1 Veg Sandwich +cd(s)",
           "price": 270,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "1chkn-burger-1ckn-sandwich-1fries-1cd-s",
           "name": "1chkn Burger + 1ckn Sandwich + 1fries + 1cd(s)",
           "price": 300,
-          "description": ""
+          "description": "",
+          "dietary": "non-veg"
         }
       ]
     },
@@ -592,37 +654,43 @@
           "id": "hard-rock-coffee",
           "name": "Hard Rock Coffee",
           "price": 70,
-          "description": "A strong and invigorating cold coffee."
+          "description": "A strong and invigorating cold coffee.",
+          "dietary": "veg"
         },
         {
           "id": "coffee-on-the-rocks",
           "name": "Coffee On The Rocks",
           "price": 70,
-          "description": "A classic cold coffee served over ice."
+          "description": "A classic cold coffee served over ice.",
+          "dietary": "veg"
         },
         {
           "id": "swedish-house-mafia",
           "name": "Swedish House Mafia",
           "price": 80,
-          "description": "A unique cold coffee creation named after the popular music group."
+          "description": "A unique cold coffee creation named after the popular music group.",
+          "dietary": "veg"
         },
         {
           "id": "mud-coffee",
           "name": "Mud Coffee",
           "price": 100,
-          "description": "A thick and rich cold coffee, similar to a 'mudslide' consistency."
+          "description": "A thick and rich cold coffee, similar to a 'mudslide' consistency.",
+          "dietary": "veg"
         },
         {
           "id": "ferrerro-coffee",
           "name": "Ferrerro Coffee",
           "price": 100,
-          "description": "A luxurious cold coffee flavored with Ferrero Rocher or Belgian chocolate notes."
+          "description": "A luxurious cold coffee flavored with Ferrero Rocher or Belgian chocolate notes.",
+          "dietary": "veg"
         },
         {
           "id": "belgium-coffee",
           "name": "Belgium Coffee",
           "price": 100,
-          "description": "A luxurious cold coffee flavored with Ferrero Rocher or Belgian chocolate notes."
+          "description": "A luxurious cold coffee flavored with Ferrero Rocher or Belgian chocolate notes.",
+          "dietary": "veg"
         }
       ]
     },
@@ -666,350 +734,408 @@
               "description": "Black current",
               "image": "pictures/Black_Current_Scoop_Ice_Cream.jfif"
             }
-          ]
+          ],
+          "dietary": "veg"
         },
         {
           "id": "fruit-salad-with-ice-cream",
           "name": "Fruit Salad With Ice Cream",
           "price": 90,
           "description": "A refreshing fruit salad served with a scoop of ice cream.",
-          "image": "pictures/Fruit_Salad_With_Ice_Cream.jpeg"
+          "image": "pictures/Fruit_Salad_With_Ice_Cream.jpeg",
+          "dietary": "veg"
         },
         {
           "id": "cookies-with-cream",
           "name": "Cookies With Cream",
           "price": 90,
-          "description": "Delicious cookies served with rich cream."
+          "description": "Delicious cookies served with rich cream.",
+          "dietary": "veg"
         },
         {
           "id": "mexican-brownie",
           "name": "Mexican Brownie",
           "price": 80,
-          "description": "A rich and flavorful Mexican-style brownie."
+          "description": "A rich and flavorful Mexican-style brownie.",
+          "dietary": "veg"
         },
         {
           "id": "chocolate-fudge",
           "name": "Chocolate Fudge",
           "price": 90,
-          "description": "Indulgent chocolate fudge dessert."
+          "description": "Indulgent chocolate fudge dessert.",
+          "dietary": "veg"
         },
         {
           "id": "butter-scotch-fudge",
           "name": "Butter Scotch Fudge",
           "price": 130,
-          "description": "Sweet and creamy butterscotch fudge."
+          "description": "Sweet and creamy butterscotch fudge.",
+          "dietary": "veg"
         },
         {
           "id": "death-by-chocolate",
           "name": "Death By Chocolate",
           "price": 130,
-          "description": "An intensely rich chocolate dessert, a chocoholic's dream."
+          "description": "An intensely rich chocolate dessert, a chocoholic's dream.",
+          "dietary": "veg"
         },
         {
           "id": "lychee-with-ice-cream",
           "name": "Lychee With Ice Cream",
           "price": 130,
-          "description": "Refreshing lychee served with a scoop of ice cream."
+          "description": "Refreshing lychee served with a scoop of ice cream.",
+          "dietary": "veg"
         },
         {
           "id": "gudbud",
           "name": "Gudbud",
           "price": 130,
-          "description": "A mixed ice cream sundae with various toppings and flavors."
+          "description": "A mixed ice cream sundae with various toppings and flavors.",
+          "dietary": "veg"
         },
         {
           "id": "sunday-funday",
           "name": "Sunday Funday",
           "price": 130,
-          "description": "A delightful ice cream treat perfect for a fun day."
+          "description": "A delightful ice cream treat perfect for a fun day.",
+          "dietary": "veg"
         },
         {
           "id": "all-mix-ice-cream",
           "name": "All Mix Ice Cream",
           "price": 140,
-          "description": "A medley of various ice cream flavors."
+          "description": "A medley of various ice cream flavors.",
+          "dietary": "veg"
         },
         {
           "id": "dry-fruit-sundae",
           "name": "Dry Fruit Sundae",
           "price": 140,
-          "description": "A classic sundae topped with an assortment of dry fruits."
+          "description": "A classic sundae topped with an assortment of dry fruits.",
+          "dietary": "veg"
         },
         {
           "id": "sizzling-brownie-hot-chocolate",
           "name": "Sizzling Brownie - Hot Chocolate",
           "price": 140,
-          "description": "A warm, sizzling brownie served with hot chocolate."
+          "description": "A warm, sizzling brownie served with hot chocolate.",
+          "dietary": "veg"
         },
         {
           "id": "ice-5",
           "name": "Ice 5",
           "price": 5,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "ice-10",
           "name": "Ice 10",
           "price": 10,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "ice-15",
           "name": "Ice 15",
           "price": 15,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "ice-20",
           "name": "Ice 20",
           "price": 20,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "ice-25",
           "name": "Ice 25",
           "price": 25,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "ice-30",
           "name": "Ice 30",
           "price": 30,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "ice-35",
           "name": "Ice 35",
           "price": 35,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "ice-40",
           "name": "Ice 40",
           "price": 40,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "ice-45",
           "name": "Ice 45",
           "price": 45,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "ice-50",
           "name": "Ice 50",
           "price": 50,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "ice-60",
           "name": "Ice 60",
           "price": 60,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "cone-ice",
           "name": "Cone Ice",
           "price": 10,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "cone-ice-30",
           "name": "Cone Ice 30",
           "price": 30,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "cone-ice-35",
           "name": "Cone Ice 35",
           "price": 35,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "cone-ice-50",
           "name": "Cone Ice 50",
           "price": 50,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "ice-family-pack",
           "name": "Ice Family Pack",
           "price": 115,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "family-pack-125",
           "name": "Family Pack 125",
           "price": 125,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "ice-fp",
           "name": "Ice Fp",
           "price": 135,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "ice-pf-150",
           "name": "Ice Pf 150",
           "price": 150,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "ice-fp-160",
           "name": "Ice Fp 160",
           "price": 160,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "ifp-190",
           "name": "Ifp 190",
           "price": 190,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "amul-fp",
           "name": "Amul Fp",
           "price": 340,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "ice-100",
           "name": "Ice 100",
           "price": 100,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "amul-fp1",
           "name": "Amul Fp1",
           "price": 210,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "family-pack-2-ltr-340",
           "name": "Family Pack 2 Ltr 340",
           "price": 340,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "fp-vanila",
           "name": "Fp Vanila",
           "price": 199,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "fp-butterscotch",
           "name": "Fp Butterscotch",
           "price": 225,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "amul-fp-ice-130",
           "name": "Amul Fp Ice  130",
           "price": 130,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "amul-fp-115",
           "name": "Amul Fp 115",
           "price": 115,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "amulfp-120",
           "name": "Amulfp 120",
           "price": 120,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "amul-fp-300",
           "name": "Amul Fp 300",
           "price": 300,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "ice-55",
           "name": "Ice 55",
           "price": 55,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "amultub-210",
           "name": "Amultub 210",
           "price": 210,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "fp200",
           "name": "Fp200",
           "price": 200,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "fp310",
           "name": "Fp310",
           "price": 310,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "tub230",
           "name": "Tub230",
           "price": 230,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "fp145",
           "name": "Fp145",
           "price": 145,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "tub270",
           "name": "Tub270",
           "price": 270,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "tub210",
           "name": "Tub210",
           "price": 210,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "fp-105",
           "name": "Fp 105",
           "price": 105,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "fp-180",
           "name": "Fp 180",
           "price": 180,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "fp-135rs",
           "name": "Fp 135rs",
           "price": 135,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "fp-170rs",
           "name": "Fp 170rs",
           "price": 170,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "fp-225",
           "name": "Fp 225",
           "price": 225,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "ice-125",
           "name": "Ice 125",
           "price": 125,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         }
       ]
     },
@@ -1022,55 +1148,64 @@
           "id": "fruit-overload",
           "name": "Fruit Overload",
           "price": 140,
-          "description": "A special dessert featuring a generous amount of fresh fruits, perfect for fruit lovers."
+          "description": "A special dessert featuring a generous amount of fresh fruits, perfect for fruit lovers.",
+          "dietary": "veg"
         },
         {
           "id": "boat-sundae",
           "name": "Boat Sundae",
           "price": 140,
-          "description": "A delightful sundae served in a boat-shaped dish, offering a classic dessert experience."
+          "description": "A delightful sundae served in a boat-shaped dish, offering a classic dessert experience.",
+          "dietary": "veg"
         },
         {
           "id": "banana-split",
           "name": "Banana Split",
           "price": 140,
-          "description": "A traditional dessert with a banana split lengthwise, complemented by scoops of ice cream and sweet toppings."
+          "description": "A traditional dessert with a banana split lengthwise, complemented by scoops of ice cream and sweet toppings.",
+          "dietary": "veg"
         },
         {
           "id": "avocado-dry-fruits",
           "name": "Avocado Dry Fruits",
           "price": 140,
-          "description": "A unique special blend featuring creamy avocado and a mix of nutritious dry fruits."
+          "description": "A unique special blend featuring creamy avocado and a mix of nutritious dry fruits.",
+          "dietary": "veg"
         },
         {
           "id": "chocolate-master-shake",
           "name": "Chocolate Master Shake",
           "price": 150,
-          "description": "A expertly crafted, rich and luxurious chocolate shake."
+          "description": "A expertly crafted, rich and luxurious chocolate shake.",
+          "dietary": "veg"
         },
         {
           "id": "vanilla-master-shake",
           "name": "Vanilla Master Shake",
           "price": 150,
-          "description": "A perfectly blended, classic vanilla shake crafted by a master."
+          "description": "A perfectly blended, classic vanilla shake crafted by a master.",
+          "dietary": "veg"
         },
         {
           "id": "strawberry-master-shake",
           "name": "Strawberry Master Shake",
           "price": 150,
-          "description": "A skillfully prepared shake highlighting the sweet and fresh taste of strawberries."
+          "description": "A skillfully prepared shake highlighting the sweet and fresh taste of strawberries.",
+          "dietary": "veg"
         },
         {
           "id": "mango-master-shake",
           "name": "Mango Master Shake",
           "price": 150,
-          "description": "A masterfully crafted shake featuring the rich and tropical flavor of mango."
+          "description": "A masterfully crafted shake featuring the rich and tropical flavor of mango.",
+          "dietary": "veg"
         },
         {
           "id": "watermelon-sundae",
           "name": "Watermelon Sundae",
           "price": 320,
-          "description": "A refreshing and sweet sundae featuring fresh and juicy watermelon."
+          "description": "A refreshing and sweet sundae featuring fresh and juicy watermelon.",
+          "dietary": "veg"
         }
       ]
     },
@@ -1083,211 +1218,246 @@
           "id": "banana-milkshake",
           "name": "Banana Milkshake",
           "price": 60,
-          "description": "A refreshing banana-flavored mocktail."
+          "description": "A refreshing banana-flavored mocktail.",
+          "dietary": "veg"
         },
         {
           "id": "chickoo-sapota",
           "name": "Chickoo / Sapota",
           "price": 80,
-          "description": "A sweet mocktail made from chickoo (sapota)."
+          "description": "A sweet mocktail made from chickoo (sapota).",
+          "dietary": "veg"
         },
         {
           "id": "sapota",
           "name": "Sapota",
           "price": 70,
-          "description": "A sweet mocktail made from chickoo (sapota)."
+          "description": "A sweet mocktail made from chickoo (sapota).",
+          "dietary": "veg"
         },
         {
           "id": "musk-melon",
           "name": "Musk Melon",
           "price": 60,
-          "description": "A cool and refreshing musk melon mocktail."
+          "description": "A cool and refreshing musk melon mocktail.",
+          "dietary": "veg"
         },
         {
           "id": "anar",
           "name": "Anar",
           "price": 80,
-          "description": "A delightful blend of pomegranate (anar) and apple in a mocktail."
+          "description": "A delightful blend of pomegranate (anar) and apple in a mocktail.",
+          "dietary": "veg"
         },
         {
           "id": "apple-shake",
           "name": "Apple Shake",
           "price": 80,
-          "description": "A delightful blend of pomegranate (anar) and apple in a mocktail."
+          "description": "A delightful blend of pomegranate (anar) and apple in a mocktail.",
+          "dietary": "veg"
         },
         {
           "id": "avocado",
           "name": "Avocado",
           "price": 80,
-          "description": "A creamy mocktail featuring avocado, also known as butter fruit."
+          "description": "A creamy mocktail featuring avocado, also known as butter fruit.",
+          "dietary": "veg"
         },
         {
           "id": "butter-fruit",
           "name": "Butter Fruit",
           "price": 80,
-          "description": "A creamy mocktail featuring avocado, also known as butter fruit."
+          "description": "A creamy mocktail featuring avocado, also known as butter fruit.",
+          "dietary": "veg"
         },
         {
           "id": "mango-avocado",
           "name": "Mango Avocado",
           "price": 80,
-          "description": "A tropical mocktail combining mango and creamy avocado."
+          "description": "A tropical mocktail combining mango and creamy avocado.",
+          "dietary": "veg"
         },
         {
           "id": "strawberry-avocado",
           "name": "Strawberry Avocado",
           "price": 80,
-          "description": "A unique mocktail with the sweet tartness of strawberry and creamy avocado."
+          "description": "A unique mocktail with the sweet tartness of strawberry and creamy avocado.",
+          "dietary": "veg"
         },
         {
           "id": "frozen-bourbon",
           "name": "Frozen Bourbon",
           "price": 90,
-          "description": "A chilled and refreshing mocktail with a bourbon flavor profile."
+          "description": "A chilled and refreshing mocktail with a bourbon flavor profile.",
+          "dietary": "veg"
         },
         {
           "id": "hopschotch-butterscotch",
           "name": "Hopschotch Butterscotch",
           "price": 90,
-          "description": "A sweet and fun mocktail with a butterscotch flavor."
+          "description": "A sweet and fun mocktail with a butterscotch flavor.",
+          "dietary": "veg"
         },
         {
           "id": "blue-berry-dryfruit",
           "name": "Blue Berry Dryfruit",
           "price": 130,
-          "description": "A mocktail blending blueberry and dry fruit flavors."
+          "description": "A mocktail blending blueberry and dry fruit flavors.",
+          "dietary": "veg"
         },
         {
           "id": "blue-berry-lychee",
           "name": "Blue Berry Lychee",
           "price": 130,
-          "description": "A sweet and tangy mocktail with blueberry and lychee."
+          "description": "A sweet and tangy mocktail with blueberry and lychee.",
+          "dietary": "veg"
         },
         {
           "id": "lychee-lychee",
           "name": "Lychee & Lychee",
           "price": 130,
-          "description": "A mocktail featuring a double dose of refreshing lychee flavor."
+          "description": "A mocktail featuring a double dose of refreshing lychee flavor.",
+          "dietary": "veg"
         },
         {
           "id": "lychee-mango",
           "name": "Lychee & Mango",
           "price": 130,
-          "description": "A tropical mocktail combining sweet lychee and ripe mango."
+          "description": "A tropical mocktail combining sweet lychee and ripe mango.",
+          "dietary": "veg"
         },
         {
           "id": "berry-blue-berry-shake",
           "name": "Berry Blue Berry Shake",
           "price": 120,
-          "description": "A sweet shake with mixed berries and blueberries."
+          "description": "A sweet shake with mixed berries and blueberries.",
+          "dietary": "veg"
         },
         {
           "id": "nutella-shake",
           "name": "Nutella Shake",
           "price": 130,
-          "description": "A creamy and rich shake made with Nutella."
+          "description": "A creamy and rich shake made with Nutella.",
+          "dietary": "veg"
         },
         {
           "id": "banana-bonkers",
           "name": "Banana Bonkers",
           "price": 70,
-          "description": "A refreshing mocktail featuring the sweet and creamy flavor of banana."
+          "description": "A refreshing mocktail featuring the sweet and creamy flavor of banana.",
+          "dietary": "veg"
         },
         {
           "id": "belgian-chocolate",
           "name": "Belgian Chocolate",
           "price": 70,
-          "description": "A rich and indulgent mocktail crafted with the decadent taste of Belgian chocolate."
+          "description": "A rich and indulgent mocktail crafted with the decadent taste of Belgian chocolate.",
+          "dietary": "veg"
         },
         {
           "id": "mango-alphonso",
           "name": "Mango Alphonso",
           "price": 70,
-          "description": "A tropical mocktail highlighting the sweet and aromatic flavor of Alphonso mango."
+          "description": "A tropical mocktail highlighting the sweet and aromatic flavor of Alphonso mango.",
+          "dietary": "veg"
         },
         {
           "id": "very-bery-strawberry",
           "name": "Very Bery Strawberry",
           "price": 70,
-          "description": "A delightful mocktail bursting with the sweet and fruity essence of fresh strawberries."
+          "description": "A delightful mocktail bursting with the sweet and fruity essence of fresh strawberries.",
+          "dietary": "veg"
         },
         {
           "id": "ferraro-automatic",
           "name": "Ferraro Automatic",
           "price": 70,
-          "description": "A unique and luxurious mocktail inspired by the classic Ferraro Rocher chocolate."
+          "description": "A unique and luxurious mocktail inspired by the classic Ferraro Rocher chocolate.",
+          "dietary": "veg"
         },
         {
           "id": "green-mojito",
           "name": "Green Mojito",
           "price": 70,
-          "description": "A refreshing mocktail available in vibrant green or rich kesar pista flavors."
+          "description": "A refreshing mocktail available in vibrant green or rich kesar pista flavors.",
+          "dietary": "veg"
         },
         {
           "id": "kesar-pista-shake",
           "name": "Kesar Pista Shake",
           "price": 70,
-          "description": "A refreshing mocktail available in vibrant green or rich kesar pista flavors."
+          "description": "A refreshing mocktail available in vibrant green or rich kesar pista flavors.",
+          "dietary": "veg"
         },
         {
           "id": "tropical-mixfruit",
           "name": "Tropical Mixfruit",
           "price": 70,
-          "description": "A lively mocktail blending a variety of sweet and tangy tropical fruits."
+          "description": "A lively mocktail blending a variety of sweet and tangy tropical fruits.",
+          "dietary": "veg"
         },
         {
           "id": "vanilla-shake",
           "name": "Vanilla Shake",
           "price": 70,
-          "description": "A smooth and classic mocktail with the sweet and comforting flavor of vanilla."
+          "description": "A smooth and classic mocktail with the sweet and comforting flavor of vanilla.",
+          "dietary": "veg"
         },
         {
           "id": "body-cooler",
           "name": "Body Cooler",
           "price": 70,
-          "description": "A revitalizing mocktail designed to cool and refresh, perfect for hot days."
+          "description": "A revitalizing mocktail designed to cool and refresh, perfect for hot days.",
+          "dietary": "veg"
         },
         {
           "id": "mango-strawberry",
           "name": "Mango Strawberry",
           "price": 80,
-          "description": "A delightful mocktail combining the sweet richness of mango with the fresh tartness of strawberry."
+          "description": "A delightful mocktail combining the sweet richness of mango with the fresh tartness of strawberry.",
+          "dietary": "veg"
         },
         {
           "id": "belgian-chips",
           "name": "Belgian Chips",
           "price": 80,
-          "description": "A unique mocktail featuring the distinctive flavor inspired by Belgian chocolate chips."
+          "description": "A unique mocktail featuring the distinctive flavor inspired by Belgian chocolate chips.",
+          "dietary": "veg"
         },
         {
           "id": "brownie-shake",
           "name": "Brownie Shake",
           "price": 90,
-          "description": "A rich and creamy shake infused with the irresistible taste of chocolate brownies."
+          "description": "A rich and creamy shake infused with the irresistible taste of chocolate brownies.",
+          "dietary": "veg"
         },
         {
           "id": "oreo-shake",
           "name": "Oreo Shake",
           "price": 90,
-          "description": "A delicious and creamy shake featuring the popular cookie flavor, Oroe."
+          "description": "A delicious and creamy shake featuring the popular cookie flavor, Oroe.",
+          "dietary": "veg"
         },
         {
           "id": "strawberry-with-ice",
           "name": "Strawberry With Ice",
           "price": 90,
-          "description": "A chilled and refreshing drink made with fresh strawberries, served over ice."
+          "description": "A chilled and refreshing drink made with fresh strawberries, served over ice.",
+          "dietary": "veg"
         },
         {
           "id": "tender-coconut",
           "name": "Tender Coconut",
           "price": 90,
-          "description": "A natural and hydrating drink made from the refreshing water of tender coconuts."
+          "description": "A natural and hydrating drink made from the refreshing water of tender coconuts.",
+          "dietary": "veg"
         },
         {
           "id": "sharjah",
           "name": "Sharjah",
           "price": 90,
-          "description": "A popular and refreshing Sharjah-style drink, often a blend of fruits and milk."
+          "description": "A popular and refreshing Sharjah-style drink, often a blend of fruits and milk.",
+          "dietary": "veg"
         },
         {
           "id": "dry-fruit-shake",
@@ -1301,44 +1471,51 @@
               "price": 130,
               "description": "A nutritious and energy-boosting shake blended with a rich assortment of dry fruits."
             }
-          ]
+          ],
+          "dietary": "veg"
         },
         {
           "id": "mississippi-mud",
           "name": "Mississippi Mud",
           "price": 100,
-          "description": "A decadent and rich shake, inspired by the classic Mississippi Mud dessert."
+          "description": "A decadent and rich shake, inspired by the classic Mississippi Mud dessert.",
+          "dietary": "veg"
         },
         {
           "id": "oreo-mud",
           "name": "Oreo Mud",
           "price": 100,
           "description": "A delightful shake combining the flavors of rich Oreo mud and crunchy Kitkat.",
-          "image": "pictures/Oreo_Mud_100.jpeg"
+          "image": "pictures/Oreo_Mud_100.jpeg",
+          "dietary": "veg"
         },
         {
           "id": "kitkat-mud",
           "name": "Kitkat Mud",
           "price": 100,
-          "description": "A delightful shake combining the flavors of rich Oreo mud and crunchy Kitkat."
+          "description": "A delightful shake combining the flavors of rich Oreo mud and crunchy Kitkat.",
+          "dietary": "veg"
         },
         {
           "id": "choco-more-chocolate",
           "name": "Choco More Chocolate",
           "price": 100,
-          "description": "An intensely rich and extra chocolatey shake for true chocolate enthusiasts."
+          "description": "An intensely rich and extra chocolatey shake for true chocolate enthusiasts.",
+          "dietary": "veg"
         },
         {
           "id": "black-current-shake",
           "name": "Black Current Shake",
           "price": 100,
-          "description": "A sweet and tangy shake made with the distinct flavor of black current berries."
+          "description": "A sweet and tangy shake made with the distinct flavor of black current berries.",
+          "dietary": "veg"
         },
         {
           "id": "green-pista",
           "name": "Green Pista",
           "price": 70,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "master-shake",
@@ -1372,19 +1549,22 @@
               "name": "Vanilla",
               "price": 150
             }
-          ]
+          ],
+          "dietary": "veg"
         },
         {
           "id": "anjeer-shake",
           "name": "Anjeer Shake",
           "price": 130,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "kit-kat-shake",
           "name": "Kit Kat Shake",
           "price": 100,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         }
       ]
     },
@@ -1398,55 +1578,63 @@
           "name": "Nutella Fudge",
           "price": 130,
           "description": "Rich and creamy fudge infused with Nutella.",
-          "image": "pictures/Nutella_Fudge_130.jpeg"
+          "image": "pictures/Nutella_Fudge_130.jpeg",
+          "dietary": "veg"
         },
         {
           "id": "nutella-brownie",
           "name": "Nutella Brownie",
           "price": 130,
           "description": "A decadent brownie made with Nutella.",
-          "image": "pictures/Nutella_Brownie_130.jpeg"
+          "image": "pictures/Nutella_Brownie_130.jpeg",
+          "dietary": "veg"
         },
         {
           "id": "nutella-lychee",
           "name": "Nutella Lychee",
           "price": 130,
           "description": "An unusual but delicious combination of Nutella and lychee.",
-          "image": "pictures/Nutella_lychee_130.jpeg"
+          "image": "pictures/Nutella_lychee_130.jpeg",
+          "dietary": "veg"
         },
         {
           "id": "nutella-butterscotch",
           "name": "Nutella Butterscotch",
           "price": 130,
           "description": "A delightful mix of Nutella and butterscotch flavors.",
-          "image": "pictures/Nutella_butterScotch_130.jpeg"
+          "image": "pictures/Nutella_butterScotch_130.jpeg",
+          "dietary": "veg"
         },
         {
           "id": "nutella-chocolate",
           "name": "Nutella Chocolate",
           "price": 130,
           "description": "A double chocolate treat with Nutella.",
-          "image": "pictures/Nutella_Chocolate_130.jpeg"
+          "image": "pictures/Nutella_Chocolate_130.jpeg",
+          "dietary": "veg"
         },
         {
           "id": "nutella-cookies",
           "name": "Nutella Cookies",
           "price": 130,
           "description": "Cookies flavored or filled with Nutella.",
-          "image": "pictures/Nutella_Cookies_130.jpeg"
+          "image": "pictures/Nutella_Cookies_130.jpeg",
+          "dietary": "veg"
         },
         {
           "id": "nutella-oreo",
           "name": "Nutella Oreo",
           "price": 130,
           "description": "A sweet treat combining Nutella and Oreo cookies.",
-          "image": "pictures/Nutella_oreo_130.jpeg"
+          "image": "pictures/Nutella_oreo_130.jpeg",
+          "dietary": "veg"
         },
         {
           "id": "nutella-bourbon",
           "name": "Nutella Bourbon",
           "price": 130,
-          "description": "A unique blend of Nutella and bourbon flavors."
+          "description": "A unique blend of Nutella and bourbon flavors.",
+          "dietary": "veg"
         }
       ]
     },
@@ -1459,55 +1647,64 @@
           "id": "pineapple-juice",
           "name": "Pineapple Juice",
           "price": 60,
-          "description": "A refreshing and tangy juice made from fresh pineapples."
+          "description": "A refreshing and tangy juice made from fresh pineapples.",
+          "dietary": "veg"
         },
         {
           "id": "water-melon-juice",
           "name": "Water Melon Juice",
           "price": 60,
-          "description": "A hydrating and sweet juice made from fresh watermelon."
+          "description": "A hydrating and sweet juice made from fresh watermelon.",
+          "dietary": "veg"
         },
         {
           "id": "mosambi-juice",
           "name": "Mosambi Juice",
           "price": 60,
-          "description": "A sweet and slightly tart juice made from fresh mosambi (sweet lime)."
+          "description": "A sweet and slightly tart juice made from fresh mosambi (sweet lime).",
+          "dietary": "veg"
         },
         {
           "id": "musk-melon-juice",
           "name": "Musk Melon Juice",
           "price": 60,
-          "description": "A fragrant and sweet juice made from fresh musk melon."
+          "description": "A fragrant and sweet juice made from fresh musk melon.",
+          "dietary": "veg"
         },
         {
           "id": "grape-pulpy",
           "name": "Grape Pulpy",
           "price": 60,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "pulpy-grape-2-1",
           "name": "Pulpy Grape 2+1",
           "price": 130,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "grape-pulpy1",
           "name": "Grape Pulpy1",
           "price": 60,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "grape-pulpy-buy-2-get-1",
           "name": "Grape Pulpy Buy 2 Get 1",
           "price": 130,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "grape-pulpy-full-pack",
           "name": "Grape Pulpy Full Pack",
           "price": 290,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         }
       ]
     },
@@ -1520,25 +1717,29 @@
           "id": "fresh-lime-juice",
           "name": "Fresh Lime Juice",
           "price": 50,
-          "description": "A classic and zesty juice made from freshly squeezed limes."
+          "description": "A classic and zesty juice made from freshly squeezed limes.",
+          "dietary": "veg"
         },
         {
           "id": "jaljeera-lime-juice",
           "name": "Jaljeera Lime Juice",
           "price": 60,
-          "description": "A tangy and spicy lime juice infused with traditional jaljeera masala."
+          "description": "A tangy and spicy lime juice infused with traditional jaljeera masala.",
+          "dietary": "veg"
         },
         {
           "id": "ginger-lime-juice",
           "name": "Ginger Lime Juice",
           "price": 50,
-          "description": "A refreshing lime juice with a warm, spicy kick of ginger."
+          "description": "A refreshing lime juice with a warm, spicy kick of ginger.",
+          "dietary": "veg"
         },
         {
           "id": "morocan-mint-lime-juice",
           "name": "Morocan Mint Lime Juice",
           "price": 60,
-          "description": "A cool and invigorating lime juice infused with aromatic Moroccan mint."
+          "description": "A cool and invigorating lime juice infused with aromatic Moroccan mint.",
+          "dietary": "veg"
         }
       ]
     },
@@ -1551,55 +1752,64 @@
           "id": "sweet-lassi",
           "name": "Sweet Lassi",
           "price": 50,
-          "description": "A traditional Indian yogurt-based drink, sweet and creamy."
+          "description": "A traditional Indian yogurt-based drink, sweet and creamy.",
+          "dietary": "veg"
         },
         {
           "id": "banana-lassi",
           "name": "Banana Lassi",
           "price": 60,
-          "description": "A creamy and wholesome lassi blended with fresh bananas."
+          "description": "A creamy and wholesome lassi blended with fresh bananas.",
+          "dietary": "veg"
         },
         {
           "id": "mango-lassi",
           "name": "Mango Lassi",
           "price": 60,
-          "description": "A rich and fruity lassi made with sweet mango pulp."
+          "description": "A rich and fruity lassi made with sweet mango pulp.",
+          "dietary": "veg"
         },
         {
           "id": "fruit-lassi",
           "name": "Fruit Lassi",
           "price": 70,
-          "description": "A refreshing lassi blended with a medley of various fruits."
+          "description": "A refreshing lassi blended with a medley of various fruits.",
+          "dietary": "veg"
         },
         {
           "id": "strawberry-lassi",
           "name": "Strawberry Lassi",
           "price": 70,
-          "description": "A delightful and creamy lassi featuring the sweet taste of strawberries."
+          "description": "A delightful and creamy lassi featuring the sweet taste of strawberries.",
+          "dietary": "veg"
         },
         {
           "id": "chocolate-lassi",
           "name": "Chocolate Lassi",
           "price": 70,
-          "description": "A decadent lassi with a rich and satisfying chocolate flavor."
+          "description": "A decadent lassi with a rich and satisfying chocolate flavor.",
+          "dietary": "veg"
         },
         {
           "id": "saffron-lassi",
           "name": "Saffron Lassi",
           "price": 70,
-          "description": "A luxurious lassi infused with the delicate aroma and color of saffron."
+          "description": "A luxurious lassi infused with the delicate aroma and color of saffron.",
+          "dietary": "veg"
         },
         {
           "id": "dry-fruit-lassi",
           "name": "Dry Fruit Lassi",
           "price": 100,
-          "description": "A nutritious and rich lassi blended with a variety of healthy dry fruits."
+          "description": "A nutritious and rich lassi blended with a variety of healthy dry fruits.",
+          "dietary": "veg"
         },
         {
           "id": "shahi-lassi",
           "name": "Shahi Lassi",
           "price": 100,
-          "description": "A royal and indulgent lassi, often richer and creamier with added nuts."
+          "description": "A royal and indulgent lassi, often richer and creamier with added nuts.",
+          "dietary": "veg"
         }
       ]
     },
@@ -1612,49 +1822,57 @@
           "id": "cream-falooda",
           "name": "Cream Falooda",
           "price": 90,
-          "description": "A popular Indian cold dessert drink with vermicelli, basil seeds, and cream."
+          "description": "A popular Indian cold dessert drink with vermicelli, basil seeds, and cream.",
+          "dietary": "veg"
         },
         {
           "id": "kesar-falooda",
           "name": "Kesar Falooda",
           "price": 100,
-          "description": "A fragrant and delicious falooda flavored with aromatic saffron (kesar)."
+          "description": "A fragrant and delicious falooda flavored with aromatic saffron (kesar).",
+          "dietary": "veg"
         },
         {
           "id": "kulfi-falooda",
           "name": "Kulfi Falooda",
           "price": 100,
-          "description": "A sweet Indian dessert drink with Kulfi."
+          "description": "A sweet Indian dessert drink with Kulfi.",
+          "dietary": "veg"
         },
         {
           "id": "anjeer-falooda",
           "name": "Anjeer Falooda",
           "price": 100,
-          "description": "A sweet Indian dessert drink with figs."
+          "description": "A sweet Indian dessert drink with figs.",
+          "dietary": "veg"
         },
         {
           "id": "delhi-style-falooda",
           "name": "Delhi Style Falooda",
           "price": 100,
-          "description": "A sweet Indian dessert drink prepared in Delhi style."
+          "description": "A sweet Indian dessert drink prepared in Delhi style.",
+          "dietary": "veg"
         },
         {
           "id": "mango-falooda",
           "name": "Mango Falooda",
           "price": 100,
-          "description": "A sweet Indian dessert drink featuring mango."
+          "description": "A sweet Indian dessert drink featuring mango.",
+          "dietary": "veg"
         },
         {
           "id": "desert-falooda",
           "name": "Desert Falooda",
           "price": 100,
-          "description": "A sweet Indian dessert drink featuring mango."
+          "description": "A sweet Indian dessert drink featuring mango.",
+          "dietary": "veg"
         },
         {
           "id": "royal-falooda",
           "name": "Royal Falooda",
           "price": 130,
-          "description": "A rich and grand sweet Indian dessert drink."
+          "description": "A rich and grand sweet Indian dessert drink.",
+          "dietary": "veg"
         }
       ]
     },
@@ -1667,61 +1885,71 @@
           "id": "sweet-lime-soda",
           "name": "Sweet Lime Soda",
           "price": 70,
-          "description": "A refreshing lime soda, available in your choice of sweet or salty preparation."
+          "description": "A refreshing lime soda, available in your choice of sweet or salty preparation.",
+          "dietary": "veg"
         },
         {
           "id": "salt-lime-soda",
           "name": "Salt Lime Soda",
           "price": 70,
-          "description": "A refreshing lime soda, available in your choice of sweet or salty preparation."
+          "description": "A refreshing lime soda, available in your choice of sweet or salty preparation.",
+          "dietary": "veg"
         },
         {
           "id": "blue-lime-soda",
           "name": "Blue Lime Soda",
           "price": 70,
-          "description": "A vibrant and refreshing lime soda with a striking blue color."
+          "description": "A vibrant and refreshing lime soda with a striking blue color.",
+          "dietary": "veg"
         },
         {
           "id": "ginger-lime-soda",
           "name": "Ginger Lime Soda",
           "price": 70,
-          "description": "A zesty and invigorating lime soda with a hint of spicy ginger."
+          "description": "A zesty and invigorating lime soda with a hint of spicy ginger.",
+          "dietary": "veg"
         },
         {
           "id": "masala-lime-soda",
           "name": "Masala Lime Soda",
           "price": 70,
-          "description": "A tangy and spiced lime soda, infused with traditional Indian masalas."
+          "description": "A tangy and spiced lime soda, infused with traditional Indian masalas.",
+          "dietary": "veg"
         },
         {
           "id": "jaljeera-lime-soda",
           "name": "Jaljeera Lime Soda",
           "price": 70,
-          "description": "A refreshing and tangy lime soda with the distinctive flavor of jaljeera."
+          "description": "A refreshing and tangy lime soda with the distinctive flavor of jaljeera.",
+          "dietary": "veg"
         },
         {
           "id": "berry-pepper-shot",
           "name": "Berry Pepper Shot",
           "price": 70,
-          "description": "A unique and zesty shot combining fruity berry flavors with a hint of pepper."
+          "description": "A unique and zesty shot combining fruity berry flavors with a hint of pepper.",
+          "dietary": "veg"
         },
         {
           "id": "blue-lime",
           "name": "Blue Lime",
           "price": 70,
-          "description": "A vibrant and refreshing blue-colored drink with a zesty lime flavor."
+          "description": "A vibrant and refreshing blue-colored drink with a zesty lime flavor.",
+          "dietary": "veg"
         },
         {
           "id": "red-lime",
           "name": "Red Lime",
           "price": 70,
-          "description": "A refreshing and visually appealing red-colored drink with a tangy lime taste."
+          "description": "A refreshing and visually appealing red-colored drink with a tangy lime taste.",
+          "dietary": "veg"
         },
         {
           "id": "purple-lime",
           "name": "Purple Lime",
           "price": 70,
-          "description": "A unique and refreshing purple-colored drink with a zesty lime flavor."
+          "description": "A unique and refreshing purple-colored drink with a zesty lime flavor.",
+          "dietary": "veg"
         }
       ]
     },
@@ -1734,25 +1962,29 @@
           "id": "blue-lime-mojito",
           "name": "Blue Lime Mojito",
           "price": 70,
-          "description": "A cool and refreshing mojito featuring vibrant blue lime flavor."
+          "description": "A cool and refreshing mojito featuring vibrant blue lime flavor.",
+          "dietary": "veg"
         },
         {
           "id": "blue-berry-mojito",
           "name": "Blue Berry Mojito",
           "price": 70,
-          "description": "A sweet and tangy mojito made with juicy blueberries and refreshing mint."
+          "description": "A sweet and tangy mojito made with juicy blueberries and refreshing mint.",
+          "dietary": "veg"
         },
         {
           "id": "mint-lime-mojito",
           "name": "Mint Lime Mojito",
           "price": 70,
-          "description": "A classic and invigorating mojito with fresh mint and zesty lime."
+          "description": "A classic and invigorating mojito with fresh mint and zesty lime.",
+          "dietary": "veg"
         },
         {
           "id": "pineapple-lime-mojito",
           "name": "Pineapple Lime Mojito",
           "price": 70,
-          "description": "A tropical and refreshing mojito combining sweet pineapple with tangy lime."
+          "description": "A tropical and refreshing mojito combining sweet pineapple with tangy lime.",
+          "dietary": "veg"
         }
       ]
     },
@@ -1765,25 +1997,29 @@
           "id": "malai-kulfi",
           "name": "Malai Kulfi",
           "price": 50,
-          "description": "Traditional Indian frozen dairy dessert with creamy malai flavor."
+          "description": "Traditional Indian frozen dairy dessert with creamy malai flavor.",
+          "dietary": "veg"
         },
         {
           "id": "badam-kulfi",
           "name": "Badam Kulfi",
           "price": 50,
-          "description": "Traditional Indian frozen dairy dessert with almond flavor."
+          "description": "Traditional Indian frozen dairy dessert with almond flavor.",
+          "dietary": "veg"
         },
         {
           "id": "pista-kulfi",
           "name": "Pista Kulfi",
           "price": 50,
-          "description": "Traditional Indian frozen dairy dessert with pistachio flavor."
+          "description": "Traditional Indian frozen dairy dessert with pistachio flavor.",
+          "dietary": "veg"
         },
         {
           "id": "mango-kulfi",
           "name": "Mango Kulfi",
           "price": 50,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         }
       ]
     },
@@ -1796,13 +2032,15 @@
           "id": "natural-whey-protein",
           "name": "Natural Whey Protein",
           "price": 80,
-          "description": "A natural protein supplement derived from whey."
+          "description": "A natural protein supplement derived from whey.",
+          "dietary": "veg"
         },
         {
           "id": "whey-protein",
           "name": "Whey Protein",
           "price": 100,
-          "description": "A protein supplement derived from whey."
+          "description": "A protein supplement derived from whey.",
+          "dietary": "veg"
         }
       ]
     },
@@ -1815,25 +2053,29 @@
           "id": "banana-smoothies",
           "name": "Banana Smoothies",
           "price": 90,
-          "description": "A refreshing blend of banana."
+          "description": "A refreshing blend of banana.",
+          "dietary": "veg"
         },
         {
           "id": "mango-smoothies",
           "name": "Mango Smoothies",
           "price": 90,
-          "description": "A refreshing blend of fresh mango."
+          "description": "A refreshing blend of fresh mango.",
+          "dietary": "veg"
         },
         {
           "id": "strawberry-smoothies",
           "name": "Strawberry Smoothies",
           "price": 90,
-          "description": "A refreshing blend of strawberries."
+          "description": "A refreshing blend of strawberries.",
+          "dietary": "veg"
         },
         {
           "id": "blueberry-smoothies",
           "name": "Blueberry Smoothies",
           "price": 100,
-          "description": "A refreshing blend of blueberries."
+          "description": "A refreshing blend of blueberries.",
+          "dietary": "veg"
         }
       ]
     },
@@ -1860,7 +2102,8 @@
               "price": 150,
               "description": "Crispy fried potato sticks, available in small and large portions."
             }
-          ]
+          ],
+          "dietary": "veg"
         },
         {
           "id": "masala-french-fries",
@@ -1880,7 +2123,8 @@
               "price": 190,
               "description": "French fries seasoned with a special blend of masala spices."
             }
-          ]
+          ],
+          "dietary": "veg"
         },
         {
           "id": "cheese-mayo-fries",
@@ -1900,85 +2144,99 @@
               "price": 200,
               "description": "Crispy fries topped with a creamy cheese and mayonnaise sauce."
             }
-          ]
+          ],
+          "dietary": "veg"
         },
         {
           "id": "sweet-corn",
           "name": "Sweet Corn",
           "price": 60,
-          "description": "Boiled sweet corn kernels, a simple and tasty snack."
+          "description": "Boiled sweet corn kernels, a simple and tasty snack.",
+          "dietary": "veg"
         },
         {
           "id": "masala-sweet-corn",
           "name": "Masala Sweet Corn",
           "price": 60,
-          "description": "Sweet corn kernels seasoned with a flavorful masala spice blend."
+          "description": "Sweet corn kernels seasoned with a flavorful masala spice blend.",
+          "dietary": "veg"
         },
         {
           "id": "aloo-tikki",
           "name": "Aloo Tikki",
           "price": 90,
-          "description": "Spiced potato patty, fried until golden and crispy."
+          "description": "Spiced potato patty, fried until golden and crispy.",
+          "dietary": "veg"
         },
         {
           "id": "potato-wedges",
           "name": "Potato Wedges",
           "price": 90,
-          "description": "Thick-cut potato wedges, seasoned and fried to perfection."
+          "description": "Thick-cut potato wedges, seasoned and fried to perfection.",
+          "dietary": "veg"
         },
         {
           "id": "potato-smileys",
           "name": "Potato Smileys",
           "price": 90,
-          "description": "Fun, smile-shaped potato bites, crispy on the outside and soft inside."
+          "description": "Fun, smile-shaped potato bites, crispy on the outside and soft inside.",
+          "dietary": "veg"
         },
         {
           "id": "veg-nuggets",
           "name": "Veg Nuggets",
           "price": 90,
-          "description": "Crispy fried nuggets made with a mix of vegetables."
+          "description": "Crispy fried nuggets made with a mix of vegetables.",
+          "dietary": "veg"
         },
         {
           "id": "veggie-finger",
           "name": "Veggie Finger",
           "price": 90,
-          "description": "Long, crispy sticks made from mixed vegetables."
+          "description": "Long, crispy sticks made from mixed vegetables.",
+          "dietary": "veg"
         },
         {
           "id": "chesse-mini-samosa",
           "name": "Chesse Mini Samosa",
           "price": 90,
-          "description": "Small, crispy samosas filled with savory cheese."
+          "description": "Small, crispy samosas filled with savory cheese.",
+          "dietary": "veg"
         },
         {
           "id": "garlic-potato-pops",
           "name": "Garlic Potato Pops",
           "price": 90,
-          "description": "Bite-sized potato snacks infused with garlic flavor."
+          "description": "Bite-sized potato snacks infused with garlic flavor.",
+          "dietary": "veg"
         },
         {
           "id": "chesse-shots",
           "name": "Chesse Shots",
           "price": 90,
-          "description": "Crispy, cheesy bites, perfect for a quick snack."
+          "description": "Crispy, cheesy bites, perfect for a quick snack.",
+          "dietary": "veg"
         },
         {
           "id": "chicken-loaded",
           "name": "Chicken Loaded",
           "price": 170,
-          "description": "Delicious chicken prepared in two exciting flavors: classic or spicy Peri Peri."
+          "description": "Delicious chicken prepared in two exciting flavors: classic or spicy Peri Peri.",
+          "dietary": "non-veg"
         },
         {
           "id": "chicken-loaded-no-fries",
           "name": "Chicken Loaded No Fries",
           "price": 180,
-          "description": ""
+          "description": "",
+          "dietary": "non-veg"
         },
         {
           "id": "peri-peri-chicken-loaded",
           "name": "Peri Peri Chicken Loaded",
           "price": 190,
-          "description": "Delicious chicken prepared in two exciting flavors: classic or spicy Peri Peri."
+          "description": "Delicious chicken prepared in two exciting flavors: classic or spicy Peri Peri.",
+          "dietary": "non-veg"
         },
         {
           "id": "chicken-popcorn",
@@ -1997,7 +2255,8 @@
               "name": "Large",
               "price": 290
             }
-          ]
+          ],
+          "dietary": "non-veg"
         },
         {
           "id": "extra-mayonnaise",
@@ -2020,7 +2279,8 @@
               "name": "Large",
               "price": 60
             }
-          ]
+          ],
+          "dietary": "veg"
         },
         {
           "id": "extra-cheese",
@@ -2038,19 +2298,22 @@
               "name": "Large",
               "price": 100
             }
-          ]
+          ],
+          "dietary": "veg"
         },
         {
           "id": "extra-roti",
           "name": "Extra Roti",
           "price": 10,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "extra-sauce",
           "name": "Extra Sauce",
           "price": 30,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         }
       ]
     },
@@ -2085,7 +2348,8 @@
               "name": "Medium",
               "price": 60
             }
-          ]
+          ],
+          "dietary": "veg"
         },
         {
           "id": "coca-cola",
@@ -2108,7 +2372,8 @@
               "name": "Large",
               "price": 100
             }
-          ]
+          ],
+          "dietary": "veg"
         },
         {
           "id": "water-bottle",
@@ -2134,7 +2399,8 @@
               "price": 30,
               "description": "water bottle cold or warm"
             }
-          ]
+          ],
+          "dietary": "veg"
         },
         {
           "id": "thumsup",
@@ -2157,19 +2423,22 @@
               "name": "Large",
               "price": 100
             }
-          ]
+          ],
+          "dietary": "veg"
         },
         {
           "id": "maaza-10",
           "name": "Maaza 10",
           "price": 10,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "monster",
           "name": "Monster",
           "price": 125,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "mountain-dew",
@@ -2187,31 +2456,36 @@
               "name": "Large",
               "price": 40
             }
-          ]
+          ],
+          "dietary": "veg"
         },
         {
           "id": "7-up",
           "name": "7 Up",
           "price": 20,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "sting",
           "name": "Sting",
           "price": 20,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "limca",
           "name": "Limca",
           "price": 20,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "redbull",
           "name": "Redbull",
           "price": 125,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "mango-slice",
@@ -2229,55 +2503,64 @@
               "name": "Regular",
               "price": 40
             }
-          ]
+          ],
+          "dietary": "veg"
         },
         {
           "id": "sprite",
           "name": "Sprite",
           "price": 20,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "sprite-1-ltr",
           "name": "Sprite 1 Ltr",
           "price": 50,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "pepsi-tin",
           "name": "Pepsi Tin",
           "price": 70,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "energy-drink-60rs",
           "name": "Energy Drink 60rs",
           "price": 60,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "slice-70",
           "name": "Slice 70",
           "price": 70,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "slice-95",
           "name": "Slice 95",
           "price": 95,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "sting-30",
           "name": "Sting 30",
           "price": 30,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "orange-pulpy",
           "name": "Orange Pulpy",
           "price": 25,
-          "description": ""
+          "description": "",
+          "dietary": "veg"
         }
       ]
     }
