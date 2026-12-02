@@ -1836,7 +1836,8 @@
           "id": "chicken-pizza",
           "name": "Chicken Pizza",
           "price": null,
-          "description": "chicken,cheese,veg",
+          "image": "pictures/Chicken_Pizza_190_350.jpeg",
+          "description": "chicken,cheese,olive",
           "options": [
             {
               "id": "chicken-pizza-small",
@@ -1868,7 +1869,8 @@
           "id": "veg-cheese-burst",
           "name": "Veg Cheese Burst",
           "price": 450,
-          "description": ""
+          "image": "pictures/SP_Veg_cheese_BURST.jpeg",
+          "description": "Special Veg Pizza With Loaded Chesse And Taste"
         },
         {
           "id": "1veg-pizza-s-1fries-1cd-s",
@@ -2279,6 +2281,13 @@
               "price": 530
             }
           ]
+        },
+        {
+          "id": "Chicken Strips",
+          "name": "Crispy Fried Strips",
+          "price": "170",
+          "description": "Fried Strips",
+          "image": "pictures/Strips_4pc_170.jpeg"
         }
 
       ]
