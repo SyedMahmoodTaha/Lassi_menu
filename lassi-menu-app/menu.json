@@ -1,0 +1,2285 @@
+{
+  "title": "Lassi Shop",
+  "tagline": "Fresh, fast & tasty",
+  "whatsapp": "919611648843",
+  "categories": [
+    {
+      "id": "todays-offers",
+      "name": "Today's Offers",
+      "emoji": "🔥",
+      "visible": false,
+      "items": [
+        {
+          "id": "chicken-burger-buy-1-get-1",
+          "name": "Chicken Burger Buy 1 Get 1",
+          "price": 190,
+          "description": ""
+        },
+        {
+          "id": "veg-cheese-burger-buy-1-get-1",
+          "name": "Veg Cheese Burger Buy 1 Get 1",
+          "price": 120,
+          "description": ""
+        },
+        {
+          "id": "chicken-sandwich-1-1",
+          "name": "Chicken Sandwich 1+1",
+          "price": 140,
+          "description": ""
+        },
+        {
+          "id": "paneer-sandwich-1-1",
+          "name": "Paneer Sandwich 1+1",
+          "price": 140,
+          "description": ""
+        },
+        {
+          "id": "corn-sandwich-1-1",
+          "name": "Corn Sandwich 1+1",
+          "price": 120,
+          "description": ""
+        },
+        {
+          "id": "veg-cheese-sandwich-1-1",
+          "name": "Veg Cheese Sandwich 1+1",
+          "price": 120,
+          "description": ""
+        },
+        {
+          "id": "veg-cheese-burger",
+          "name": "Veg Cheese Burger 1+1",
+          "price": 100,
+          "description": ""
+        },
+        {
+          "id": "veg-cheese-sandwich",
+          "name": "Veg Cheese Sandwich 1+1",
+          "price": 100,
+          "description": ""
+        },
+        {
+          "id": "family-pack-1-1",
+          "name": "Family Pack 1+1",
+          "price": null,
+          "description": "",
+          "options": [
+            {
+              "id": "family-pack-1-1-buy-1-get-1",
+              "name": "Buy 1 Get 1",
+              "price": 320
+            },
+            {
+              "id": "family-pack-1-1-one-one",
+              "name": "One + One",
+              "price": 380
+            }
+          ]
+        },
+        {
+          "id": "amul-family-pack",
+          "name": "Amul Family Pack",
+          "price": null,
+          "description": "",
+          "options": [
+            {
+              "id": "amul-family-pack-buy-1-get-1",
+              "name": "Buy 1 Get 1",
+              "price": 230
+            },
+            {
+              "id": "amul-family-pack-one-one",
+              "name": "One + One",
+              "price": 250
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pizzas",
+      "name": "Pizzas",
+      "emoji": "🍕",
+      "items": [
+        {
+          "id": "margherita-pizza",
+          "name": "Margherita Pizza",
+          "price": null,
+          "description": "Classic delight with tangy tomato sauce and gooey mozzarella cheese.",
+          "image": "pictures/Margaritha_Pizza.jpeg",
+          "options": [
+            {
+              "id": "margherita-pizza-small",
+              "name": "small",
+              "price": 150,
+              "description": "Classic delight with tangy tomato sauce and gooey mozzarella cheese."
+            },
+            {
+              "id": "margherita-pizza-large",
+              "name": "large",
+              "price": 250,
+              "description": "Classic delight with tangy tomato sauce and gooey mozzarella cheese."
+            }
+          ]
+        },
+        {
+          "id": "veg-chesse-pizza",
+          "name": "Veg Chesse Pizza",
+          "price": null,
+          "description": "Loaded with veggies and topped with a generous layer of melted cheese.",
+          "options": [
+            {
+              "id": "veg-chesse-pizza-small",
+              "name": "small",
+              "price": 160,
+              "description": "Loaded with veggies and topped with a generous layer of melted cheese."
+            },
+            {
+              "id": "veg-chesse-pizza-large",
+              "name": "large",
+              "price": 250,
+              "description": "Loaded with veggies and topped with a generous layer of melted cheese."
+            }
+          ]
+        },
+        {
+          "id": "corn-chesse-pizza",
+          "name": "Corn Chesse Pizza",
+          "price": null,
+          "description": "",
+          "options": [
+            {
+              "id": "corn-chesse-pizza-small",
+              "name": "small",
+              "price": 160
+            },
+            {
+              "id": "corn-chesse-pizza-large",
+              "name": "large",
+              "price": 250
+            }
+          ]
+        },
+        {
+          "id": "paneer-cheese-pizza",
+          "name": "Paneer Cheese Pizza",
+          "price": null,
+          "description": "",
+          "options": [
+            {
+              "id": "paneer-cheese-pizza-small",
+              "name": "small",
+              "price": 190
+            },
+            {
+              "id": "paneer-cheese-pizza-large",
+              "name": "large",
+              "price": 350
+            }
+          ]
+        },
+        {
+          "id": "crispy-chicken-pizza",
+          "name": "Crispy Chicken Pizza",
+          "price": null,
+          "description": "",
+          "options": [
+            {
+              "id": "crispy-chicken-pizza-small",
+              "name": "small",
+              "price": 210
+            },
+            {
+              "id": "crispy-chicken-pizza-large",
+              "name": "large",
+              "price": 410
+            }
+          ],
+          "image": "pictures/Crispy_Chicken_Pizza_210_410.jpeg"
+        },
+        {
+          "id": "chicken-pizza",
+          "name": "Chicken Pizza",
+          "price": null,
+          "image": "pictures/Chicken_Pizza_190_350.jpeg",
+          "description": "chicken,cheese,olive",
+          "options": [
+            {
+              "id": "chicken-pizza-small",
+              "name": "Small",
+              "price": 190,
+              "description": "chicken,cheese,veg"
+            },
+            {
+              "id": "chicken-pizza-large",
+              "name": "Large",
+              "price": 350,
+              "description": "chicken,cheese,veg"
+            }
+          ]
+        },
+        {
+          "id": "chicken-cheese-burst",
+          "name": "Chicken Cheese Burst",
+          "price": 500,
+          "description": "Juicy chicken with extra cheese oozing from a soft, cheesy crust."
+        },
+        {
+          "id": "paneer-cheese-burst",
+          "name": "Paneer Cheese Burst",
+          "price": 500,
+          "description": "Spiced paneer cubes with crunchy veggies and rich cheesy goodness."
+        },
+        {
+          "id": "veg-cheese-burst",
+          "name": "Veg Cheese Burst",
+          "price": 450,
+          "image": "pictures/SP_Veg_cheese_BURST.jpeg",
+          "description": "Special Veg Pizza With Loaded Chesse And Taste"
+        },
+        {
+          "id": "1veg-pizza-s-1fries-1cd-s",
+          "name": "1veg Pizza(s)+1fries+1cd(s)",
+          "price": 230,
+          "description": ""
+        },
+        {
+          "id": "garlic-cheese-bread",
+          "name": "Garlic Cheese Bread",
+          "price": 170,
+          "description": "Toasted bread with garlic and cheese."
+        }
+      ]
+    },
+    {
+      "id": "special-pizzas",
+      "name": "Special Pizzas",
+      "emoji": "🍕",
+      "items": [
+        {
+          "id": "cheese-burst-pizza",
+          "name": "Cheese Burst Pizza",
+          "price": 370,
+          "description": "Special pizza with a delicious cheese burst crust."
+        },
+        {
+          "id": "veg-cheese-burst-pizza",
+          "name": "Veg Cheese Burst Pizza",
+          "price": 450,
+          "description": "A delectable vegetarian pizza featuring a rich cheese burst crust."
+        },
+        {
+          "id": "corn-cheese-burst-pizza",
+          "name": "Corn Cheese Burst Pizza",
+          "price": 450,
+          "description": "A delightful pizza topped with sweet corn and a delicious cheese burst crust."
+        },
+        {
+          "id": "paneer-cheese-burst-pizza",
+          "name": "Paneer Cheese Burst Pizza",
+          "price": 500,
+          "description": "A vegetarian pizza made with tender paneer and a rich, cheesy burst crust."
+        },
+        {
+          "id": "chicken-cheese-burst-pizza",
+          "name": "Chicken Cheese Burst Pizza",
+          "price": 500,
+          "description": "A savory pizza featuring chicken and a mouth-watering cheese burst crust."
+        },
+        {
+          "id": "chicken-tikka-pizza",
+          "name": "Chicken Tikka Pizza",
+          "price": 500,
+          "description": "A flavorful pizza generously topped with spicy chicken tikka pieces.",
+          "image": "pictures/Chicken_Tikka_Pizza_500.jpeg"
+        }
+      ]
+    },
+    {
+      "id": "burger",
+      "name": "Burger",
+      "emoji": "🍔",
+      "items": [
+        {
+          "id": "veg-chesse-burger",
+          "name": "Veg Chesse Burger",
+          "price": 100,
+          "description": "A delicious vegetarian cheese burger."
+        },
+        {
+          "id": "veg-chesse-burger-jumbo",
+          "name": "Veg Chesse Burger Jumbo",
+          "price": 120,
+          "description": "A larger vegetarian cheese burger."
+        },
+        {
+          "id": "chicken-cheese-burger",
+          "name": "Chicken Cheese Burger",
+          "price": 140,
+          "description": "A savory chicken cheese burger."
+        },
+        {
+          "id": "chicken-cheese-burger-jumbo",
+          "name": "Chicken Cheese Burger Jumbo",
+          "price": 150,
+          "description": "A larger savory chicken cheese burger."
+        },
+        {
+          "id": "veg-burger-2-1",
+          "name": "Veg Burger 2+1",
+          "price": 260,
+          "description": ""
+        },
+        {
+          "id": "chicken-burger-2-1",
+          "name": "Chicken Burger 2+1",
+          "price": 370,
+          "description": "",
+          "image": "pictures/Chicken_2+1_Burger_370.jpeg"
+        },
+        {
+          "id": "veg-burger",
+          "name": "Veg Burger",
+          "price": 90,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "sandwichs",
+      "name": "Sandwichs",
+      "emoji": "🥪",
+      "items": [
+        {
+          "id": "plain-veg-sandwich",
+          "name": "Plain Veg Sandwich",
+          "price": 90,
+          "description": "A simple vegetarian sandwich, a classic and light meal option."
+        },
+        {
+          "id": "veg-chesse-sandwich",
+          "name": "Veg Chesse Sandwich",
+          "price": 100,
+          "description": "A delicious vegetarian sandwich filled with cheese and mixed vegetables."
+        },
+        {
+          "id": "corn-chesse-sandwich",
+          "name": "Corn Chesse Sandwich",
+          "price": 100,
+          "description": "A delightful sandwich combining the sweetness of corn with savory cheese."
+        },
+        {
+          "id": "paneer-cheese-sandwich",
+          "name": "Paneer Cheese Sandwich",
+          "price": 120,
+          "description": "A rich and flavorful sandwich featuring Indian paneer cheese."
+        },
+        {
+          "id": "chicken-cheese-sandwich",
+          "name": "Chicken Cheese Sandwich",
+          "price": 120,
+          "description": "A savory sandwich packed with flavorful chicken and melted cheese."
+        }
+      ]
+    },
+    {
+      "id": "rolls",
+      "name": "Rolls",
+      "emoji": "🌯",
+      "items": [
+        {
+          "id": "shawarma-roll",
+          "name": "Shawarma Roll",
+          "price": 90,
+          "image": "pictures/Shawarma.jpeg",
+          "description": ""
+        },
+        {
+          "id": "plate-shawarma",
+          "name": "Plate Shawarma",
+          "price": 130,
+          "description": ""
+        },
+        {
+          "id": "paneer-paradise-roll",
+          "name": "Paneer Paradise Roll",
+          "price": 100,
+          "description": ""
+        },
+        {
+          "id": "chicken-tikka-roll",
+          "name": "Chicken Tikka Roll",
+          "price": 100,
+          "description": ""
+        },
+        {
+          "id": "crispy-chicken-roll",
+          "name": "Crispy Chicken Roll",
+          "price": 100,
+          "description": ""
+        },
+        {
+          "id": "only-chicken-shawerma",
+          "name": "Only Chicken Shawerma",
+          "price": 110,
+          "description": ""
+        },
+        {
+          "id": "only-chicken-roll",
+          "name": "Only Chicken Roll",
+          "price": 110,
+          "description": ""
+        },
+        {
+          "id": "shawarma-offer",
+          "name": "Shawarma Offer",
+          "price": 150,
+          "description": ""
+        },
+        {
+          "id": "khabus",
+          "name": "Khabus",
+          "price": 10,
+          "description": ""
+        },
+        {
+          "id": "only-chicken-plate-shawarma",
+          "name": "Only Chicken Plate Shawarma",
+          "price": 170,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "fried-chicken",
+      "name": "Fried Chicken",
+      "emoji": "🍗",
+      "items": [
+        {
+          "id": "chicken-lolipop",
+          "name": "Chicken Lolipop",
+          "price": null,
+          "description": "",
+          "options": [
+            {
+              "id": "chicken-lolipop-4-pieces",
+              "name": "4 Pieces",
+              "price": 190
+            },
+            {
+              "id": "chicken-lolipop-6-pieces",
+              "name": "6 Pieces",
+              "price": 250
+            }
+          ],
+          "image": "pictures/Chicken_Lollipop_4_6.jpeg"
+        },
+        {
+          "id": "chicken-wings",
+          "name": "Chicken Wings",
+          "price": null,
+          "description": "",
+          "options": [
+            {
+              "id": "chicken-wings-4-pieces",
+              "name": "4 Pieces",
+              "price": 170
+            },
+            {
+              "id": "chicken-wings-6-pieces",
+              "name": "6 Pieces",
+              "price": 210
+            }
+          ],
+          "image": "pictures/Chicken_Wings_4_6.jpeg"
+        },
+        {
+          "id": "crispy-chicken-broast",
+          "name": "Crispy Chicken Broast",
+          "price": null,
+          "description": "",
+          "options": [
+            {
+              "id": "crispy-chicken-broast-5-pieces",
+              "name": "5 Pieces",
+              "price": 290
+            },
+            {
+              "id": "crispy-chicken-broast-10-pieces",
+              "name": "10 Pieces",
+              "price": 530
+            }
+          ]
+        },
+        {
+          "id": "crispy-fried-strips",
+          "name": "Crispy Fried Strips",
+          "price": 170,
+          "description": "Fried Strips",
+          "image": "pictures/Strips_4pc_170.jpeg"
+        }
+      ]
+    },
+    {
+      "id": "combo-offers",
+      "name": "Combo Offers",
+      "emoji": "🍱",
+      "items": [
+        {
+          "id": "veg-cheese-burger-fries-cold",
+          "name": "Veg Cheese Burger+fries+cold",
+          "price": 160,
+          "image": "pictures/Veg_Burger_Combo.jpeg",
+          "description": "Combo: veg cheese burger, fries, and cold drink."
+        },
+        {
+          "id": "1margarita-s-1fries-1cd-s",
+          "name": "1margarita(s) +1fries + 1cd(s)",
+          "price": 220,
+          "description": ""
+        },
+        {
+          "id": "chicken-cheese-burger-fries-cold",
+          "name": "Chicken Cheese Burger+fries +cold",
+          "price": 190,
+          "image": "pictures/Chicken_Burger_combo_190.jpeg",
+          "description": "Combo: chicken cheese burger, fries, and cold drink."
+        },
+        {
+          "id": "small-ckn-pizza1-ckn-popcorn1-fries2-watermelon2",
+          "name": "Small ckn Pizza1 Ckn Popcorn1 Fries2 Watermelon2",
+          "price": 560,
+          "description": "Special Offer",
+          "image": "pictures/Special_Pizza_combo_560.jpeg"
+        },
+        {
+          "id": "ckn-sandwich-fries-cd-s",
+          "name": "Ckn Sandwich + Fries + Cd (s)",
+          "price": 190,
+          "description": ""
+        },
+        {
+          "id": "3-veg-burger-1-fries-3-cd-s",
+          "name": "3 Veg Burger + 1 Fries+ 3 Cd(s)",
+          "price": 390,
+          "description": ""
+        },
+        {
+          "id": "3chkn-burger-1fries-3cd-s",
+          "name": "3chkn Burger+1fries+3cd(s)",
+          "price": 470,
+          "description": ""
+        },
+        {
+          "id": "1-veg-burger-1fries-1-veg-sandwich-cd-s",
+          "name": "1 Veg Burger+1fries+1 Veg Sandwich +cd(s)",
+          "price": 270,
+          "description": ""
+        },
+        {
+          "id": "1chkn-burger-1ckn-sandwich-1fries-1cd-s",
+          "name": "1chkn Burger + 1ckn Sandwich + 1fries + 1cd(s)",
+          "price": 300,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "cold-coffees",
+      "name": "Cold Coffees",
+      "emoji": "☕",
+      "items": [
+        {
+          "id": "hard-rock-coffee",
+          "name": "Hard Rock Coffee",
+          "price": 70,
+          "description": "A strong and invigorating cold coffee."
+        },
+        {
+          "id": "coffee-on-the-rocks",
+          "name": "Coffee On The Rocks",
+          "price": 70,
+          "description": "A classic cold coffee served over ice."
+        },
+        {
+          "id": "swedish-house-mafia",
+          "name": "Swedish House Mafia",
+          "price": 80,
+          "description": "A unique cold coffee creation named after the popular music group."
+        },
+        {
+          "id": "mud-coffee",
+          "name": "Mud Coffee",
+          "price": 100,
+          "description": "A thick and rich cold coffee, similar to a 'mudslide' consistency."
+        },
+        {
+          "id": "ferrerro-coffee",
+          "name": "Ferrerro Coffee",
+          "price": 100,
+          "description": "A luxurious cold coffee flavored with Ferrero Rocher or Belgian chocolate notes."
+        },
+        {
+          "id": "belgium-coffee",
+          "name": "Belgium Coffee",
+          "price": 100,
+          "description": "A luxurious cold coffee flavored with Ferrero Rocher or Belgian chocolate notes."
+        }
+      ]
+    },
+    {
+      "id": "ice-creams",
+      "name": "Ice Creams",
+      "emoji": "🍨",
+      "items": [
+        {
+          "id": "scoop-ice-cream",
+          "name": "Scoop Ice Cream",
+          "price": null,
+          "description": "A classic single scoop of ice cream.",
+          "image": "pictures/Vanila_Scoop_Ice_cream.jpeg",
+          "options": [
+            {
+              "id": "scoop-ice-cream-stawberry",
+              "name": "Stawberry",
+              "price": 60,
+              "description": "Stawberry",
+              "image": "pictures/Stawberry_Scoop_Ice_Cream.jpeg"
+            },
+            {
+              "id": "scoop-ice-cream-chocolate",
+              "name": "chocolate",
+              "price": 60,
+              "description": "Choclate",
+              "image": "pictures/Chocolate_Scoop_Ice_Cream.jpeg"
+            },
+            {
+              "id": "scoop-ice-cream-vanilla",
+              "name": "Vanilla",
+              "price": 60,
+              "description": "Vanilla",
+              "image": "pictures/Chocolate_Scoop_Ice_Cream.jpeg"
+            },
+            {
+              "id": "scoop-ice-cream-black-current",
+              "name": "Black current",
+              "price": 60,
+              "description": "Black current",
+              "image": "pictures/Black_Current_Scoop_Ice_Cream.jfif"
+            }
+          ]
+        },
+        {
+          "id": "fruit-salad-with-ice-cream",
+          "name": "Fruit Salad With Ice Cream",
+          "price": 90,
+          "description": "A refreshing fruit salad served with a scoop of ice cream.",
+          "image": "pictures/Fruit_Salad_With_Ice_Cream.jpeg"
+        },
+        {
+          "id": "cookies-with-cream",
+          "name": "Cookies With Cream",
+          "price": 90,
+          "description": "Delicious cookies served with rich cream."
+        },
+        {
+          "id": "mexican-brownie",
+          "name": "Mexican Brownie",
+          "price": 80,
+          "description": "A rich and flavorful Mexican-style brownie."
+        },
+        {
+          "id": "chocolate-fudge",
+          "name": "Chocolate Fudge",
+          "price": 90,
+          "description": "Indulgent chocolate fudge dessert."
+        },
+        {
+          "id": "butter-scotch-fudge",
+          "name": "Butter Scotch Fudge",
+          "price": 130,
+          "description": "Sweet and creamy butterscotch fudge."
+        },
+        {
+          "id": "death-by-chocolate",
+          "name": "Death By Chocolate",
+          "price": 130,
+          "description": "An intensely rich chocolate dessert, a chocoholic's dream."
+        },
+        {
+          "id": "lychee-with-ice-cream",
+          "name": "Lychee With Ice Cream",
+          "price": 130,
+          "description": "Refreshing lychee served with a scoop of ice cream."
+        },
+        {
+          "id": "gudbud",
+          "name": "Gudbud",
+          "price": 130,
+          "description": "A mixed ice cream sundae with various toppings and flavors."
+        },
+        {
+          "id": "sunday-funday",
+          "name": "Sunday Funday",
+          "price": 130,
+          "description": "A delightful ice cream treat perfect for a fun day."
+        },
+        {
+          "id": "all-mix-ice-cream",
+          "name": "All Mix Ice Cream",
+          "price": 140,
+          "description": "A medley of various ice cream flavors."
+        },
+        {
+          "id": "dry-fruit-sundae",
+          "name": "Dry Fruit Sundae",
+          "price": 140,
+          "description": "A classic sundae topped with an assortment of dry fruits."
+        },
+        {
+          "id": "sizzling-brownie-hot-chocolate",
+          "name": "Sizzling Brownie - Hot Chocolate",
+          "price": 140,
+          "description": "A warm, sizzling brownie served with hot chocolate."
+        },
+        {
+          "id": "ice-5",
+          "name": "Ice 5",
+          "price": 5,
+          "description": ""
+        },
+        {
+          "id": "ice-10",
+          "name": "Ice 10",
+          "price": 10,
+          "description": ""
+        },
+        {
+          "id": "ice-15",
+          "name": "Ice 15",
+          "price": 15,
+          "description": ""
+        },
+        {
+          "id": "ice-20",
+          "name": "Ice 20",
+          "price": 20,
+          "description": ""
+        },
+        {
+          "id": "ice-25",
+          "name": "Ice 25",
+          "price": 25,
+          "description": ""
+        },
+        {
+          "id": "ice-30",
+          "name": "Ice 30",
+          "price": 30,
+          "description": ""
+        },
+        {
+          "id": "ice-35",
+          "name": "Ice 35",
+          "price": 35,
+          "description": ""
+        },
+        {
+          "id": "ice-40",
+          "name": "Ice 40",
+          "price": 40,
+          "description": ""
+        },
+        {
+          "id": "ice-45",
+          "name": "Ice 45",
+          "price": 45,
+          "description": ""
+        },
+        {
+          "id": "ice-50",
+          "name": "Ice 50",
+          "price": 50,
+          "description": ""
+        },
+        {
+          "id": "ice-60",
+          "name": "Ice 60",
+          "price": 60,
+          "description": ""
+        },
+        {
+          "id": "cone-ice",
+          "name": "Cone Ice",
+          "price": 10,
+          "description": ""
+        },
+        {
+          "id": "cone-ice-30",
+          "name": "Cone Ice 30",
+          "price": 30,
+          "description": ""
+        },
+        {
+          "id": "cone-ice-35",
+          "name": "Cone Ice 35",
+          "price": 35,
+          "description": ""
+        },
+        {
+          "id": "cone-ice-50",
+          "name": "Cone Ice 50",
+          "price": 50,
+          "description": ""
+        },
+        {
+          "id": "ice-family-pack",
+          "name": "Ice Family Pack",
+          "price": 115,
+          "description": ""
+        },
+        {
+          "id": "family-pack-125",
+          "name": "Family Pack 125",
+          "price": 125,
+          "description": ""
+        },
+        {
+          "id": "ice-fp",
+          "name": "Ice Fp",
+          "price": 135,
+          "description": ""
+        },
+        {
+          "id": "ice-pf-150",
+          "name": "Ice Pf 150",
+          "price": 150,
+          "description": ""
+        },
+        {
+          "id": "ice-fp-160",
+          "name": "Ice Fp 160",
+          "price": 160,
+          "description": ""
+        },
+        {
+          "id": "ifp-190",
+          "name": "Ifp 190",
+          "price": 190,
+          "description": ""
+        },
+        {
+          "id": "amul-fp",
+          "name": "Amul Fp",
+          "price": 340,
+          "description": ""
+        },
+        {
+          "id": "ice-100",
+          "name": "Ice 100",
+          "price": 100,
+          "description": ""
+        },
+        {
+          "id": "amul-fp1",
+          "name": "Amul Fp1",
+          "price": 210,
+          "description": ""
+        },
+        {
+          "id": "family-pack-2-ltr-340",
+          "name": "Family Pack 2 Ltr 340",
+          "price": 340,
+          "description": ""
+        },
+        {
+          "id": "fp-vanila",
+          "name": "Fp Vanila",
+          "price": 199,
+          "description": ""
+        },
+        {
+          "id": "fp-butterscotch",
+          "name": "Fp Butterscotch",
+          "price": 225,
+          "description": ""
+        },
+        {
+          "id": "amul-fp-ice-130",
+          "name": "Amul Fp Ice  130",
+          "price": 130,
+          "description": ""
+        },
+        {
+          "id": "amul-fp-115",
+          "name": "Amul Fp 115",
+          "price": 115,
+          "description": ""
+        },
+        {
+          "id": "amulfp-120",
+          "name": "Amulfp 120",
+          "price": 120,
+          "description": ""
+        },
+        {
+          "id": "amul-fp-300",
+          "name": "Amul Fp 300",
+          "price": 300,
+          "description": ""
+        },
+        {
+          "id": "ice-55",
+          "name": "Ice 55",
+          "price": 55,
+          "description": ""
+        },
+        {
+          "id": "amultub-210",
+          "name": "Amultub 210",
+          "price": 210,
+          "description": ""
+        },
+        {
+          "id": "fp200",
+          "name": "Fp200",
+          "price": 200,
+          "description": ""
+        },
+        {
+          "id": "fp310",
+          "name": "Fp310",
+          "price": 310,
+          "description": ""
+        },
+        {
+          "id": "tub230",
+          "name": "Tub230",
+          "price": 230,
+          "description": ""
+        },
+        {
+          "id": "fp145",
+          "name": "Fp145",
+          "price": 145,
+          "description": ""
+        },
+        {
+          "id": "tub270",
+          "name": "Tub270",
+          "price": 270,
+          "description": ""
+        },
+        {
+          "id": "tub210",
+          "name": "Tub210",
+          "price": 210,
+          "description": ""
+        },
+        {
+          "id": "fp-105",
+          "name": "Fp 105",
+          "price": 105,
+          "description": ""
+        },
+        {
+          "id": "fp-180",
+          "name": "Fp 180",
+          "price": 180,
+          "description": ""
+        },
+        {
+          "id": "fp-135rs",
+          "name": "Fp 135rs",
+          "price": 135,
+          "description": ""
+        },
+        {
+          "id": "fp-170rs",
+          "name": "Fp 170rs",
+          "price": 170,
+          "description": ""
+        },
+        {
+          "id": "fp-225",
+          "name": "Fp 225",
+          "price": 225,
+          "description": ""
+        },
+        {
+          "id": "ice-125",
+          "name": "Ice 125",
+          "price": 125,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "specials",
+      "name": "Specials",
+      "emoji": "✨",
+      "items": [
+        {
+          "id": "fruit-overload",
+          "name": "Fruit Overload",
+          "price": 140,
+          "description": "A special dessert featuring a generous amount of fresh fruits, perfect for fruit lovers."
+        },
+        {
+          "id": "boat-sundae",
+          "name": "Boat Sundae",
+          "price": 140,
+          "description": "A delightful sundae served in a boat-shaped dish, offering a classic dessert experience."
+        },
+        {
+          "id": "banana-split",
+          "name": "Banana Split",
+          "price": 140,
+          "description": "A traditional dessert with a banana split lengthwise, complemented by scoops of ice cream and sweet toppings."
+        },
+        {
+          "id": "avocado-dry-fruits",
+          "name": "Avocado Dry Fruits",
+          "price": 140,
+          "description": "A unique special blend featuring creamy avocado and a mix of nutritious dry fruits."
+        },
+        {
+          "id": "chocolate-master-shake",
+          "name": "Chocolate Master Shake",
+          "price": 150,
+          "description": "A expertly crafted, rich and luxurious chocolate shake."
+        },
+        {
+          "id": "vanilla-master-shake",
+          "name": "Vanilla Master Shake",
+          "price": 150,
+          "description": "A perfectly blended, classic vanilla shake crafted by a master."
+        },
+        {
+          "id": "strawberry-master-shake",
+          "name": "Strawberry Master Shake",
+          "price": 150,
+          "description": "A skillfully prepared shake highlighting the sweet and fresh taste of strawberries."
+        },
+        {
+          "id": "mango-master-shake",
+          "name": "Mango Master Shake",
+          "price": 150,
+          "description": "A masterfully crafted shake featuring the rich and tropical flavor of mango."
+        },
+        {
+          "id": "watermelon-sundae",
+          "name": "Watermelon Sundae",
+          "price": 320,
+          "description": "A refreshing and sweet sundae featuring fresh and juicy watermelon."
+        }
+      ]
+    },
+    {
+      "id": "mocktails",
+      "name": "Mocktails",
+      "emoji": "🥤",
+      "items": [
+        {
+          "id": "banana-milkshake",
+          "name": "Banana Milkshake",
+          "price": 60,
+          "description": "A refreshing banana-flavored mocktail."
+        },
+        {
+          "id": "chickoo-sapota",
+          "name": "Chickoo / Sapota",
+          "price": 80,
+          "description": "A sweet mocktail made from chickoo (sapota)."
+        },
+        {
+          "id": "sapota",
+          "name": "Sapota",
+          "price": 70,
+          "description": "A sweet mocktail made from chickoo (sapota)."
+        },
+        {
+          "id": "musk-melon",
+          "name": "Musk Melon",
+          "price": 60,
+          "description": "A cool and refreshing musk melon mocktail."
+        },
+        {
+          "id": "anar",
+          "name": "Anar",
+          "price": 80,
+          "description": "A delightful blend of pomegranate (anar) and apple in a mocktail."
+        },
+        {
+          "id": "apple-shake",
+          "name": "Apple Shake",
+          "price": 80,
+          "description": "A delightful blend of pomegranate (anar) and apple in a mocktail."
+        },
+        {
+          "id": "avocado",
+          "name": "Avocado",
+          "price": 80,
+          "description": "A creamy mocktail featuring avocado, also known as butter fruit."
+        },
+        {
+          "id": "butter-fruit",
+          "name": "Butter Fruit",
+          "price": 80,
+          "description": "A creamy mocktail featuring avocado, also known as butter fruit."
+        },
+        {
+          "id": "mango-avocado",
+          "name": "Mango Avocado",
+          "price": 80,
+          "description": "A tropical mocktail combining mango and creamy avocado."
+        },
+        {
+          "id": "strawberry-avocado",
+          "name": "Strawberry Avocado",
+          "price": 80,
+          "description": "A unique mocktail with the sweet tartness of strawberry and creamy avocado."
+        },
+        {
+          "id": "frozen-bourbon",
+          "name": "Frozen Bourbon",
+          "price": 90,
+          "description": "A chilled and refreshing mocktail with a bourbon flavor profile."
+        },
+        {
+          "id": "hopschotch-butterscotch",
+          "name": "Hopschotch Butterscotch",
+          "price": 90,
+          "description": "A sweet and fun mocktail with a butterscotch flavor."
+        },
+        {
+          "id": "blue-berry-dryfruit",
+          "name": "Blue Berry Dryfruit",
+          "price": 130,
+          "description": "A mocktail blending blueberry and dry fruit flavors."
+        },
+        {
+          "id": "blue-berry-lychee",
+          "name": "Blue Berry Lychee",
+          "price": 130,
+          "description": "A sweet and tangy mocktail with blueberry and lychee."
+        },
+        {
+          "id": "lychee-lychee",
+          "name": "Lychee & Lychee",
+          "price": 130,
+          "description": "A mocktail featuring a double dose of refreshing lychee flavor."
+        },
+        {
+          "id": "lychee-mango",
+          "name": "Lychee & Mango",
+          "price": 130,
+          "description": "A tropical mocktail combining sweet lychee and ripe mango."
+        },
+        {
+          "id": "berry-blue-berry-shake",
+          "name": "Berry Blue Berry Shake",
+          "price": 120,
+          "description": "A sweet shake with mixed berries and blueberries."
+        },
+        {
+          "id": "nutella-shake",
+          "name": "Nutella Shake",
+          "price": 130,
+          "description": "A creamy and rich shake made with Nutella."
+        },
+        {
+          "id": "banana-bonkers",
+          "name": "Banana Bonkers",
+          "price": 70,
+          "description": "A refreshing mocktail featuring the sweet and creamy flavor of banana."
+        },
+        {
+          "id": "belgian-chocolate",
+          "name": "Belgian Chocolate",
+          "price": 70,
+          "description": "A rich and indulgent mocktail crafted with the decadent taste of Belgian chocolate."
+        },
+        {
+          "id": "mango-alphonso",
+          "name": "Mango Alphonso",
+          "price": 70,
+          "description": "A tropical mocktail highlighting the sweet and aromatic flavor of Alphonso mango."
+        },
+        {
+          "id": "very-bery-strawberry",
+          "name": "Very Bery Strawberry",
+          "price": 70,
+          "description": "A delightful mocktail bursting with the sweet and fruity essence of fresh strawberries."
+        },
+        {
+          "id": "ferraro-automatic",
+          "name": "Ferraro Automatic",
+          "price": 70,
+          "description": "A unique and luxurious mocktail inspired by the classic Ferraro Rocher chocolate."
+        },
+        {
+          "id": "green-mojito",
+          "name": "Green Mojito",
+          "price": 70,
+          "description": "A refreshing mocktail available in vibrant green or rich kesar pista flavors."
+        },
+        {
+          "id": "kesar-pista-shake",
+          "name": "Kesar Pista Shake",
+          "price": 70,
+          "description": "A refreshing mocktail available in vibrant green or rich kesar pista flavors."
+        },
+        {
+          "id": "tropical-mixfruit",
+          "name": "Tropical Mixfruit",
+          "price": 70,
+          "description": "A lively mocktail blending a variety of sweet and tangy tropical fruits."
+        },
+        {
+          "id": "vanilla-shake",
+          "name": "Vanilla Shake",
+          "price": 70,
+          "description": "A smooth and classic mocktail with the sweet and comforting flavor of vanilla."
+        },
+        {
+          "id": "body-cooler",
+          "name": "Body Cooler",
+          "price": 70,
+          "description": "A revitalizing mocktail designed to cool and refresh, perfect for hot days."
+        },
+        {
+          "id": "mango-strawberry",
+          "name": "Mango Strawberry",
+          "price": 80,
+          "description": "A delightful mocktail combining the sweet richness of mango with the fresh tartness of strawberry."
+        },
+        {
+          "id": "belgian-chips",
+          "name": "Belgian Chips",
+          "price": 80,
+          "description": "A unique mocktail featuring the distinctive flavor inspired by Belgian chocolate chips."
+        },
+        {
+          "id": "brownie-shake",
+          "name": "Brownie Shake",
+          "price": 90,
+          "description": "A rich and creamy shake infused with the irresistible taste of chocolate brownies."
+        },
+        {
+          "id": "oreo-shake",
+          "name": "Oreo Shake",
+          "price": 90,
+          "description": "A delicious and creamy shake featuring the popular cookie flavor, Oroe."
+        },
+        {
+          "id": "strawberry-with-ice",
+          "name": "Strawberry With Ice",
+          "price": 90,
+          "description": "A chilled and refreshing drink made with fresh strawberries, served over ice."
+        },
+        {
+          "id": "tender-coconut",
+          "name": "Tender Coconut",
+          "price": 90,
+          "description": "A natural and hydrating drink made from the refreshing water of tender coconuts."
+        },
+        {
+          "id": "sharjah",
+          "name": "Sharjah",
+          "price": 90,
+          "description": "A popular and refreshing Sharjah-style drink, often a blend of fruits and milk."
+        },
+        {
+          "id": "dry-fruit-shake",
+          "name": "Dry Fruit Shake",
+          "price": null,
+          "description": "A nutritious and energy-boosting shake blended with a rich assortment of dry fruits.",
+          "options": [
+            {
+              "id": "dry-fruit-shake-small",
+              "name": "Small",
+              "price": 130,
+              "description": "A nutritious and energy-boosting shake blended with a rich assortment of dry fruits."
+            }
+          ]
+        },
+        {
+          "id": "mississippi-mud",
+          "name": "Mississippi Mud",
+          "price": 100,
+          "description": "A decadent and rich shake, inspired by the classic Mississippi Mud dessert."
+        },
+        {
+          "id": "oreo-mud",
+          "name": "Oreo Mud",
+          "price": 100,
+          "description": "A delightful shake combining the flavors of rich Oreo mud and crunchy Kitkat.",
+          "image": "pictures/Oreo_Mud_100.jpeg"
+        },
+        {
+          "id": "kitkat-mud",
+          "name": "Kitkat Mud",
+          "price": 100,
+          "description": "A delightful shake combining the flavors of rich Oreo mud and crunchy Kitkat."
+        },
+        {
+          "id": "choco-more-chocolate",
+          "name": "Choco More Chocolate",
+          "price": 100,
+          "description": "An intensely rich and extra chocolatey shake for true chocolate enthusiasts."
+        },
+        {
+          "id": "black-current-shake",
+          "name": "Black Current Shake",
+          "price": 100,
+          "description": "A sweet and tangy shake made with the distinct flavor of black current berries."
+        },
+        {
+          "id": "green-pista",
+          "name": "Green Pista",
+          "price": 70,
+          "description": ""
+        },
+        {
+          "id": "master-shake",
+          "name": "Master Shake",
+          "price": null,
+          "description": "",
+          "image": "pictures/Maste_Shake.jpeg",
+          "options": [
+            {
+              "id": "master-shake-chocolate",
+              "name": "Chocolate",
+              "price": 150
+            },
+            {
+              "id": "master-shake-butterscotch",
+              "name": "Butterscotch",
+              "price": 150
+            },
+            {
+              "id": "master-shake-mango",
+              "name": "Mango",
+              "price": 150
+            },
+            {
+              "id": "master-shake-strawberry",
+              "name": "Strawberry",
+              "price": 150
+            },
+            {
+              "id": "master-shake-vanilla",
+              "name": "Vanilla",
+              "price": 150
+            }
+          ]
+        },
+        {
+          "id": "anjeer-shake",
+          "name": "Anjeer Shake",
+          "price": 130,
+          "description": ""
+        },
+        {
+          "id": "kit-kat-shake",
+          "name": "Kit Kat Shake",
+          "price": 100,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "nuttellas",
+      "name": "Nuttellas",
+      "emoji": "🍫",
+      "items": [
+        {
+          "id": "nutella-fudge",
+          "name": "Nutella Fudge",
+          "price": 130,
+          "description": "Rich and creamy fudge infused with Nutella.",
+          "image": "pictures/Nutella_Fudge_130.jpeg"
+        },
+        {
+          "id": "nutella-brownie",
+          "name": "Nutella Brownie",
+          "price": 130,
+          "description": "A decadent brownie made with Nutella.",
+          "image": "pictures/Nutella_Brownie_130.jpeg"
+        },
+        {
+          "id": "nutella-lychee",
+          "name": "Nutella Lychee",
+          "price": 130,
+          "description": "An unusual but delicious combination of Nutella and lychee.",
+          "image": "pictures/Nutella_lychee_130.jpeg"
+        },
+        {
+          "id": "nutella-butterscotch",
+          "name": "Nutella Butterscotch",
+          "price": 130,
+          "description": "A delightful mix of Nutella and butterscotch flavors.",
+          "image": "pictures/Nutella_butterScotch_130.jpeg"
+        },
+        {
+          "id": "nutella-chocolate",
+          "name": "Nutella Chocolate",
+          "price": 130,
+          "description": "A double chocolate treat with Nutella.",
+          "image": "pictures/Nutella_Chocolate_130.jpeg"
+        },
+        {
+          "id": "nutella-cookies",
+          "name": "Nutella Cookies",
+          "price": 130,
+          "description": "Cookies flavored or filled with Nutella.",
+          "image": "pictures/Nutella_Cookies_130.jpeg"
+        },
+        {
+          "id": "nutella-oreo",
+          "name": "Nutella Oreo",
+          "price": 130,
+          "description": "A sweet treat combining Nutella and Oreo cookies.",
+          "image": "pictures/Nutella_oreo_130.jpeg"
+        },
+        {
+          "id": "nutella-bourbon",
+          "name": "Nutella Bourbon",
+          "price": 130,
+          "description": "A unique blend of Nutella and bourbon flavors."
+        }
+      ]
+    },
+    {
+      "id": "fresh-juice",
+      "name": "Fresh Juice",
+      "emoji": "🍹",
+      "items": [
+        {
+          "id": "pineapple-juice",
+          "name": "Pineapple Juice",
+          "price": 60,
+          "description": "A refreshing and tangy juice made from fresh pineapples."
+        },
+        {
+          "id": "water-melon-juice",
+          "name": "Water Melon Juice",
+          "price": 60,
+          "description": "A hydrating and sweet juice made from fresh watermelon."
+        },
+        {
+          "id": "mosambi-juice",
+          "name": "Mosambi Juice",
+          "price": 60,
+          "description": "A sweet and slightly tart juice made from fresh mosambi (sweet lime)."
+        },
+        {
+          "id": "musk-melon-juice",
+          "name": "Musk Melon Juice",
+          "price": 60,
+          "description": "A fragrant and sweet juice made from fresh musk melon."
+        },
+        {
+          "id": "grape-pulpy",
+          "name": "Grape Pulpy",
+          "price": 60,
+          "description": ""
+        },
+        {
+          "id": "pulpy-grape-2-1",
+          "name": "Pulpy Grape 2+1",
+          "price": 130,
+          "description": ""
+        },
+        {
+          "id": "grape-pulpy1",
+          "name": "Grape Pulpy1",
+          "price": 60,
+          "description": ""
+        },
+        {
+          "id": "grape-pulpy-buy-2-get-1",
+          "name": "Grape Pulpy Buy 2 Get 1",
+          "price": 130,
+          "description": ""
+        },
+        {
+          "id": "grape-pulpy-full-pack",
+          "name": "Grape Pulpy Full Pack",
+          "price": 290,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "lime-juices",
+      "name": "Lime Juices",
+      "emoji": "🍋",
+      "items": [
+        {
+          "id": "fresh-lime-juice",
+          "name": "Fresh Lime Juice",
+          "price": 50,
+          "description": "A classic and zesty juice made from freshly squeezed limes."
+        },
+        {
+          "id": "jaljeera-lime-juice",
+          "name": "Jaljeera Lime Juice",
+          "price": 60,
+          "description": "A tangy and spicy lime juice infused with traditional jaljeera masala."
+        },
+        {
+          "id": "ginger-lime-juice",
+          "name": "Ginger Lime Juice",
+          "price": 50,
+          "description": "A refreshing lime juice with a warm, spicy kick of ginger."
+        },
+        {
+          "id": "morocan-mint-lime-juice",
+          "name": "Morocan Mint Lime Juice",
+          "price": 60,
+          "description": "A cool and invigorating lime juice infused with aromatic Moroccan mint."
+        }
+      ]
+    },
+    {
+      "id": "lassis",
+      "name": "Lassis",
+      "emoji": "🥛",
+      "items": [
+        {
+          "id": "sweet-lassi",
+          "name": "Sweet Lassi",
+          "price": 50,
+          "description": "A traditional Indian yogurt-based drink, sweet and creamy."
+        },
+        {
+          "id": "banana-lassi",
+          "name": "Banana Lassi",
+          "price": 60,
+          "description": "A creamy and wholesome lassi blended with fresh bananas."
+        },
+        {
+          "id": "mango-lassi",
+          "name": "Mango Lassi",
+          "price": 60,
+          "description": "A rich and fruity lassi made with sweet mango pulp."
+        },
+        {
+          "id": "fruit-lassi",
+          "name": "Fruit Lassi",
+          "price": 70,
+          "description": "A refreshing lassi blended with a medley of various fruits."
+        },
+        {
+          "id": "strawberry-lassi",
+          "name": "Strawberry Lassi",
+          "price": 70,
+          "description": "A delightful and creamy lassi featuring the sweet taste of strawberries."
+        },
+        {
+          "id": "chocolate-lassi",
+          "name": "Chocolate Lassi",
+          "price": 70,
+          "description": "A decadent lassi with a rich and satisfying chocolate flavor."
+        },
+        {
+          "id": "saffron-lassi",
+          "name": "Saffron Lassi",
+          "price": 70,
+          "description": "A luxurious lassi infused with the delicate aroma and color of saffron."
+        },
+        {
+          "id": "dry-fruit-lassi",
+          "name": "Dry Fruit Lassi",
+          "price": 100,
+          "description": "A nutritious and rich lassi blended with a variety of healthy dry fruits."
+        },
+        {
+          "id": "shahi-lassi",
+          "name": "Shahi Lassi",
+          "price": 100,
+          "description": "A royal and indulgent lassi, often richer and creamier with added nuts."
+        }
+      ]
+    },
+    {
+      "id": "faloodas",
+      "name": "Faloodas",
+      "emoji": "🍧",
+      "items": [
+        {
+          "id": "cream-falooda",
+          "name": "Cream Falooda",
+          "price": 90,
+          "description": "A popular Indian cold dessert drink with vermicelli, basil seeds, and cream."
+        },
+        {
+          "id": "kesar-falooda",
+          "name": "Kesar Falooda",
+          "price": 100,
+          "description": "A fragrant and delicious falooda flavored with aromatic saffron (kesar)."
+        },
+        {
+          "id": "kulfi-falooda",
+          "name": "Kulfi Falooda",
+          "price": 100,
+          "description": "A sweet Indian dessert drink with Kulfi."
+        },
+        {
+          "id": "anjeer-falooda",
+          "name": "Anjeer Falooda",
+          "price": 100,
+          "description": "A sweet Indian dessert drink with figs."
+        },
+        {
+          "id": "delhi-style-falooda",
+          "name": "Delhi Style Falooda",
+          "price": 100,
+          "description": "A sweet Indian dessert drink prepared in Delhi style."
+        },
+        {
+          "id": "mango-falooda",
+          "name": "Mango Falooda",
+          "price": 100,
+          "description": "A sweet Indian dessert drink featuring mango."
+        },
+        {
+          "id": "desert-falooda",
+          "name": "Desert Falooda",
+          "price": 100,
+          "description": "A sweet Indian dessert drink featuring mango."
+        },
+        {
+          "id": "royal-falooda",
+          "name": "Royal Falooda",
+          "price": 130,
+          "description": "A rich and grand sweet Indian dessert drink."
+        }
+      ]
+    },
+    {
+      "id": "sodas",
+      "name": "Sodas",
+      "emoji": "🥤",
+      "items": [
+        {
+          "id": "sweet-lime-soda",
+          "name": "Sweet Lime Soda",
+          "price": 70,
+          "description": "A refreshing lime soda, available in your choice of sweet or salty preparation."
+        },
+        {
+          "id": "salt-lime-soda",
+          "name": "Salt Lime Soda",
+          "price": 70,
+          "description": "A refreshing lime soda, available in your choice of sweet or salty preparation."
+        },
+        {
+          "id": "blue-lime-soda",
+          "name": "Blue Lime Soda",
+          "price": 70,
+          "description": "A vibrant and refreshing lime soda with a striking blue color."
+        },
+        {
+          "id": "ginger-lime-soda",
+          "name": "Ginger Lime Soda",
+          "price": 70,
+          "description": "A zesty and invigorating lime soda with a hint of spicy ginger."
+        },
+        {
+          "id": "masala-lime-soda",
+          "name": "Masala Lime Soda",
+          "price": 70,
+          "description": "A tangy and spiced lime soda, infused with traditional Indian masalas."
+        },
+        {
+          "id": "jaljeera-lime-soda",
+          "name": "Jaljeera Lime Soda",
+          "price": 70,
+          "description": "A refreshing and tangy lime soda with the distinctive flavor of jaljeera."
+        },
+        {
+          "id": "berry-pepper-shot",
+          "name": "Berry Pepper Shot",
+          "price": 70,
+          "description": "A unique and zesty shot combining fruity berry flavors with a hint of pepper."
+        },
+        {
+          "id": "blue-lime",
+          "name": "Blue Lime",
+          "price": 70,
+          "description": "A vibrant and refreshing blue-colored drink with a zesty lime flavor."
+        },
+        {
+          "id": "red-lime",
+          "name": "Red Lime",
+          "price": 70,
+          "description": "A refreshing and visually appealing red-colored drink with a tangy lime taste."
+        },
+        {
+          "id": "purple-lime",
+          "name": "Purple Lime",
+          "price": 70,
+          "description": "A unique and refreshing purple-colored drink with a zesty lime flavor."
+        }
+      ]
+    },
+    {
+      "id": "mojitos",
+      "name": "Mojitos",
+      "emoji": "🍃",
+      "items": [
+        {
+          "id": "blue-lime-mojito",
+          "name": "Blue Lime Mojito",
+          "price": 70,
+          "description": "A cool and refreshing mojito featuring vibrant blue lime flavor."
+        },
+        {
+          "id": "blue-berry-mojito",
+          "name": "Blue Berry Mojito",
+          "price": 70,
+          "description": "A sweet and tangy mojito made with juicy blueberries and refreshing mint."
+        },
+        {
+          "id": "mint-lime-mojito",
+          "name": "Mint Lime Mojito",
+          "price": 70,
+          "description": "A classic and invigorating mojito with fresh mint and zesty lime."
+        },
+        {
+          "id": "pineapple-lime-mojito",
+          "name": "Pineapple Lime Mojito",
+          "price": 70,
+          "description": "A tropical and refreshing mojito combining sweet pineapple with tangy lime."
+        }
+      ]
+    },
+    {
+      "id": "kulfis",
+      "name": "Kulfis",
+      "emoji": "🍦",
+      "items": [
+        {
+          "id": "malai-kulfi",
+          "name": "Malai Kulfi",
+          "price": 50,
+          "description": "Traditional Indian frozen dairy dessert with creamy malai flavor."
+        },
+        {
+          "id": "badam-kulfi",
+          "name": "Badam Kulfi",
+          "price": 50,
+          "description": "Traditional Indian frozen dairy dessert with almond flavor."
+        },
+        {
+          "id": "pista-kulfi",
+          "name": "Pista Kulfi",
+          "price": 50,
+          "description": "Traditional Indian frozen dairy dessert with pistachio flavor."
+        },
+        {
+          "id": "mango-kulfi",
+          "name": "Mango Kulfi",
+          "price": 50,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "protein",
+      "name": "Protein",
+      "emoji": "💪",
+      "items": [
+        {
+          "id": "natural-whey-protein",
+          "name": "Natural Whey Protein",
+          "price": 80,
+          "description": "A natural protein supplement derived from whey."
+        },
+        {
+          "id": "whey-protein",
+          "name": "Whey Protein",
+          "price": 100,
+          "description": "A protein supplement derived from whey."
+        }
+      ]
+    },
+    {
+      "id": "smoothies",
+      "name": "Smoothies",
+      "emoji": "🍓",
+      "items": [
+        {
+          "id": "banana-smoothies",
+          "name": "Banana Smoothies",
+          "price": 90,
+          "description": "A refreshing blend of banana."
+        },
+        {
+          "id": "mango-smoothies",
+          "name": "Mango Smoothies",
+          "price": 90,
+          "description": "A refreshing blend of fresh mango."
+        },
+        {
+          "id": "strawberry-smoothies",
+          "name": "Strawberry Smoothies",
+          "price": 90,
+          "description": "A refreshing blend of strawberries."
+        },
+        {
+          "id": "blueberry-smoothies",
+          "name": "Blueberry Smoothies",
+          "price": 100,
+          "description": "A refreshing blend of blueberries."
+        }
+      ]
+    },
+    {
+      "id": "snacks",
+      "name": "Snacks",
+      "emoji": "🍟",
+      "items": [
+        {
+          "id": "french-fries",
+          "name": "French Fries",
+          "price": null,
+          "description": "Crispy fried potato sticks, available in small and large portions.",
+          "options": [
+            {
+              "id": "french-fries-small",
+              "name": "small",
+              "price": 80,
+              "description": "Crispy fried potato sticks, available in small and large portions."
+            },
+            {
+              "id": "french-fries-large",
+              "name": "large",
+              "price": 150,
+              "description": "Crispy fried potato sticks, available in small and large portions."
+            }
+          ]
+        },
+        {
+          "id": "masala-french-fries",
+          "name": "Masala French Fries",
+          "price": null,
+          "description": "French fries seasoned with a special blend of masala spices.",
+          "options": [
+            {
+              "id": "masala-french-fries-regular",
+              "name": "Regular",
+              "price": 100,
+              "description": "French fries seasoned with a special blend of masala spices."
+            },
+            {
+              "id": "masala-french-fries-large",
+              "name": "large",
+              "price": 190,
+              "description": "French fries seasoned with a special blend of masala spices."
+            }
+          ]
+        },
+        {
+          "id": "cheese-mayo-fries",
+          "name": "Cheese Mayo Fries",
+          "price": null,
+          "description": "Crispy fries topped with a creamy cheese and mayonnaise sauce.",
+          "options": [
+            {
+              "id": "cheese-mayo-fries-regular",
+              "name": "Regular",
+              "price": 100,
+              "description": "Crispy fries topped with a creamy cheese and mayonnaise sauce."
+            },
+            {
+              "id": "cheese-mayo-fries-large",
+              "name": "large",
+              "price": 200,
+              "description": "Crispy fries topped with a creamy cheese and mayonnaise sauce."
+            }
+          ]
+        },
+        {
+          "id": "sweet-corn",
+          "name": "Sweet Corn",
+          "price": 60,
+          "description": "Boiled sweet corn kernels, a simple and tasty snack."
+        },
+        {
+          "id": "masala-sweet-corn",
+          "name": "Masala Sweet Corn",
+          "price": 60,
+          "description": "Sweet corn kernels seasoned with a flavorful masala spice blend."
+        },
+        {
+          "id": "aloo-tikki",
+          "name": "Aloo Tikki",
+          "price": 90,
+          "description": "Spiced potato patty, fried until golden and crispy."
+        },
+        {
+          "id": "potato-wedges",
+          "name": "Potato Wedges",
+          "price": 90,
+          "description": "Thick-cut potato wedges, seasoned and fried to perfection."
+        },
+        {
+          "id": "potato-smileys",
+          "name": "Potato Smileys",
+          "price": 90,
+          "description": "Fun, smile-shaped potato bites, crispy on the outside and soft inside."
+        },
+        {
+          "id": "veg-nuggets",
+          "name": "Veg Nuggets",
+          "price": 90,
+          "description": "Crispy fried nuggets made with a mix of vegetables."
+        },
+        {
+          "id": "veggie-finger",
+          "name": "Veggie Finger",
+          "price": 90,
+          "description": "Long, crispy sticks made from mixed vegetables."
+        },
+        {
+          "id": "chesse-mini-samosa",
+          "name": "Chesse Mini Samosa",
+          "price": 90,
+          "description": "Small, crispy samosas filled with savory cheese."
+        },
+        {
+          "id": "garlic-potato-pops",
+          "name": "Garlic Potato Pops",
+          "price": 90,
+          "description": "Bite-sized potato snacks infused with garlic flavor."
+        },
+        {
+          "id": "chesse-shots",
+          "name": "Chesse Shots",
+          "price": 90,
+          "description": "Crispy, cheesy bites, perfect for a quick snack."
+        },
+        {
+          "id": "chicken-loaded",
+          "name": "Chicken Loaded",
+          "price": 170,
+          "description": "Delicious chicken prepared in two exciting flavors: classic or spicy Peri Peri."
+        },
+        {
+          "id": "chicken-loaded-no-fries",
+          "name": "Chicken Loaded No Fries",
+          "price": 180,
+          "description": ""
+        },
+        {
+          "id": "peri-peri-chicken-loaded",
+          "name": "Peri Peri Chicken Loaded",
+          "price": 190,
+          "description": "Delicious chicken prepared in two exciting flavors: classic or spicy Peri Peri."
+        },
+        {
+          "id": "chicken-popcorn",
+          "name": "Chicken Popcorn",
+          "price": null,
+          "description": "",
+          "image": "pictures/Popcorn.jpeg",
+          "options": [
+            {
+              "id": "chicken-popcorn-small",
+              "name": "Small",
+              "price": 150
+            },
+            {
+              "id": "chicken-popcorn-large",
+              "name": "Large",
+              "price": 290
+            }
+          ]
+        },
+        {
+          "id": "extra-mayonnaise",
+          "name": "Extra Mayonnaise",
+          "price": null,
+          "description": "",
+          "options": [
+            {
+              "id": "extra-mayonnaise-small",
+              "name": "Small",
+              "price": 30
+            },
+            {
+              "id": "extra-mayonnaise-medium",
+              "name": "Medium",
+              "price": 50
+            },
+            {
+              "id": "extra-mayonnaise-large",
+              "name": "Large",
+              "price": 60
+            }
+          ]
+        },
+        {
+          "id": "extra-cheese",
+          "name": "Extra Cheese",
+          "price": null,
+          "description": "",
+          "options": [
+            {
+              "id": "extra-cheese-small",
+              "name": "Small",
+              "price": 60
+            },
+            {
+              "id": "extra-cheese-large",
+              "name": "Large",
+              "price": 100
+            }
+          ]
+        },
+        {
+          "id": "extra-roti",
+          "name": "Extra Roti",
+          "price": 10,
+          "description": ""
+        },
+        {
+          "id": "extra-sauce",
+          "name": "Extra Sauce",
+          "price": 30,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "cold-drinks",
+      "name": "Cold Drinks",
+      "emoji": "🥤",
+      "items": [
+        {
+          "id": "pepsi",
+          "name": "Pepsi",
+          "price": null,
+          "description": "",
+          "options": [
+            {
+              "id": "pepsi-small",
+              "name": "Small",
+              "price": 20
+            },
+            {
+              "id": "pepsi-regular",
+              "name": "Regular",
+              "price": 50
+            },
+            {
+              "id": "pepsi-large",
+              "name": "Large",
+              "price": 100
+            },
+            {
+              "id": "pepsi-medium",
+              "name": "Medium",
+              "price": 60
+            }
+          ]
+        },
+        {
+          "id": "coca-cola",
+          "name": "Coca Cola",
+          "price": null,
+          "description": "",
+          "options": [
+            {
+              "id": "coca-cola-small",
+              "name": "Small",
+              "price": 20
+            },
+            {
+              "id": "coca-cola-regular",
+              "name": "Regular",
+              "price": 50
+            },
+            {
+              "id": "coca-cola-large",
+              "name": "Large",
+              "price": 100
+            }
+          ]
+        },
+        {
+          "id": "water-bottle",
+          "name": "Water Bottle",
+          "price": null,
+          "description": "water bottle cold or warm",
+          "options": [
+            {
+              "id": "water-bottle-small",
+              "name": "Small",
+              "price": 10,
+              "description": "water bottle cold or warm"
+            },
+            {
+              "id": "water-bottle-regular",
+              "name": "Regular",
+              "price": 20,
+              "description": "water bottle cold or warm"
+            },
+            {
+              "id": "water-bottle-large",
+              "name": "Large",
+              "price": 30,
+              "description": "water bottle cold or warm"
+            }
+          ]
+        },
+        {
+          "id": "thumsup",
+          "name": "Thumsup",
+          "price": null,
+          "description": "",
+          "options": [
+            {
+              "id": "thumsup-small",
+              "name": "Small",
+              "price": 20
+            },
+            {
+              "id": "thumsup-regular",
+              "name": "Regular",
+              "price": 50
+            },
+            {
+              "id": "thumsup-large",
+              "name": "Large",
+              "price": 100
+            }
+          ]
+        },
+        {
+          "id": "maaza-10",
+          "name": "Maaza 10",
+          "price": 10,
+          "description": ""
+        },
+        {
+          "id": "monster",
+          "name": "Monster",
+          "price": 125,
+          "description": ""
+        },
+        {
+          "id": "mountain-dew",
+          "name": "Mountain Dew",
+          "price": null,
+          "description": "",
+          "options": [
+            {
+              "id": "mountain-dew-small",
+              "name": "Small",
+              "price": 20
+            },
+            {
+              "id": "mountain-dew-large",
+              "name": "Large",
+              "price": 40
+            }
+          ]
+        },
+        {
+          "id": "7-up",
+          "name": "7 Up",
+          "price": 20,
+          "description": ""
+        },
+        {
+          "id": "sting",
+          "name": "Sting",
+          "price": 20,
+          "description": ""
+        },
+        {
+          "id": "limca",
+          "name": "Limca",
+          "price": 20,
+          "description": ""
+        },
+        {
+          "id": "redbull",
+          "name": "Redbull",
+          "price": 125,
+          "description": ""
+        },
+        {
+          "id": "mango-slice",
+          "name": "Mango Slice",
+          "price": null,
+          "description": "",
+          "options": [
+            {
+              "id": "mango-slice-small",
+              "name": "Small",
+              "price": 20
+            },
+            {
+              "id": "mango-slice-regular",
+              "name": "Regular",
+              "price": 40
+            }
+          ]
+        },
+        {
+          "id": "sprite",
+          "name": "Sprite",
+          "price": 20,
+          "description": ""
+        },
+        {
+          "id": "sprite-1-ltr",
+          "name": "Sprite 1 Ltr",
+          "price": 50,
+          "description": ""
+        },
+        {
+          "id": "pepsi-tin",
+          "name": "Pepsi Tin",
+          "price": 70,
+          "description": ""
+        },
+        {
+          "id": "energy-drink-60rs",
+          "name": "Energy Drink 60rs",
+          "price": 60,
+          "description": ""
+        },
+        {
+          "id": "slice-70",
+          "name": "Slice 70",
+          "price": 70,
+          "description": ""
+        },
+        {
+          "id": "slice-95",
+          "name": "Slice 95",
+          "price": 95,
+          "description": ""
+        },
+        {
+          "id": "sting-30",
+          "name": "Sting 30",
+          "price": 30,
+          "description": ""
+        },
+        {
+          "id": "orange-pulpy",
+          "name": "Orange Pulpy",
+          "price": 25,
+          "description": ""
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#c82032">
+  <meta name="description" content="Browse the Lassi Shop menu and order on WhatsApp.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Lassi Shop">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+  <title>Lassi Shop — Menu</title>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" id="brand-home" href="./" aria-label="Lassi Shop home">
+      <img class="brand-mark" src="./Logo.png" alt="" width="40" height="40">
+      <span class="brand-copy"><strong id="shop-title">Lassi Shop</strong><small id="shop-tagline">Fresh, fast &amp; tasty</small></span>
+    </a>
+    <div class="language-wrap" id="language-picker"></div>
+    <label class="search-wrap">
+      <span class="visually-hidden">Search menu</span>
+      <span class="search-icon" aria-hidden="true">⌕</span>
+      <input id="search" type="search" placeholder="Search the menu" autocomplete="off">
+    </label>
+  </header>
+
+  <div class="page-layout">
+    <nav class="category-rail" id="categories" aria-label="Menu categories"></nav>
+    <main class="menu-main" id="menu" aria-live="polite">
+    </main>
+  </div>
+
+  <aside class="cart-bar" id="cart-bar" aria-label="Your order">
+    <div class="cart-summary" id="cart-summary"></div>
+    <button class="button button-outline cart-view-button" id="view-cart" type="button">View cart</button>
+    <button class="button button-primary order-button" id="open-order" type="button">Place order</button>
+  </aside>
+
+  <dialog class="dialog" id="dialog" aria-labelledby="dialog-title">
+    <div class="dialog-content" id="dialog-content"></div>
+  </dialog>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
