@@ -28,6 +28,20 @@
               "price": 60,
               "description": "Choclate",
               "image" : "pictures/Chocolate_Scoop_Ice_Cream.jpeg"
+            },
+            {
+              "id": "scoop-ice-cream-Vanilla",
+              "name": "Vanilla",
+              "price": 60,
+              "description": "Vanilla",
+              "image" : "pictures/Chocolate_Scoop_Ice_Cream.jpeg"
+            },
+            {
+              "id": "scoop-ice-cream-Black_current",
+              "name": "Black current",
+              "price": 60,
+              "description": "Black current",
+              "image" : "pictures/Chocolate_Scoop_Ice_Cream.jpeg"
             }
           ]
         },
