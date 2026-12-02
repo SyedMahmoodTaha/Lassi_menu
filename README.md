@@ -6,6 +6,10 @@ This is a static, mobile-first menu for GitHub Pages. It keeps the category rail
 
 The source `Menu.csv` is imported into `menu.json`, except for the intentionally omitted Chocolate category: regular items become menu cards, while CSV rows marked `variation` become selectable options (for example, pizza sizes) with their own prices. When adding an item manually, add it to the correct category's `items` array. Use an `options` array when choices have different prices. Use a unique, readable kebab-case ID based on the item name, and prefix option IDs with the item ID (for example, `sample-pizza-small`).
 
+Categories are visible by default. Set `"visible": false` on a category to hide it from the category list and menu; set `"visible": true` to show it. Use unquoted JSON booleans. Today's Offers is hidden by default.
+
+Set each item's `dietary` value to `veg` or `non-veg` in `menu.json` to make it appear under the matching dietary filter.
+
 ```json
 {
   "id": "sample-pizza",
@@ -34,5 +38,6 @@ For example, upload `pictures/mango-lassi.jpg` and add `"image": "pictures/mango
 - Set `whatsapp` in `menu.json` to the shop's international phone number using digits only, including the country code.
 - Publish the repository with GitHub Pages. Keep this folder's files together; the app can be opened at `/lassi-menu-app/` when Pages serves the repository root.
 - Use the browser's own **Install app** option on Android/desktop, or Safari's **Share → Add to Home Screen** on iPhone. Installation is not available from a `file://` URL.
+- Browsers do not always show an automatic install prompt. On Chrome, use the browser menu's **Install app** or **Install page as app** option. If it is missing after publishing, open the HTTPS Pages URL, reload once, and clear the site's stored data in browser settings before trying again.
 
 For a local preview, run `python3 -m http.server 8000` from the repository root and open `http://localhost:8000/lassi-menu-app/`.
