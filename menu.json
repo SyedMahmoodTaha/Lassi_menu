@@ -1500,30 +1500,6 @@
           "price": 30,
           "description": ""
         },
-        {
-          "id": "veg-momos",
-          "name": "Veg Momos",
-          "price": 100,
-          "description": ""
-        },
-        {
-          "id": "chicken-momos",
-          "name": "Chicken Momos",
-          "price": 130,
-          "description": ""
-        },
-        {
-          "id": "veg-fried-momos",
-          "name": "Veg Fried Momos",
-          "price": 110,
-          "description": ""
-        },
-        {
-          "id": "chicken-fried-momos",
-          "name": "Chicken Fried Momos",
-          "price": 140,
-          "description": ""
-        }
       ]
     },
     {
