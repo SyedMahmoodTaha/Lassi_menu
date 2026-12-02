@@ -1697,6 +1697,7 @@
           "id": "veg-cheese-burger-fries-cold",
           "name": "Veg Cheese Burger+fries+cold",
           "price": 160,
+          "image": "pictures\Chicken_Burger_combo_190.jpeg",
           "description": "Combo: veg cheese burger, fries, and cold drink."
         },
         {
