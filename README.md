@@ -1,0 +1,38 @@
+# Lassi Shop menu app
+
+This is a static, mobile-first menu for GitHub Pages. It keeps the category rail and two-column product layout, sends completed orders to the shop's WhatsApp number, and can be installed from the browser when served over HTTPS. Customers can switch between English (default), Kannada, and Dakhni Urdu.
+
+## Menu items and variations
+
+The source `Menu.csv` is imported into `menu.json`, except for the intentionally omitted Chocolate category: regular items become menu cards, while CSV rows marked `variation` become selectable options (for example, pizza sizes) with their own prices. When adding an item manually, add it to the correct category's `items` array. Use an `options` array when choices have different prices. Use a unique, readable kebab-case ID based on the item name, and prefix option IDs with the item ID (for example, `sample-pizza-small`).
+
+```json
+{
+  "id": "sample-pizza",
+  "name": "Sample Pizza",
+  "price": null,
+  "description": "Pizza description",
+  "options": [
+    { "id": "sample-pizza-small", "name": "Small", "price": 160 },
+    { "id": "sample-pizza-large", "name": "Large", "price": 250 }
+  ]
+}
+```
+
+Translate new item/category text in both `locales/kn.json` and `locales/ur.json`, using the item and category IDs/names from `menu.json`. English remains the source/default language.
+
+For a printable step-by-step guide, see [Adding Menu Items and Photos](<./Lassi Shop - Add Menu Items and Photos.pdf>).
+
+## Add product photos
+
+To add a default photo, add its relative path in the item's `image` property. To change the photo when a variation is selected, add an `image` property to that option instead. Upload each image file to `pictures/` and commit the files and menu changes. A variation without its own `image` uses the item's default photo.
+
+For example, upload `pictures/mango-lassi.jpg` and add `"image": "pictures/mango-lassi.jpg"` to the Mango Lassi object in `menu.json`. For a variation, add `"image": "pictures/strawberry-scoop.jpg"` to that option object. Use the exact spelling and capitalization of each filename. Until a photo is uploaded, its category emoji remains visible.
+
+## Configure and publish
+
+- Set `whatsapp` in `menu.json` to the shop's international phone number using digits only, including the country code.
+- Publish the repository with GitHub Pages. Keep this folder's files together; the app can be opened at `/lassi-menu-app/` when Pages serves the repository root.
+- Use the browser's own **Install app** option on Android/desktop, or Safari's **Share → Add to Home Screen** on iPhone. Installation is not available from a `file://` URL.
+
+For a local preview, run `python3 -m http.server 8000` from the repository root and open `http://localhost:8000/lassi-menu-app/`.
