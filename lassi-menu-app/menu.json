@@ -188,18 +188,20 @@
           "name": "Margherita Pizza",
           "price": null,
           "description": "Classic delight with tangy tomato sauce and gooey mozzarella cheese.",
-          "image": "pictures/Margaritha_Pizza.jpeg",
+          "image": "pictures/Margarita_Cheese_Pizza_250.jpeg",
           "options": [
             {
               "id": "margherita-pizza-small",
               "name": "small",
               "price": 150,
+              "image":"pictures/Margarita_Cheese_Pizza_150.jpeg",
               "description": "Classic delight with tangy tomato sauce and gooey mozzarella cheese."
             },
             {
               "id": "margherita-pizza-large",
               "name": "large",
               "price": 250,
+              "image":"pictures/Margarita_Cheese_Pizza_250.jpeg",
               "description": "Classic delight with tangy tomato sauce and gooey mozzarella cheese."
             }
           ],
@@ -209,18 +211,21 @@
           "id": "veg-chesse-pizza",
           "name": "Veg Chesse Pizza",
           "price": null,
+          "image": "pictures/Veg_Cheese_Pizza_250.jpeg",
           "description": "Loaded with veggies and topped with a generous layer of melted cheese.",
           "options": [
             {
               "id": "veg-chesse-pizza-small",
               "name": "small",
               "price": 160,
+              "image": "pictures/Veg_cheese_Pizza_160.jpeg",
               "description": "Loaded with veggies and topped with a generous layer of melted cheese."
             },
             {
               "id": "veg-chesse-pizza-large",
               "name": "large",
               "price": 250,
+              "image": "pictures/Veg_Cheese_Pizza_250.jpeg",
               "description": "Loaded with veggies and topped with a generous layer of melted cheese."
             }
           ],
@@ -230,11 +235,13 @@
           "id": "corn-chesse-pizza",
           "name": "Corn Chesse Pizza",
           "price": null,
+          "image":"pictures/Corn_Cheese_Pizza_250.jpeg",
           "description": "",
           "options": [
             {
               "id": "corn-chesse-pizza-small",
               "name": "small",
+              "image": "pictures/Corn_Cheese_Pizza_160.jpeg",
               "price": 160
             },
             {
