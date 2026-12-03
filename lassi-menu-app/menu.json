@@ -256,16 +256,19 @@
           "id": "paneer-cheese-pizza",
           "name": "Paneer Cheese Pizza",
           "price": null,
+          "image":"pictures/Panner_Cheese_Pizza_250.jpeg",
           "description": "",
           "options": [
             {
               "id": "paneer-cheese-pizza-small",
               "name": "small",
+              "image":"pictures/Paneer_Cheese_Pizza_190.jpeg",
               "price": 190
             },
             {
               "id": "paneer-cheese-pizza-large",
               "name": "large",
+              "image":"pictures/Panner_Cheese_Pizza_250.jpeg",
               "price": 350
             }
           ],

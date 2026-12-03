@@ -313,6 +313,7 @@ function renderMenu() {
 
 function renderProduct(category, item) {
   const card = element('article', 'product-card');
+  card.dataset.itemId = item.id;
   const localized = localizedItem(item);
   const selectedOption = item.options?.find(entry => entry.id === selectedOptions.get(item.id));
   const photo = element('div', 'product-photo');
@@ -379,9 +380,56 @@ function renderOptionPicker(item) {
     })),
     onSelect: optionId => {
       selectedOptions.set(item.id, optionId);
-      renderMenu();
+      updateVariationProduct(item);
     }
   });
+}
+
+function updateVariationProduct(item) {
+  const card = [...menuRoot.querySelectorAll('.product-card')]
+    .find(productCard => productCard.dataset.itemId === item.id);
+  if (!card) return;
+
+  const selectedOption = item.options.find(option => option.id === selectedOptions.get(item.id));
+  card.querySelector('.variation-picker').replaceWith(renderOptionPicker(item));
+  card.querySelector('.variation-price').textContent = selectedOption ? `₹${selectedOption.price}` : '';
+  card.querySelector('.quantity-control, .add-button')
+    .replaceWith(renderQuantity(item, selectedOption || null));
+  updateProductPhoto(card.querySelector('.product-photo'), item, selectedOption);
+}
+
+function updateProductPhoto(photo, item, selectedOption) {
+  const imagePath = selectedOption?.image || item.image || '';
+  const currentImage = photo.querySelector('img');
+  const fallback = photo.querySelector('.fallback-emoji');
+  if (!imagePath) {
+    currentImage?.remove();
+    fallback.hidden = false;
+    return;
+  }
+
+  const source = imagePath.startsWith('blob:') ? imagePath : new URL(imagePath, document.baseURI).href;
+  const alt = selectedOption
+    ? `${localizedItem(item).name} - ${localizedOption(selectedOption)}`
+    : localizedItem(item).name;
+  if (currentImage?.src === source) {
+    currentImage.alt = alt;
+    return;
+  }
+
+  const image = document.createElement('img');
+  image.alt = alt;
+  image.addEventListener('load', () => {
+    if (selectedOptions.get(item.id) !== selectedOption?.id) return;
+    photo.querySelector('img')?.remove();
+    image.style.visibility = 'visible';
+    fallback.hidden = true;
+    photo.append(image);
+  });
+  image.addEventListener('error', () => {
+    if (!photo.querySelector('img')) fallback.hidden = false;
+  });
+  image.src = source;
 }
 
 function renderCustomDropdown({ id, className, label, placeholder, selectedId, options, onSelect }) {
