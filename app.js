@@ -1348,7 +1348,7 @@ function openOrderDialog() {
   submit.type = 'submit';
   actions.append(submit);
   form.append(orderTypeControl, name.label, phone.label, address, status, actions);
-  form.addEventListener('submit', async event => {
+  form.addEventListener('submit', event => {
     event.preventDefault();
     const phoneDigits = details.phone.replace(/\D/g, '');
     if (phoneDigits.length < 10 || (details.orderType === 'delivery' && !details.address.trim())) {
@@ -1361,25 +1361,22 @@ function openOrderDialog() {
       return;
     }
     submit.disabled = true;
-    try {
-      const lines = Array.from(cart.values(), ({ itemId, optionId, quantity }) => {
-        const item = currentMenuItem(itemId, true);
-        const option = item?.options?.find(candidate => candidate.id === optionId);
-        return {
-          itemId,
-          optionId,
-          quantity,
-          itemName: item?.name || itemId,
-          optionName: option?.name || '',
-          itemImage: item?.image || '',
-          optionImage: option?.image || ''
-        };
-      });
-      await writeRecentOrder(lines);
-    } catch (error) {
+    const lines = Array.from(cart.values(), ({ itemId, optionId, quantity }) => {
+      const item = currentMenuItem(itemId, true);
+      const option = item?.options?.find(candidate => candidate.id === optionId);
+      return {
+        itemId,
+        optionId,
+        quantity,
+        itemName: item?.name || itemId,
+        optionName: option?.name || '',
+        itemImage: item?.image || '',
+        optionImage: option?.image || ''
+      };
+    });
+    writeRecentOrder(lines).catch(error => {
       console.error('Order could not be saved for Reorder:', error);
-      window.alert(t('orderHistorySaveFailed'));
-    }
+    });
     window.location.assign(`https://wa.me/${shopNumber}?text=${encodeURIComponent(orderMessage(details))}`);
   });
   dialogContent.append(form);
