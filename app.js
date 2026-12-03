@@ -1,6 +1,10 @@
 const $ = selector => document.querySelector(selector);
 const dialog = $('#dialog');
 const dialogContent = $('#dialog-content');
+const profileDialog = $('#profile-dialog');
+const profileDialogContent = $('#profile-dialog-content');
+const reorderDialog = $('#reorder-dialog');
+const reorderDialogContent = $('#reorder-dialog-content');
 const menuRoot = $('#menu');
 const cart = new Map();
 const selectedOptions = new Map();
@@ -9,7 +13,34 @@ const labels = {
     all: 'All', search: 'Search the menu', clearSearch: 'Clear search', selectLanguage: 'Language', categories: 'Menu categories',
     dietaryFilter: 'Dietary filter', allItems: 'All items', veg: 'Veg', nonVeg: 'Non-Veg',
     tagline: 'Fresh, fast & tasty',
+    installPromptTitle: 'Install the Lassi Shop app',
+    installPromptMessage: 'Add it to your home screen for quick access.',
+    installApp: 'Install app', dismissInstallPrompt: 'Dismiss install suggestion',
+    installInstructionsIos: 'In Safari, tap Share, then choose Add to Home Screen.',
+    installInstructionsAndroid: 'Open your browser menu and choose Install app or Add to Home screen.',
+    installInstructionsDesktop: 'Use the install icon in the address bar or choose Install from your browser menu.',
+    installInstructionsGeneric: 'Open your browser menu and look for Install app or Add to Home screen.',
     noResults: 'No menu items match the selected filters.', searchHint: 'Try a shorter search or check the spelling.', add: 'Add',
+    profile: 'Profile', createLocalProfile: 'Create local profile', editLocalProfile: 'Edit local profile',
+    profileHelp: 'Save your details and recent orders on this device. No account or syncing; WhatsApp orders are not tracked as completed.',
+    profilePrivacy: 'Stored only on this device. Anyone with access to this phone may see it.',
+    saveProfile: 'Save profile', deleteProfile: 'Delete local profile',
+    confirmDeleteProfile: 'Delete your profile and saved order history from this device? This cannot be undone.',
+    profileSaved: 'Profile saved on this device.', profileNameRequired: 'Enter your name.',
+    profilePhoneInvalid: 'Enter a valid phone number.',
+    localDataUnavailable: 'Local profile storage is unavailable in this browser.',
+    recentOrders: 'Recent orders',
+    noRecentOrders: 'No orders saved on this device yet. Orders you place here will appear here.',
+    clearOrderHistory: 'Clear history',
+    confirmClearOrderHistory: 'Clear all recent orders saved on this device?',
+    orderHistoryCleared: 'Order history cleared.',
+    reorder: 'Reorder', reorderHelp: 'Choose a saved order to add its current items to your cart.',
+    viewOrder: 'View order', orderPreview: 'Order preview', backToOrders: 'Back to orders',
+    itemUnavailable: 'No longer available', priceUnavailable: 'Price unavailable',
+    reorderReplaceCart: 'Replace your current cart with this saved order?',
+    reorderSkipped: 'Some items or options are no longer available and were skipped.',
+    reorderNoneAvailable: 'None of the saved items are available now.',
+    orderHistorySaveFailed: 'Could not save this order for Reorder. It will still open in WhatsApp.',
     chooseOption: 'Choose an option', chooseShort: 'Choose', item: 'item', items: 'items',
     ready: 'Ready to order on WhatsApp', placeOrder: 'Place order',
     viewCart: 'View cart', yourCart: 'Your cart', cartEmpty: 'Your cart is empty.',
@@ -29,8 +60,35 @@ const labels = {
     all: 'ಎಲ್ಲಾ', search: 'ಮೆನು ಹುಡುಕಿ', clearSearch: 'ಹುಡುಕಾಟ ತೆರವುಗೊಳಿಸಿ', selectLanguage: 'ಭಾಷೆ', categories: 'ಮೆನು ವಿಭಾಗಗಳು',
     dietaryFilter: 'ಆಹಾರ ಫಿಲ್ಟರ್', allItems: 'ಎಲ್ಲಾ ಐಟಂಗಳು', veg: 'ಸಸ್ಯಾಹಾರಿ', nonVeg: 'ಮಾಂಸಾಹಾರಿ',
     tagline: 'ತಾಜಾ, ತ್ವರಿತ ಮತ್ತು ರುಚಿಕರ',
+    installPromptTitle: 'ಲಸ್ಸಿ ಶಾಪ್ ಆಪ್ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ',
+    installPromptMessage: 'ತ್ವರಿತವಾಗಿ ತೆರೆಯಲು ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ಗೆ ಸೇರಿಸಿ.',
+    installApp: 'ಆಪ್ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ', dismissInstallPrompt: 'ಇನ್‌ಸ್ಟಾಲ್ ಸೂಚನೆಯನ್ನು ಮುಚ್ಚಿ',
+    installInstructionsIos: 'Safari ನಲ್ಲಿ Share ಒತ್ತಿ, ನಂತರ Add to Home Screen ಆಯ್ಕೆಮಾಡಿ.',
+    installInstructionsAndroid: 'ಬ್ರೌಸರ್ ಮೆನು ತೆರೆಯಿರಿ ಮತ್ತು Install app ಅಥವಾ Add to Home screen ಆಯ್ಕೆಮಾಡಿ.',
+    installInstructionsDesktop: 'ಅಡ್ರೆಸ್ ಬಾರ್‌ನ ಇನ್‌ಸ್ಟಾಲ್ ಐಕಾನ್ ಬಳಸಿ ಅಥವಾ ಬ್ರೌಸರ್ ಮೆನುವಿನಲ್ಲಿ Install ಆಯ್ಕೆಮಾಡಿ.',
+    installInstructionsGeneric: 'ಬ್ರೌಸರ್ ಮೆನುವಿನಲ್ಲಿ Install app ಅಥವಾ Add to Home screen ಹುಡುಕಿ.',
     noResults: 'ಆಯ್ಕೆ ಮಾಡಿದ ಫಿಲ್ಟರ್‌ಗಳಿಗೆ ಹೊಂದುವ ತಿನಿಸುಗಳು ಸಿಗಲಿಲ್ಲ.',
     searchHint: 'ಕಡಿಮೆ ಅಕ್ಷರಗಳನ್ನು ಬಳಸಿ ಅಥವಾ ಕಾಗುಣಿತ ಪರಿಶೀಲಿಸಿ.', add: 'ಸೇರಿಸಿ',
+    profile: 'ಪ್ರೊಫೈಲ್', createLocalProfile: 'ಸ್ಥಳೀಯ ಪ್ರೊಫೈಲ್ ರಚಿಸಿ', editLocalProfile: 'ಸ್ಥಳೀಯ ಪ್ರೊಫೈಲ್ ತಿದ್ದು',
+    profileHelp: 'ನಿಮ್ಮ ವಿವರಗಳು ಮತ್ತು ಇತ್ತೀಚಿನ ಆರ್ಡರ್‌ಗಳನ್ನು ಈ ಸಾಧನದಲ್ಲಿ ಉಳಿಸಿ. ಖಾತೆ ಅಥವಾ ಸಿಂಕ್ ಇಲ್ಲ; WhatsApp ಆರ್ಡರ್ ಪೂರ್ಣಗೊಂಡಿದೆಯೇ ಎಂದು ಟ್ರ್ಯಾಕ್ ಮಾಡುವುದಿಲ್ಲ.',
+    profilePrivacy: 'ಈ ಸಾಧನದಲ್ಲಷ್ಟೇ ಸಂಗ್ರಹಿಸಲಾಗುತ್ತದೆ. ಈ ಫೋನ್ ಬಳಸುವವರು ಇದನ್ನು ನೋಡಬಹುದು.',
+    saveProfile: 'ಪ್ರೊಫೈಲ್ ಉಳಿಸಿ', deleteProfile: 'ಸ್ಥಳೀಯ ಪ್ರೊಫೈಲ್ ಅಳಿಸಿ',
+    confirmDeleteProfile: 'ಈ ಸಾಧನದಿಂದ ಪ್ರೊಫೈಲ್ ಮತ್ತು ಉಳಿಸಿದ ಆರ್ಡರ್ ಇತಿಹಾಸ ಅಳಿಸಬೇಕೆ? ಇದನ್ನು ಹಿಂತಿರುಗಿಸಲಾಗುವುದಿಲ್ಲ.',
+    profileSaved: 'ಪ್ರೊಫೈಲ್ ಈ ಸಾಧನದಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ.', profileNameRequired: 'ನಿಮ್ಮ ಹೆಸರನ್ನು ನಮೂದಿಸಿ.',
+    profilePhoneInvalid: 'ಸರಿಯಾದ ಫೋನ್ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ.',
+    localDataUnavailable: 'ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಸ್ಥಳೀಯ ಪ್ರೊಫೈಲ್ ಸಂಗ್ರಹಣೆ ಲಭ್ಯವಿಲ್ಲ.',
+    recentOrders: 'ಇತ್ತೀಚಿನ ಆರ್ಡರ್‌ಗಳು',
+    noRecentOrders: 'ಈ ಸಾಧನದಲ್ಲಿ ಇನ್ನೂ ಆರ್ಡರ್‌ಗಳು ಉಳಿಸಿಲ್ಲ. ಇಲ್ಲಿ ಮಾಡುವ ಆರ್ಡರ್‌ಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.',
+    clearOrderHistory: 'ಆರ್ಡರ್ ಇತಿಹಾಸ ತೆರವುಗೊಳಿಸಿ',
+    confirmClearOrderHistory: 'ಈ ಸಾಧನದಲ್ಲಿ ಉಳಿಸಿದ ಎಲ್ಲಾ ಇತ್ತೀಚಿನ ಆರ್ಡರ್‌ಗಳನ್ನು ತೆರವುಗೊಳಿಸಬೇಕೆ?',
+    orderHistoryCleared: 'ಆರ್ಡರ್ ಇತಿಹಾಸ ತೆರವುಗೊಳಿಸಲಾಗಿದೆ.',
+    reorder: 'ಮತ್ತೆ ಆರ್ಡರ್ ಮಾಡಿ', reorderHelp: 'ಉಳಿಸಿದ ಆರ್ಡರ್‌ನ ಈಗ ಲಭ್ಯವಿರುವ ಐಟಂಗಳನ್ನು ಕಾರ್ಟ್‌ಗೆ ಸೇರಿಸಿ.',
+    viewOrder: 'ಆರ್ಡರ್ ನೋಡಿ', orderPreview: 'ಆರ್ಡರ್ ಪೂರ್ವವೀಕ್ಷಣೆ', backToOrders: 'ಆರ್ಡರ್‌ಗಳಿಗೆ ಹಿಂತಿರುಗಿ',
+    itemUnavailable: 'ಈಗ ಲಭ್ಯವಿಲ್ಲ', priceUnavailable: 'ಬೆಲೆ ಲಭ್ಯವಿಲ್ಲ',
+    reorderReplaceCart: 'ಈ ಆರ್ಡರ್‌ನಿಂದ ನಿಮ್ಮ ಪ್ರಸ್ತುತ ಕಾರ್ಟ್ ಬದಲಾಯಿಸಬೇಕೆ?',
+    reorderSkipped: 'ಕೆಲವು ಐಟಂಗಳು ಅಥವಾ ಆಯ್ಕೆಗಳು ಲಭ್ಯವಿಲ್ಲ; ಅವುಗಳನ್ನು ಬಿಟ್ಟಿದ್ದೇವೆ.',
+    reorderNoneAvailable: 'ಉಳಿಸಿದ ಯಾವುದೇ ಐಟಂಗಳು ಈಗ ಲಭ್ಯವಿಲ್ಲ.',
+    orderHistorySaveFailed: 'ಮತ್ತೆ ಆರ್ಡರ್ ಮಾಡಲು ಈ ಆರ್ಡರ್ ಉಳಿಸಲಾಗಲಿಲ್ಲ. ಆದರೂ WhatsApp ತೆರೆಯುತ್ತದೆ.',
     chooseOption: 'ಆಯ್ಕೆಯನ್ನು ಆರಿಸಿ', chooseShort: 'ಆಯ್ಕೆ', item: 'ಐಟಂ', items: 'ಐಟಂಗಳು',
     ready: 'ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಆರ್ಡರ್ ಮಾಡಲು ಸಿದ್ಧ', placeOrder: 'ಆರ್ಡರ್ ಮಾಡಿ',
     viewCart: 'ಕಾರ್ಟ್ ನೋಡಿ', yourCart: 'ನಿಮ್ಮ ಕಾರ್ಟ್', cartEmpty: 'ನಿಮ್ಮ ಕಾರ್ಟ್ ಖಾಲಿಯಿದೆ.',
@@ -50,8 +108,35 @@ const labels = {
     all: 'سب', search: 'مینو تلاش کریں', clearSearch: 'تلاش صاف کریں', selectLanguage: 'زبان', categories: 'مینو کی اقسام',
     dietaryFilter: 'غذائی فلٹر', allItems: 'تمام آئٹمز', veg: 'ویج', nonVeg: 'نان ویج',
     tagline: 'تازہ، جلدی اور مزیدار',
+    installPromptTitle: 'لسی شاپ ایپ انسٹال کریں',
+    installPromptMessage: 'جلدی کھولنے کے لیے اسے ہوم اسکرین پر شامل کریں۔',
+    installApp: 'ایپ انسٹال کریں', dismissInstallPrompt: 'انسٹال کی تجویز بند کریں',
+    installInstructionsIos: 'Safari میں Share پر ٹیپ کریں، پھر Add to Home Screen منتخب کریں۔',
+    installInstructionsAndroid: 'براؤزر مینو کھولیں اور Install app یا Add to Home screen منتخب کریں۔',
+    installInstructionsDesktop: 'ایڈریس بار میں انسٹال آئیکن استعمال کریں یا براؤزر مینو سے Install منتخب کریں۔',
+    installInstructionsGeneric: 'براؤزر مینو میں Install app یا Add to Home screen تلاش کریں۔',
     noResults: 'منتخب فلٹرز کے مطابق کوئی آئٹم نہیں ملا۔',
     searchHint: 'کم حروف سے تلاش کریں یا ہجے درست کریں۔', add: 'شامل کریں',
+    profile: 'پروفائل', createLocalProfile: 'مقامی پروفائل بنائیں', editLocalProfile: 'مقامی پروفائل میں ترمیم',
+    profileHelp: 'اپنی تفصیلات اور حالیہ آرڈرز اسی ڈیوائس پر محفوظ کریں۔ اکاؤنٹ یا سنک نہیں ہوگا؛ WhatsApp آرڈر مکمل ہونے کی تصدیق نہیں کرتا۔',
+    profilePrivacy: 'صرف اسی ڈیوائس پر محفوظ ہے۔ اس فون تک رسائی رکھنے والا اسے دیکھ سکتا ہے۔',
+    saveProfile: 'پروفائل محفوظ کریں', deleteProfile: 'مقامی پروفائل حذف کریں',
+    confirmDeleteProfile: 'کیا اس ڈیوائس سے پروفائل اور محفوظ آرڈرز حذف کریں؟ اسے واپس نہیں کیا جا سکتا۔',
+    profileSaved: 'پروفائل اسی ڈیوائس پر محفوظ ہوگیا۔', profileNameRequired: 'اپنا نام درج کریں۔',
+    profilePhoneInvalid: 'درست فون نمبر درج کریں۔',
+    localDataUnavailable: 'اس براؤزر میں مقامی پروفائل اسٹوریج دستیاب نہیں۔',
+    recentOrders: 'حالیہ آرڈرز',
+    noRecentOrders: 'اس ڈیوائس پر ابھی کوئی آرڈر محفوظ نہیں۔ یہاں کیے گئے آرڈر یہاں دکھائی دیں گے۔',
+    clearOrderHistory: 'آرڈر ہسٹری صاف کریں',
+    confirmClearOrderHistory: 'کیا اس ڈیوائس پر محفوظ تمام حالیہ آرڈرز صاف کریں؟',
+    orderHistoryCleared: 'آرڈر ہسٹری صاف کردی گئی۔',
+    reorder: 'دوبارہ آرڈر', reorderHelp: 'محفوظ آرڈر کے دستیاب آئٹمز اپنے کارٹ میں شامل کریں۔',
+    viewOrder: 'آرڈر دیکھیں', orderPreview: 'آرڈر کا پیش منظر', backToOrders: 'آرڈرز پر واپس',
+    itemUnavailable: 'اب دستیاب نہیں', priceUnavailable: 'قیمت دستیاب نہیں',
+    reorderReplaceCart: 'کیا موجودہ کارٹ کو اس محفوظ آرڈر سے بدلیں؟',
+    reorderSkipped: 'کچھ آئٹمز یا آپشنز دستیاب نہیں، انہیں چھوڑ دیا گیا۔',
+    reorderNoneAvailable: 'محفوظ کردہ کوئی آئٹم اب دستیاب نہیں۔',
+    orderHistorySaveFailed: 'یہ آرڈر دوبارہ آرڈر کے لیے محفوظ نہیں ہوسکا۔ WhatsApp پھر بھی کھلے گا۔',
     chooseOption: 'آپشن چنیں', chooseShort: 'آپشن', item: 'آئٹم', items: 'آئٹمز',
     ready: 'واٹس ایپ پر آرڈر بھیجنے کو تیار', placeOrder: 'آرڈر بھیجیں',
     viewCart: 'کارٹ دیکھیں', yourCart: 'آپ کا کارٹ', cartEmpty: 'آپ کا کارٹ خالی ہے۔',
@@ -75,6 +160,14 @@ let selectedCategory = 'all';
 let searchTerm = '';
 let selectedDietary = 'all';
 let searchDebounce;
+let localDatabasePromise;
+let localProfile = null;
+let localDatabaseUnavailable = false;
+let deferredInstallPrompt = null;
+let installPromptDismissed = false;
+const LOCAL_DATABASE_NAME = 'lassi-shop-local';
+const LOCAL_DATABASE_VERSION = 1;
+const MAX_RECENT_ORDERS = 10;
 
 function t(key) {
   return labels[currentLanguage][key] || labels.en[key];
@@ -165,6 +258,10 @@ function localizedOption(option) {
   return translations[currentLanguage]?.items?.[option.id]?.variation || option.name;
 }
 
+function menuImagePath(item, option, line = {}) {
+  return option?.image || line.optionImage || item?.image || line.itemImage || '';
+}
+
 function setLanguage(language) {
   currentLanguage = labels[language] ? language : 'en';
   document.documentElement.lang = currentLanguage === 'ur' ? 'ur-IN' : currentLanguage;
@@ -175,11 +272,89 @@ function setLanguage(language) {
   $('#dietary-filter').setAttribute('aria-label', t('dietaryFilter'));
   $('#categories').setAttribute('aria-label', t('categories'));
   $('#brand-home').setAttribute('aria-label', menuData.title);
+  $('#install-prompt-title').textContent = t('installPromptTitle');
+  $('#install-prompt-message').textContent = t('installPromptMessage');
+  $('#install-app').textContent = t('installApp');
+  $('#dismiss-install-prompt').setAttribute('aria-label', t('dismissInstallPrompt'));
+  const installHelp = $('#install-prompt-help');
+  if (!installHelp.hidden) installHelp.textContent = installInstructions();
+  $('#reorder-button').setAttribute('aria-label', t('reorder'));
+  $('#reorder-button').title = t('reorder');
   $('#view-cart').textContent = t('viewCart');
   $('#open-order').textContent = t('placeOrder');
+  renderProfileButton();
   renderDietaryFilter();
   renderCategories();
   renderMenu();
+}
+
+function isAppInstalled() {
+  return Boolean(
+    window.matchMedia?.('(display-mode: standalone)')?.matches
+    || navigator.standalone === true
+  );
+}
+
+function installInstructions() {
+  const userAgent = navigator.userAgent || '';
+  const isAppleTouchDevice = /iPhone|iPad|iPod/i.test(userAgent)
+    || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (isAppleTouchDevice) return t('installInstructionsIos');
+  if (/Android/i.test(userAgent)) return t('installInstructionsAndroid');
+  if (/Macintosh|Windows|Linux|X11/i.test(userAgent)) return t('installInstructionsDesktop');
+  return t('installInstructionsGeneric');
+}
+
+function initializeInstallPrompt() {
+  const installPrompt = $('#install-prompt');
+  const installButton = $('#install-app');
+  const dismissButton = $('#dismiss-install-prompt');
+  const installHelp = $('#install-prompt-help');
+  installPrompt.hidden = isAppInstalled();
+
+  installButton.addEventListener('click', async () => {
+    if (!deferredInstallPrompt) {
+      installHelp.textContent = installInstructions();
+      installHelp.hidden = false;
+      return;
+    }
+
+    const installEvent = deferredInstallPrompt;
+    deferredInstallPrompt = null;
+    try {
+      await installEvent.prompt();
+      const choice = await installEvent.userChoice;
+      if (choice.outcome === 'accepted') {
+        installPrompt.hidden = true;
+      } else {
+        installHelp.textContent = installInstructions();
+        installHelp.hidden = false;
+      }
+    } catch (error) {
+      console.error('The app install prompt could not be shown:', error);
+      installHelp.textContent = installInstructions();
+      installHelp.hidden = false;
+    }
+  });
+
+  dismissButton.addEventListener('click', () => {
+    installPromptDismissed = true;
+    installPrompt.hidden = true;
+  });
+
+  window.addEventListener('beforeinstallprompt', event => {
+    if (isAppInstalled()) return;
+    event.preventDefault();
+    deferredInstallPrompt = event;
+    if (installPromptDismissed) return;
+    installHelp.hidden = true;
+    installPrompt.hidden = false;
+  });
+
+  window.addEventListener('appinstalled', () => {
+    deferredInstallPrompt = null;
+    installPrompt.hidden = true;
+  });
 }
 
 function element(tag, className, text) {
@@ -207,14 +382,450 @@ function field(labelText, value, onInput, type = 'text', placeholder = '') {
   return { label, input };
 }
 
-function showDialog(title, helpText) {
-  dialogContent.replaceChildren();
+function showDialog(targetDialog, content, title, helpText, titleId) {
+  content.replaceChildren();
   const heading = element('div', 'dialog-heading');
   const titleNode = element('h2', 'dialog-title', title);
-  titleNode.id = 'dialog-title';
-  heading.append(titleNode, button('×', 'icon-button', () => dialog.close()));
-  dialogContent.append(heading);
-  if (helpText) dialogContent.append(element('p', 'dialog-help', helpText));
+  titleNode.id = titleId;
+  heading.append(titleNode, button('×', 'icon-button', () => targetDialog.close()));
+  content.append(heading);
+  if (helpText) content.append(element('p', 'dialog-help', helpText));
+}
+
+function openLocalDatabase() {
+  if (!('indexedDB' in window)) return Promise.reject(new Error('IndexedDB is unavailable.'));
+  if (localDatabasePromise) return localDatabasePromise;
+
+  localDatabasePromise = new Promise((resolve, reject) => {
+    const request = window.indexedDB.open(LOCAL_DATABASE_NAME, LOCAL_DATABASE_VERSION);
+    request.onupgradeneeded = () => {
+      const database = request.result;
+      if (!database.objectStoreNames.contains('profiles')) {
+        database.createObjectStore('profiles', { keyPath: 'id' });
+      }
+      if (!database.objectStoreNames.contains('orders')) {
+        const orders = database.createObjectStore('orders', { keyPath: 'id', autoIncrement: true });
+        orders.createIndex('createdAt', 'createdAt');
+      }
+    };
+    request.onsuccess = () => {
+      const database = request.result;
+      database.onversionchange = () => {
+        database.close();
+        localDatabasePromise = undefined;
+      };
+      resolve(database);
+    };
+    request.onerror = () => {
+      localDatabasePromise = undefined;
+      reject(request.error || new Error('Could not open local profile storage.'));
+    };
+    request.onblocked = () => {
+      localDatabasePromise = undefined;
+      reject(new Error('Local profile storage is blocked by another open app tab.'));
+    };
+  });
+  return localDatabasePromise;
+}
+
+function databaseTransaction(storeNames, mode, action) {
+  return openLocalDatabase().then(database => new Promise((resolve, reject) => {
+    const transaction = database.transaction(storeNames, mode);
+    let result;
+    transaction.oncomplete = () => resolve(result);
+    transaction.onerror = () => reject(transaction.error || new Error('Local profile storage failed.'));
+    transaction.onabort = () => reject(transaction.error || new Error('Local profile storage was interrupted.'));
+    try {
+      action(transaction, value => { result = value; });
+    } catch (error) {
+      reject(error);
+      transaction.abort();
+    }
+  }));
+}
+
+function readLocalProfile() {
+  return databaseTransaction(['profiles'], 'readonly', (transaction, setResult) => {
+    const request = transaction.objectStore('profiles').get('current');
+    request.onsuccess = () => setResult(request.result || null);
+  });
+}
+
+function writeLocalProfile(profile) {
+  return databaseTransaction(['profiles'], 'readwrite', transaction => {
+    transaction.objectStore('profiles').put({ ...profile, id: 'current', updatedAt: Date.now() });
+  });
+}
+
+function readRecentOrders() {
+  return databaseTransaction(['orders'], 'readonly', (transaction, setResult) => {
+    const request = transaction.objectStore('orders').getAll();
+    request.onsuccess = () => {
+      const orders = request.result.sort((left, right) =>
+        right.createdAt - left.createdAt || right.id - left.id
+      );
+      setResult(orders.slice(0, MAX_RECENT_ORDERS));
+    };
+  });
+}
+
+function writeRecentOrder(lines) {
+  return databaseTransaction(['orders'], 'readwrite', transaction => {
+    const orders = transaction.objectStore('orders');
+    const request = orders.add({ createdAt: Date.now(), lines });
+    request.onsuccess = () => {
+      const allOrders = orders.getAll();
+      allOrders.onsuccess = () => {
+        const oldOrders = allOrders.result
+          .sort((left, right) => right.createdAt - left.createdAt || right.id - left.id)
+          .slice(MAX_RECENT_ORDERS);
+        for (const order of oldOrders) orders.delete(order.id);
+      };
+    };
+  });
+}
+
+function deleteLocalProfileAndOrders() {
+  return databaseTransaction(['profiles', 'orders'], 'readwrite', transaction => {
+    transaction.objectStore('profiles').delete('current');
+    transaction.objectStore('orders').clear();
+  });
+}
+
+function clearRecentOrders() {
+  return databaseTransaction(['orders'], 'readwrite', transaction => {
+    transaction.objectStore('orders').clear();
+  });
+}
+
+async function loadLocalProfile() {
+  try {
+    localProfile = await readLocalProfile();
+    localDatabaseUnavailable = false;
+  } catch (error) {
+    localDatabaseUnavailable = true;
+    console.error('Local profile could not be loaded:', error);
+  }
+}
+
+function renderProfileButton() {
+  const profileButton = $('#profile-button');
+  if (!profileButton) return;
+  const name = typeof localProfile?.name === 'string' ? localProfile.name.trim() : '';
+  const icon = profileButton.querySelector('.profile-button-icon');
+  const initial = profileButton.querySelector('.profile-button-initial');
+  const hasName = Boolean(name);
+  icon.toggleAttribute('hidden', hasName);
+  initial.hidden = !hasName;
+  initial.textContent = hasName ? Array.from(name)[0].toLocaleUpperCase() : '';
+  profileButton.setAttribute('aria-label', name ? `${t('profile')}: ${name}` : t('profile'));
+  profileButton.title = t('profile');
+}
+
+function currentMenuItem(itemId, includeHidden = false) {
+  for (const category of menuData.categories) {
+    if (!includeHidden && category.visible === false) continue;
+    const item = category.items.find(entry => entry.id === itemId);
+    if (item) return item;
+  }
+  return null;
+}
+
+function resolveCurrentOrderLine(line) {
+  if (!line || typeof line.itemId !== 'string' || !Number.isSafeInteger(line.quantity) || line.quantity < 1) {
+    return null;
+  }
+  const item = currentMenuItem(line.itemId);
+  const option = item?.options?.find(candidate => candidate.id === line.optionId);
+  if (!item || (line.optionId && !option) || (!line.optionId && item.options?.length)) return null;
+  return { item, option };
+}
+
+function reorderSavedOrder(order, status) {
+  const availableLines = [];
+  let skipped = 0;
+  for (const line of Array.isArray(order.lines) ? order.lines : []) {
+    const resolved = resolveCurrentOrderLine(line);
+    if (!resolved) {
+      skipped += 1;
+      continue;
+    }
+    availableLines.push({
+      itemId: resolved.item.id,
+      optionId: resolved.option?.id || '',
+      quantity: line.quantity
+    });
+  }
+
+  if (!availableLines.length) {
+    status.textContent = t('reorderNoneAvailable');
+    return;
+  }
+  if (cart.size && !window.confirm(t('reorderReplaceCart'))) return;
+
+  cart.clear();
+  for (const line of availableLines) {
+    cart.set(cartKey(line.itemId, line.optionId), line);
+    if (line.optionId) selectedOptions.set(line.itemId, line.optionId);
+  }
+  reorderDialog.close();
+  renderMenu();
+  openCartDialog();
+  if (skipped) dialogContent.append(element('p', 'dialog-status', t('reorderSkipped')));
+}
+
+async function renderRecentOrders(container, status, clearButton) {
+  container.replaceChildren();
+  clearButton.hidden = true;
+
+  try {
+    const orders = await readRecentOrders();
+    if (!orders.length) {
+      container.append(element('p', 'empty-state', t('noRecentOrders')));
+      return;
+    }
+    clearButton.hidden = false;
+    const locale = currentLanguage === 'kn' ? 'kn-IN' : currentLanguage === 'ur' ? 'ur-IN' : 'en-IN';
+    for (const order of orders) {
+      const card = element('article', 'saved-order');
+      const details = element('div', 'saved-order-details');
+      const date = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' })
+        .format(new Date(order.createdAt));
+      details.append(element('strong', '', date));
+      const lines = Array.isArray(order.lines) ? order.lines : [];
+      const quantity = lines.reduce(
+        (total, line) => total + (Number.isSafeInteger(line?.quantity) && line.quantity > 0 ? line.quantity : 0),
+        0
+      );
+      details.append(element('span', 'saved-order-count', `${quantity} ${quantity === 1 ? t('item') : t('items')}`));
+      const itemList = element('ul', 'saved-order-items');
+      for (const line of lines) {
+        if (!line || typeof line.itemId !== 'string' || !Number.isSafeInteger(line.quantity) || line.quantity < 1) continue;
+        const item = currentMenuItem(line.itemId, true);
+        const option = item?.options?.find(candidate => candidate.id === line.optionId);
+        const itemName = item ? localizedItem(item).name : line.itemName || line.itemId;
+        const optionName = option
+          ? localizedOption(option)
+          : line.optionName || (line.optionId ? line.optionId : '');
+        itemList.append(element(
+          'li',
+          'saved-order-item',
+          `${line.quantity} × ${itemName}${optionName ? ` · ${optionName}` : ''}`
+        ));
+      }
+      details.append(itemList);
+      card.setAttribute('role', 'button');
+      card.tabIndex = 0;
+      card.setAttribute('aria-label', `${t('viewOrder')}: ${date}`);
+      card.addEventListener('click', () => openOrderPreview(order));
+      card.addEventListener('keydown', event => {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        event.preventDefault();
+        openOrderPreview(order);
+      });
+      card.append(details, element('span', 'saved-order-open', t('viewOrder')));
+      container.append(card);
+    }
+  } catch (error) {
+    console.error('Recent orders could not be loaded:', error);
+    status.textContent = t('localDataUnavailable');
+  }
+}
+
+function openOrderPreview(order) {
+  showDialog(reorderDialog, reorderDialogContent, t('orderPreview'), '', 'reorder-dialog-title');
+  const back = button(t('backToOrders'), 'button button-outline order-preview-back', openReorderDialog);
+  const locale = currentLanguage === 'kn' ? 'kn-IN' : currentLanguage === 'ur' ? 'ur-IN' : 'en-IN';
+  const orderDate = new Date(order.createdAt);
+  const lines = Array.isArray(order.lines) ? order.lines : [];
+  const itemList = element('ul', 'order-preview-list');
+  let subtotal = 0;
+  let pricedLineCount = 0;
+
+  for (const line of lines) {
+    if (!line || typeof line.itemId !== 'string' || !Number.isSafeInteger(line.quantity) || line.quantity < 1) continue;
+    const item = currentMenuItem(line.itemId, true);
+    const option = item?.options?.find(candidate => candidate.id === line.optionId);
+    const resolved = resolveCurrentOrderLine(line);
+    const itemName = item ? localizedItem(item).name : line.itemName || line.itemId;
+    const optionName = option
+      ? localizedOption(option)
+      : line.optionName || (line.optionId ? line.optionId : '');
+    const label = `${itemName}${optionName ? ` · ${optionName}` : ''}`;
+    const photo = element('div', 'order-preview-photo');
+    const fallback = element('span', 'order-preview-fallback', '🍽️');
+    fallback.setAttribute('aria-hidden', 'true');
+    photo.append(fallback);
+
+    const imagePath = menuImagePath(item, option, line);
+    if (imagePath) {
+      const image = document.createElement('img');
+      image.alt = label;
+      image.loading = 'lazy';
+      image.addEventListener('load', () => { fallback.hidden = true; });
+      image.addEventListener('error', () => { image.hidden = true; });
+      image.src = imagePath.startsWith('blob:') ? imagePath : new URL(imagePath, document.baseURI).href;
+      photo.append(image);
+    }
+
+    const details = element('div', 'order-preview-item-details');
+    details.append(element('strong', 'order-preview-item-name', itemName));
+    if (optionName) details.append(element('span', 'order-preview-option', optionName));
+    details.append(element('span', 'order-preview-quantity', `${line.quantity} ${line.quantity === 1 ? t('item') : t('items')}`));
+    if (!resolved) details.append(element('span', 'order-preview-unavailable', t('itemUnavailable')));
+
+    const rawPrice = option?.price ?? item?.price;
+    const unitPrice = rawPrice === '' || rawPrice == null ? NaN : Number(rawPrice);
+    const hasPrice = Number.isFinite(unitPrice) && unitPrice >= 0;
+    const lineTotal = hasPrice ? unitPrice * line.quantity : null;
+    if (resolved && hasPrice) {
+      subtotal += lineTotal;
+      pricedLineCount += 1;
+    }
+    const price = hasPrice
+      ? `₹${unitPrice} × ${line.quantity} = ₹${lineTotal}`
+      : t('priceUnavailable');
+    const row = element('li', `order-preview-item${resolved ? '' : ' is-unavailable'}`);
+    row.append(photo, details, element('span', 'order-preview-line-price', price));
+    itemList.append(row);
+  }
+
+  if (!itemList.childElementCount) {
+    itemList.append(element('li', 'empty-state', t('reorderNoneAvailable')));
+  }
+  const status = element('p', 'dialog-status');
+  status.setAttribute('role', 'alert');
+  const actions = element('div', 'order-preview-actions');
+  actions.append(button(t('reorder'), 'button button-primary', () => reorderSavedOrder(order, status)));
+  reorderDialogContent.append(back);
+  if (Number.isFinite(orderDate.getTime())) {
+    reorderDialogContent.append(element(
+      'p',
+      'order-preview-date',
+      new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' }).format(orderDate)
+    ));
+  }
+  reorderDialogContent.append(itemList);
+  if (pricedLineCount) reorderDialogContent.append(element('p', 'order-preview-total', `${t('subtotal')}: ₹${subtotal}`));
+  reorderDialogContent.append(status, actions);
+}
+
+async function openReorderDialog() {
+  showDialog(reorderDialog, reorderDialogContent, t('reorder'), t('reorderHelp'), 'reorder-dialog-title');
+  const status = element('p', 'dialog-status');
+  status.setAttribute('role', 'alert');
+  const orderHistory = element('section', 'order-history');
+  const historyHeading = element('div', 'order-history-heading');
+  historyHeading.append(element('h3', 'order-history-title', t('recentOrders')));
+  const orderList = element('div', 'order-history-list');
+  const clearOrders = button(t('clearOrderHistory'), 'button button-outline clear-history-button', async () => {
+    if (!window.confirm(t('confirmClearOrderHistory'))) return;
+    clearOrders.disabled = true;
+    try {
+      await clearRecentOrders();
+      await renderRecentOrders(orderList, status, clearOrders);
+      status.textContent = t('orderHistoryCleared');
+    } catch (error) {
+      console.error('Recent orders could not be cleared:', error);
+      status.textContent = t('localDataUnavailable');
+    } finally {
+      clearOrders.disabled = false;
+    }
+  });
+  clearOrders.hidden = true;
+  historyHeading.append(clearOrders);
+  orderHistory.append(historyHeading, orderList);
+  reorderDialogContent.append(orderHistory, status);
+  if (!reorderDialog.open) reorderDialog.showModal();
+  if (localDatabaseUnavailable) {
+    orderList.append(element('p', 'empty-state', t('localDataUnavailable')));
+  } else {
+    await renderRecentOrders(orderList, status, clearOrders);
+  }
+}
+
+async function openProfileDialog() {
+  showDialog(
+    profileDialog,
+    profileDialogContent,
+    localProfile ? t('editLocalProfile') : t('createLocalProfile'),
+    t('profileHelp'),
+    'profile-dialog-title'
+  );
+  profileDialogContent.append(element('p', 'profile-privacy', t('profilePrivacy')));
+  const form = document.createElement('form');
+  form.className = 'order-form';
+  const name = field(t('name'), localProfile?.name || '', () => {}, 'text', t('yourName'));
+  name.input.required = true;
+  name.input.autocomplete = 'name';
+  const phone = field(t('phone'), localProfile?.phone || '', () => {}, 'tel', t('yourPhone'));
+  phone.input.required = true;
+  phone.input.inputMode = 'tel';
+  phone.input.autocomplete = 'tel';
+  const address = element('label', 'field', t('address'));
+  const addressInput = document.createElement('textarea');
+  addressInput.value = localProfile?.address || '';
+  addressInput.placeholder = t('addressPlaceholder');
+  addressInput.autocomplete = 'street-address';
+  address.append(addressInput);
+
+  const status = element('p', 'dialog-status');
+  status.setAttribute('role', 'alert');
+  if (localDatabaseUnavailable) status.textContent = t('localDataUnavailable');
+  const actions = element('div', 'dialog-actions');
+  if (localProfile) {
+    actions.append(button(t('deleteProfile'), 'button button-outline', async () => {
+      if (!window.confirm(t('confirmDeleteProfile'))) return;
+      try {
+        await deleteLocalProfileAndOrders();
+        localProfile = null;
+        localDatabaseUnavailable = false;
+        renderProfileButton();
+        await openProfileDialog();
+      } catch (error) {
+        console.error('Local profile could not be deleted:', error);
+        status.textContent = t('localDataUnavailable');
+      }
+    }));
+  }
+  const save = element('button', 'button button-primary', t('saveProfile'));
+  save.type = 'submit';
+  actions.append(save);
+  form.append(name.label, phone.label, address, status, actions);
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    const phoneDigits = phone.input.value.replace(/\D/g, '');
+    if (!name.input.value.trim()) {
+      status.textContent = t('profileNameRequired');
+      return;
+    }
+    if (phoneDigits.length < 10) {
+      status.textContent = t('profilePhoneInvalid');
+      return;
+    }
+    save.disabled = true;
+    try {
+      const savedProfile = {
+        name: name.input.value.trim(),
+        phone: phone.input.value.trim(),
+        address: addressInput.value.trim()
+      };
+      await writeLocalProfile(savedProfile);
+      localProfile = savedProfile;
+      localDatabaseUnavailable = false;
+      renderProfileButton();
+      $('#profile-dialog-title').textContent = t('editLocalProfile');
+      status.textContent = t('profileSaved');
+    } catch (error) {
+      console.error('Local profile could not be saved:', error);
+      status.textContent = t('localDataUnavailable');
+    } finally {
+      save.disabled = false;
+    }
+  });
+  profileDialogContent.append(form);
+  if (!profileDialog.open) profileDialog.showModal();
+  name.input.focus();
 }
 
 function updateCategoryRailHint() {
@@ -321,7 +932,7 @@ function renderProduct(category, item) {
   fallback.setAttribute('aria-hidden', 'true');
   photo.append(fallback);
 
-  const imagePath = selectedOption?.image || item.image || '';
+  const imagePath = menuImagePath(item, selectedOption);
   if (imagePath) {
     const image = document.createElement('img');
     image.alt = selectedOption ? `${localized.name} - ${localizedOption(selectedOption)}` : localized.name;
@@ -657,7 +1268,7 @@ function renderCart() {
 }
 
 function openCartDialog() {
-  showDialog(t('yourCart'), t('cartHelp'));
+  showDialog(dialog, dialogContent, t('yourCart'), t('cartHelp'), 'dialog-title');
   const rows = element('div', 'cart-items');
   let total = 0;
   let count = 0;
@@ -735,19 +1346,26 @@ function orderMessage(details) {
 }
 
 function openOrderDialog() {
-  showDialog(t('orderTitle'), t('orderHelp'));
+  showDialog(dialog, dialogContent, t('orderTitle'), t('orderHelp'), 'dialog-title');
   const form = document.createElement('form');
   form.className = 'order-form';
-  const details = { name: '', phone: '', address: '', orderType: 'delivery' };
-  const name = field(t('nameOptional'), '', value => { details.name = value; }, 'text', t('yourName'));
-  const phone = field(t('phone'), '', value => { details.phone = value; }, 'tel', t('yourPhone'));
+  const details = {
+    name: localProfile?.name || '',
+    phone: localProfile?.phone || '',
+    address: localProfile?.address || '',
+    orderType: 'delivery'
+  };
+  const name = field(t('nameOptional'), details.name, value => { details.name = value; }, 'text', t('yourName'));
+  const phone = field(t('phone'), details.phone, value => { details.phone = value; }, 'tel', t('yourPhone'));
   phone.input.required = true;
   phone.input.inputMode = 'tel';
   phone.input.autocomplete = 'tel';
   const address = element('label', 'field', t('address'));
   const addressInput = document.createElement('textarea');
+  addressInput.value = details.address;
   address.classList.add('order-address');
   addressInput.placeholder = t('addressPlaceholder');
+  addressInput.autocomplete = 'street-address';
   addressInput.addEventListener('input', () => { details.address = addressInput.value; });
   address.append(addressInput);
   const orderTypeControl = element('div', 'order-type-control');
@@ -790,6 +1408,23 @@ function openOrderDialog() {
       status.textContent = t('missingShopPhone');
       return;
     }
+    submit.disabled = true;
+    const lines = Array.from(cart.values(), ({ itemId, optionId, quantity }) => {
+      const item = currentMenuItem(itemId, true);
+      const option = item?.options?.find(candidate => candidate.id === optionId);
+      return {
+        itemId,
+        optionId,
+        quantity,
+        itemName: item?.name || itemId,
+        optionName: option?.name || '',
+        itemImage: item?.image || '',
+        optionImage: option?.image || ''
+      };
+    });
+    writeRecentOrder(lines).catch(error => {
+      console.error('Order could not be saved for Reorder:', error);
+    });
     window.location.assign(`https://wa.me/${shopNumber}?text=${encodeURIComponent(orderMessage(details))}`);
   });
   dialogContent.append(form);
@@ -825,6 +1460,7 @@ async function start() {
   const searchInput = $('#search');
   const clearSearch = $('#clear-search');
   const categoryRail = $('#categories');
+  await loadLocalProfile();
   categoryRail.addEventListener('scroll', () => requestAnimationFrame(updateCategoryRailHint), { passive: true });
   window.addEventListener('resize', updateCategoryRailHint);
   searchInput.addEventListener('input', () => {
@@ -843,6 +1479,8 @@ async function start() {
   });
   $('#view-cart').addEventListener('click', openCartDialog);
   $('#open-order').addEventListener('click', openOrderDialog);
+  $('#reorder-button').addEventListener('click', openReorderDialog);
+  $('#profile-button').addEventListener('click', openProfileDialog);
   document.addEventListener('click', event => {
     const clickedPicker = event.target instanceof Element
       ? event.target.closest('.custom-dropdown')
@@ -882,4 +1520,5 @@ async function start() {
   }
 }
 
+initializeInstallPrompt();
 start();

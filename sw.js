@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lassi-shop-app-v29';
+const CACHE_NAME = 'lassi-shop-app-v36';
 const APP_SHELL = [
   './Logo.png',
   './index.html',

@@ -19,6 +19,13 @@
       <img class="brand-mark" src="./Logo.png" alt="" width="40" height="40">
       <span class="brand-copy"><strong id="shop-title">Lassi Shop</strong><small id="shop-tagline">Fresh, fast &amp; tasty</small></span>
     </a>
+    <button class="profile-button" id="profile-button" type="button" aria-label="Profile" aria-haspopup="dialog" aria-controls="profile-dialog">
+      <svg class="profile-button-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <circle cx="12" cy="8" r="3.25" fill="currentColor"></circle>
+        <path d="M5 20c.5-3.7 3.2-5.8 7-5.8s6.5 2.1 7 5.8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path>
+      </svg>
+      <span class="profile-button-initial" hidden></span>
+    </button>
     <div class="search-wrap" role="search">
       <label class="visually-hidden" for="search">Search menu</label>
       <div class="search-field">
@@ -27,11 +34,24 @@
         <button class="search-clear" id="clear-search" type="button" aria-label="Clear search" hidden>×</button>
       </div>
     </div>
-    <div class="dietary-filter-wrap" id="dietary-filter" role="group" aria-label="Dietary filter"></div>
+    <div class="topbar-actions">
+      <div class="dietary-filter-wrap" id="dietary-filter" role="group" aria-label="Dietary filter"></div>
+      <button class="reorder-button" id="reorder-button" type="button" aria-label="Reorder" aria-haspopup="dialog" aria-controls="reorder-dialog">↻</button>
+    </div>
     <div class="category-rail-wrap">
       <nav class="category-rail" id="categories" aria-label="Menu categories"></nav>
     </div>
   </header>
+
+  <aside class="install-prompt" id="install-prompt" hidden aria-labelledby="install-prompt-title">
+    <div class="install-prompt-copy">
+      <strong id="install-prompt-title">Install the Lassi Shop app</strong>
+      <p id="install-prompt-message">Add it to your home screen for quick access.</p>
+      <p class="install-prompt-help" id="install-prompt-help" role="status" hidden></p>
+    </div>
+    <button class="button button-primary install-prompt-button" id="install-app" type="button">Install app</button>
+    <button class="install-prompt-dismiss" id="dismiss-install-prompt" type="button" aria-label="Dismiss install suggestion">×</button>
+  </aside>
 
   <div class="page-layout">
     <main class="menu-main" id="menu" aria-live="polite">
@@ -46,6 +66,12 @@
 
   <dialog class="dialog" id="dialog" aria-labelledby="dialog-title">
     <div class="dialog-content" id="dialog-content"></div>
+  </dialog>
+  <dialog class="dialog dialog-page" id="profile-dialog" aria-labelledby="profile-dialog-title">
+    <div class="dialog-content" id="profile-dialog-content"></div>
+  </dialog>
+  <dialog class="dialog dialog-page" id="reorder-dialog" aria-labelledby="reorder-dialog-title">
+    <div class="dialog-content" id="reorder-dialog-content"></div>
   </dialog>
 
   <script src="./app.js" defer></script>

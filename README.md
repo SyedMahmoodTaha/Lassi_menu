@@ -1,6 +1,6 @@
 # Lassi Shop menu app
 
-This is a static, mobile-first menu for GitHub Pages. It keeps the category rail and two-column product layout, sends completed orders to the shop's WhatsApp number, and can be installed from the browser when served over HTTPS. Customers can switch between English (default), Kannada, and Dakhni Urdu.
+This is a static, mobile-first menu for GitHub Pages. It keeps the category rail and two-column product layout, sends orders to the shop's WhatsApp number, and can be installed from the browser when served over HTTPS. Customers can switch between English (default), Kannada, and Dakhni Urdu.
 
 ## Menu items and variations
 
@@ -33,12 +33,16 @@ To add a default photo, add its relative path in the item's `image` property. To
 
 For example, upload `pictures/mango-lassi.jpg` and add `"image": "pictures/mango-lassi.jpg"` to the Mango Lassi object in `menu.json`. For a variation, add `"image": "pictures/strawberry-scoop.jpg"` to that option object. Use the exact spelling and capitalization of each filename. Until a photo is uploaded, its category emoji remains visible.
 
+## Optional local profile and Reorder
+
+Customers can continue ordering as guests or save a name, phone number, and address in an optional profile. Profile details and Reorder history open on separate screens. Selecting a saved order opens a preview with item photos, variations, quantities, and current prices before it is added to the cart. Up to 10 recent order attempts and any saved profile are stored in the browser's IndexedDB on that device only; there is no sign-in, cloud backup, or cross-device sync. History displays item names, variations, and quantities for guest and profile orders. When continuing to WhatsApp, the app starts saving the order attempt while redirecting; the browser may interrupt that save, and the app cannot confirm whether a message was sent or an order was completed. Reorder uses current menu items and prices, skipping items or options that are no longer available. Customers can clear order history from the app; deleting a profile also clears its saved order history. Clearing browser/site data or removing the app may erase this local data.
+
 ## Configure and publish
 
 - Set `whatsapp` in `menu.json` to the shop's international phone number using digits only, including the country code.
-- Publish the repository with GitHub Pages. Keep this folder's files together; the app can be opened at `/lassi-menu-app/` when Pages serves the repository root.
+- Publish the repository root with GitHub Pages; the app is served from the repository URL.
 - Use the browser's own **Install app** option on Android/desktop, or Safari's **Share → Add to Home Screen** on iPhone. Installation is not available from a `file://` URL.
 - When the app is resumed, it checks for service-worker updates and reloads once if a new worker takes control.
-- Browsers do not always show an automatic install prompt. On Chrome, use the browser menu's **Install app** or **Install page as app** option. If it is missing after publishing, open the HTTPS Pages URL, reload once, and clear the site's stored data in browser settings before trying again.
+- An in-page install suggestion appears each time the site opens in a browser unless it is already running as an installed app. Tapping **Install app** opens the browser's native prompt when supported; otherwise it shows platform-specific instructions. Browsers decide when their native prompt is available, so it cannot be forced on page load. On Chrome, users can also choose **Install app** or **Install page as app** from the browser menu; on iPhone, use Safari's **Share → Add to Home Screen**.
 
-For a local preview, run `python3 -m http.server 8000` from the repository root and open `http://localhost:8000/lassi-menu-app/`.
+For a local preview, run `python3 -m http.server 8000` from the repository root and open `http://localhost:8000/`.
