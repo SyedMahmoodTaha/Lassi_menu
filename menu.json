@@ -278,39 +278,43 @@
           "id": "crispy-chicken-pizza",
           "name": "Crispy Chicken Pizza",
           "price": null,
+          "image": "pictures/Crispy_Chicken_Cheese_Pizza_410.jpeg",
           "description": "",
           "options": [
             {
               "id": "crispy-chicken-pizza-small",
               "name": "small",
+              "image": "pictures/Crispy_Chicken_Cheese_Pizza_210.jpeg",
               "price": 210
             },
             {
               "id": "crispy-chicken-pizza-large",
               "name": "large",
+              "image": "pictures/Crispy_Chicken_Cheese_Pizza_410.jpeg",
               "price": 410
             }
           ],
-          "image": "pictures/Crispy_Chicken_Pizza_210_410.jpeg",
           "dietary": "non-veg"
         },
         {
           "id": "chicken-pizza",
           "name": "Chicken Pizza",
           "price": null,
-          "image": "pictures/Chicken_Pizza_190_350.jpeg",
+          "image": "pictures/Chicken_Cheese_Pizza_350.jpeg",
           "description": "chicken,cheese,olive",
           "options": [
             {
               "id": "chicken-pizza-small",
               "name": "Small",
               "price": 190,
-              "description": "chicken,cheese,veg"
+              "image": "pictures/Chicken_Cheese_Pizza_190.jpeg",
+              "description": "Chicken, Cheese, Onion, Tomato, Olive"
             },
             {
               "id": "chicken-pizza-large",
               "name": "Large",
               "price": 350,
+              "image":"pictures/Chicken_Cheese_Pizza_350.jpeg",
               "description": "chicken,cheese,veg"
             }
           ],
