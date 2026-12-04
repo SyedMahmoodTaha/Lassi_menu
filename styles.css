@@ -501,7 +501,6 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 .dialog-heading { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
 .dialog-title { margin: 0; font: 700 23px Georgia, serif; }
 .dialog-help { margin: -5px 0 3px; color: var(--muted); font-size: 13px; }
-.profile-privacy { margin: -5px 0 0; padding: 9px 11px; border-radius: 10px; background: var(--tile); color: var(--muted); font-size: 12px; }
 .order-history { display: grid; gap: 8px; }
 .order-history-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .order-history-title { margin: 0; font-size: 16px; }

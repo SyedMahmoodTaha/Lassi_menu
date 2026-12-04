@@ -22,8 +22,6 @@ const labels = {
     installInstructionsGeneric: 'Open your browser menu and look for Install app or Add to Home screen.',
     noResults: 'No menu items match the selected filters.', searchHint: 'Try a shorter search or check the spelling.', add: 'Add',
     profile: 'Profile', createLocalProfile: 'Create local profile', editLocalProfile: 'Edit local profile',
-    profileHelp: 'Save your details and recent orders on this device. No account or syncing; WhatsApp orders are not tracked as completed.',
-    profilePrivacy: 'Stored only on this device. Anyone with access to this phone may see it.',
     saveProfile: 'Save profile', deleteProfile: 'Delete local profile',
     confirmDeleteProfile: 'Delete your profile and saved order history from this device? This cannot be undone.',
     profileSaved: 'Profile saved on this device.', profileNameRequired: 'Enter your name.',
@@ -70,8 +68,6 @@ const labels = {
     noResults: 'ಆಯ್ಕೆ ಮಾಡಿದ ಫಿಲ್ಟರ್‌ಗಳಿಗೆ ಹೊಂದುವ ತಿನಿಸುಗಳು ಸಿಗಲಿಲ್ಲ.',
     searchHint: 'ಕಡಿಮೆ ಅಕ್ಷರಗಳನ್ನು ಬಳಸಿ ಅಥವಾ ಕಾಗುಣಿತ ಪರಿಶೀಲಿಸಿ.', add: 'ಸೇರಿಸಿ',
     profile: 'ಪ್ರೊಫೈಲ್', createLocalProfile: 'ಸ್ಥಳೀಯ ಪ್ರೊಫೈಲ್ ರಚಿಸಿ', editLocalProfile: 'ಸ್ಥಳೀಯ ಪ್ರೊಫೈಲ್ ತಿದ್ದು',
-    profileHelp: 'ನಿಮ್ಮ ವಿವರಗಳು ಮತ್ತು ಇತ್ತೀಚಿನ ಆರ್ಡರ್‌ಗಳನ್ನು ಈ ಸಾಧನದಲ್ಲಿ ಉಳಿಸಿ. ಖಾತೆ ಅಥವಾ ಸಿಂಕ್ ಇಲ್ಲ; WhatsApp ಆರ್ಡರ್ ಪೂರ್ಣಗೊಂಡಿದೆಯೇ ಎಂದು ಟ್ರ್ಯಾಕ್ ಮಾಡುವುದಿಲ್ಲ.',
-    profilePrivacy: 'ಈ ಸಾಧನದಲ್ಲಷ್ಟೇ ಸಂಗ್ರಹಿಸಲಾಗುತ್ತದೆ. ಈ ಫೋನ್ ಬಳಸುವವರು ಇದನ್ನು ನೋಡಬಹುದು.',
     saveProfile: 'ಪ್ರೊಫೈಲ್ ಉಳಿಸಿ', deleteProfile: 'ಸ್ಥಳೀಯ ಪ್ರೊಫೈಲ್ ಅಳಿಸಿ',
     confirmDeleteProfile: 'ಈ ಸಾಧನದಿಂದ ಪ್ರೊಫೈಲ್ ಮತ್ತು ಉಳಿಸಿದ ಆರ್ಡರ್ ಇತಿಹಾಸ ಅಳಿಸಬೇಕೆ? ಇದನ್ನು ಹಿಂತಿರುಗಿಸಲಾಗುವುದಿಲ್ಲ.',
     profileSaved: 'ಪ್ರೊಫೈಲ್ ಈ ಸಾಧನದಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ.', profileNameRequired: 'ನಿಮ್ಮ ಹೆಸರನ್ನು ನಮೂದಿಸಿ.',
@@ -118,8 +114,6 @@ const labels = {
     noResults: 'منتخب فلٹرز کے مطابق کوئی آئٹم نہیں ملا۔',
     searchHint: 'کم حروف سے تلاش کریں یا ہجے درست کریں۔', add: 'شامل کریں',
     profile: 'پروفائل', createLocalProfile: 'مقامی پروفائل بنائیں', editLocalProfile: 'مقامی پروفائل میں ترمیم',
-    profileHelp: 'اپنی تفصیلات اور حالیہ آرڈرز اسی ڈیوائس پر محفوظ کریں۔ اکاؤنٹ یا سنک نہیں ہوگا؛ WhatsApp آرڈر مکمل ہونے کی تصدیق نہیں کرتا۔',
-    profilePrivacy: 'صرف اسی ڈیوائس پر محفوظ ہے۔ اس فون تک رسائی رکھنے والا اسے دیکھ سکتا ہے۔',
     saveProfile: 'پروفائل محفوظ کریں', deleteProfile: 'مقامی پروفائل حذف کریں',
     confirmDeleteProfile: 'کیا اس ڈیوائس سے پروفائل اور محفوظ آرڈرز حذف کریں؟ اسے واپس نہیں کیا جا سکتا۔',
     profileSaved: 'پروفائل اسی ڈیوائس پر محفوظ ہوگیا۔', profileNameRequired: 'اپنا نام درج کریں۔',
@@ -749,10 +743,9 @@ async function openProfileDialog() {
     profileDialog,
     profileDialogContent,
     localProfile ? t('editLocalProfile') : t('createLocalProfile'),
-    t('profileHelp'),
+    '',
     'profile-dialog-title'
   );
-  profileDialogContent.append(element('p', 'profile-privacy', t('profilePrivacy')));
   const form = document.createElement('form');
   form.className = 'order-form';
   const name = field(t('name'), localProfile?.name || '', () => {}, 'text', t('yourName'));

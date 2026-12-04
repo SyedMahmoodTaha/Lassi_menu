@@ -4,79 +4,6 @@
   "whatsapp": "919611648843",
   "categories": [
     {
-      "id": "combo-offers",
-      "name": "Combo Offers",
-      "emoji": "🍱",
-      "items": [
-        {
-          "id": "veg-cheese-burger-fries-cold",
-          "name": "Veg Cheese Burger+fries+cold",
-          "price": 160,
-          "image": "pictures/Veg_Burger_Combo.jpeg",
-          "description": "Combo: veg cheese burger, fries, and cold drink.",
-          "dietary": "veg"
-        },
-        {
-          "id": "1margarita-s-1fries-1cd-s",
-          "name": "1margarita(s) +1fries + 1cd(s)",
-          "price": 220,
-          "description": "",
-          "dietary": "veg"
-        },
-        {
-          "id": "chicken-cheese-burger-fries-cold",
-          "name": "Chicken Cheese Burger+fries +cold",
-          "price": 190,
-          "image": "pictures/Chicken_Burger_combo_190.jpeg",
-          "description": "Combo: chicken cheese burger, fries, and cold drink.",
-          "dietary": "non-veg"
-        },
-        {
-          "id": "small-ckn-pizza1-ckn-popcorn1-fries2-watermelon2",
-          "name": "Small ckn Pizza1 Ckn Popcorn1 Fries2 Watermelon2",
-          "price": 560,
-          "description": "Special Offer",
-          "image": "pictures/Special_Pizza_combo_560.jpeg",
-          "dietary": "non-veg"
-        },
-        {
-          "id": "ckn-sandwich-fries-cd-s",
-          "name": "Ckn Sandwich + Fries + Cd (s)",
-          "price": 190,
-          "description": "",
-          "dietary": "non-veg"
-        },
-        {
-          "id": "3-veg-burger-1-fries-3-cd-s",
-          "name": "3 Veg Burger + 1 Fries+ 3 Cd(s)",
-          "price": 390,
-          "description": "",
-          "dietary": "veg"
-        },
-        {
-          "id": "3chkn-burger-1fries-3cd-s",
-          "name": "3chkn Burger+1fries+3cd(s)",
-          "price": 470,
-          "description": "",
-          "dietary": "non-veg"
-        },
-        {
-          "id": "1-veg-burger-1fries-1-veg-sandwich-cd-s",
-          "name": "1 Veg Burger+1fries+1 Veg Sandwich +cd(s)",
-          "price": 270,
-          "description": "",
-          "dietary": "veg"
-        },
-        {
-          "id": "1chkn-burger-1ckn-sandwich-1fries-1cd-s",
-          "name": "1chkn Burger + 1ckn Sandwich + 1fries + 1cd(s)",
-          "price": 300,
-          "description": "",
-          "dietary": "non-veg"
-        }
-      ]
-    },
-    {
       "id": "todays-offers",
       "name": "Today's Offers",
       "emoji": "🔥",
@@ -175,6 +102,72 @@
             }
           ],
           "dietary": "veg"
+        }
+      ]
+    },
+    {
+      "id": "combo-offers",
+      "name": "Combo Offers",
+      "emoji": "🍱",
+      "items": [
+        {
+          "id": "veg-cheese-burger-fries-cold",
+          "name": "Veg Cheese Burger+fries+cold",
+          "price": 160,
+          "image": "pictures/Veg_Burger_Combo.jpeg",
+          "description": "Combo: veg cheese burger, fries, and cold drink.",
+          "dietary": "veg"
+        },
+        {
+          "id": "chicken-cheese-burger-fries-cold",
+          "name": "Chicken Cheese Burger+fries +cold",
+          "price": 190,
+          "image": "pictures/Chicken_Burger_combo_190.jpeg",
+          "description": "Combo: chicken cheese burger, fries, and cold drink.",
+          "dietary": "non-veg"
+        },
+        {
+          "id": "1margarita-s-1fries-1cd-s",
+          "name": "1margarita(s) +1fries + 1cd(s)",
+          "price": 220,
+          "description": "",
+          "dietary": "veg"
+        },
+        {
+          "id": "3-veg-burger-1-fries-3-cd-s",
+          "name": "3 Veg Burger + 1 Fries+ 3 Cd(s)",
+          "price": 390,
+          "description": "",
+          "dietary": "veg"
+        },
+        {
+          "id": "3chkn-burger-1fries-3cd-s",
+          "name": "3chkn Burger+1fries+3cd(s)",
+          "price": 470,
+          "description": "",
+          "dietary": "non-veg"
+        },
+        {
+          "id": "1-veg-burger-1fries-1-veg-sandwich-cd-s",
+          "name": "1 Veg Burger+1fries+1 Veg Sandwich +cd(s)",
+          "price": 270,
+          "description": "",
+          "dietary": "veg"
+        },
+        {
+          "id": "1chkn-burger-1ckn-sandwich-1fries-1cd-s",
+          "name": "1chkn Burger + 1ckn Sandwich + 1fries + 1cd(s)",
+          "price": 300,
+          "description": "",
+          "dietary": "non-veg"
+        },
+        {
+          "id": "small-ckn-pizza1-ckn-popcorn1-fries2-watermelon2",
+          "name": "Small ckn Pizza1 Ckn Popcorn1 Fries2 Watermelon2",
+          "price": 560,
+          "description": "Special Offer",
+          "image": "pictures/Special_Pizza_combo_560.jpeg",
+          "dietary": "non-veg"
         }
       ]
     },
@@ -321,91 +314,12 @@
           "dietary": "non-veg"
         },
         {
-          "id": "chicken-cheese-burst",
-          "name": "Chicken Cheese Burst",
-          "price": 500,
-          "description": "Juicy chicken with extra cheese oozing from a soft, cheesy crust.",
-          "dietary": "non-veg"
-        },
-        {
-          "id": "paneer-cheese-burst",
-          "name": "Paneer Cheese Burst",
-          "price": 500,
-          "description": "Spiced paneer cubes with crunchy veggies and rich cheesy goodness.",
-          "dietary": "veg"
-        },
-        {
-          "id": "veg-cheese-burst",
-          "name": "Veg Cheese Burst",
-          "price": 450,
-          "image": "pictures/SP_Veg_cheese_BURST.jpeg",
-          "description": "Special Veg Pizza With Loaded Chesse And Taste",
-          "dietary": "veg"
-        },
-        {
-          "id": "1veg-pizza-s-1fries-1cd-s",
-          "name": "1veg Pizza(s)+1fries+1cd(s)",
-          "price": 230,
-          "description": "",
-          "dietary": "veg"
-        },
-        {
           "id": "garlic-cheese-bread",
           "image": "pictures/Garlic_Bread_170.jpeg",
           "name": "Garlic Cheese Bread",
           "price": 170,
           "description": "Toasted bread with garlic and cheese.",
           "dietary": "veg"
-        }
-      ]
-    },
-    {
-      "id": "special-pizzas",
-      "name": "Special Pizzas",
-      "emoji": "🍕",
-      "items": [
-        {
-          "id": "cheese-burst-pizza",
-          "name": "Cheese Burst Pizza",
-          "price": 370,
-          "description": "Special pizza with a delicious cheese burst crust.",
-          "dietary": "veg"
-        },
-        {
-          "id": "veg-cheese-burst-pizza",
-          "name": "Veg Cheese Burst Pizza",
-          "price": 450,
-          "description": "A delectable vegetarian pizza featuring a rich cheese burst crust.",
-          "dietary": "veg"
-        },
-        {
-          "id": "corn-cheese-burst-pizza",
-          "name": "Corn Cheese Burst Pizza",
-          "price": 450,
-          "description": "A delightful pizza topped with sweet corn and a delicious cheese burst crust.",
-          "dietary": "veg"
-        },
-        {
-          "id": "paneer-cheese-burst-pizza",
-          "name": "Paneer Cheese Burst Pizza",
-          "price": 500,
-          "description": "A vegetarian pizza made with tender paneer and a rich, cheesy burst crust.",
-          "dietary": "veg"
-        },
-        {
-          "id": "chicken-cheese-burst-pizza",
-          "name": "Chicken Cheese Burst Pizza",
-          "price": 500,
-          "description": "A savory pizza featuring chicken and a mouth-watering cheese burst crust.",
-          "dietary": "non-veg"
-        },
-        {
-          "id": "chicken-tikka-pizza",
-          "name": "Chicken Tikka Pizza",
-          "price": 500,
-          "description": "A flavorful pizza generously topped with spicy chicken tikka pieces.",
-          "image": "pictures/Chicken_Tikka_Pizza_500.jpeg",
-          "dietary": "non-veg"
         }
       ]
     },
@@ -649,6 +563,80 @@
       ]
     },
     {
+      "id": "fried-chicken",
+      "name": "Fried Chicken",
+      "emoji": "🍗",
+      "items": [
+        {
+          "id": "chicken-lolipop",
+          "name": "Chicken Lolipop",
+          "price": null,
+          "description": "",
+          "options": [
+            {
+              "id": "chicken-lolipop-4-pieces",
+              "name": "4 Pieces",
+              "price": 190
+            },
+            {
+              "id": "chicken-lolipop-6-pieces",
+              "name": "6 Pieces",
+              "price": 250
+            }
+          ],
+          "image": "pictures/Chicken_Lollipop_4_6.jpeg",
+          "dietary": "non-veg"
+        },
+        {
+          "id": "chicken-wings",
+          "name": "Chicken Wings",
+          "price": null,
+          "description": "",
+          "options": [
+            {
+              "id": "chicken-wings-4-pieces",
+              "name": "4 Pieces",
+              "price": 170
+            },
+            {
+              "id": "chicken-wings-6-pieces",
+              "name": "6 Pieces",
+              "price": 210
+            }
+          ],
+          "image": "pictures/Chicken_Wings_4_6.jpeg",
+          "dietary": "non-veg"
+        },
+        {
+          "id": "crispy-chicken-broast",
+          "name": "Crispy Chicken Broast",
+          "price": null,
+          "description": "",
+          "options": [
+            {
+              "id": "crispy-chicken-broast-5-pieces",
+              "name": "5 Pieces",
+              "price": 290
+            },
+            {
+              "id": "crispy-chicken-broast-10-pieces",
+              "name": "10 Pieces",
+              "price": 530
+            }
+          ],
+          "dietary": "non-veg"
+        },
+        {
+          "id": "crispy-fried-strips",
+          "name": "Crispy Fried Strips",
+          "price": 170,
+          "description": "Fried Strips",
+          "image": "pictures/Strips_4pc_170.jpeg",
+          "dietary": "non-veg"
+        }
+      ]
+    },
+    {
       "id": "burger",
       "name": "Burger",
       "emoji": "🍔",
@@ -828,75 +816,51 @@
       ]
     },
     {
-      "id": "fried-chicken",
-      "name": "Fried Chicken",
-      "emoji": "🍗",
+      "id": "special-pizzas",
+      "name": "Special Pizzas",
+      "emoji": "🍕",
       "items": [
         {
-          "id": "chicken-lolipop",
-          "name": "Chicken Lolipop",
-          "price": null,
-          "description": "",
-          "options": [
-            {
-              "id": "chicken-lolipop-4-pieces",
-              "name": "4 Pieces",
-              "price": 190
-            },
-            {
-              "id": "chicken-lolipop-6-pieces",
-              "name": "6 Pieces",
-              "price": 250
-            }
-          ],
-          "image": "pictures/Chicken_Lollipop_4_6.jpeg",
+          "id": "cheese-burst-pizza",
+          "name": "Cheese Burst Pizza",
+          "price": 370,
+          "description": "Special pizza with a delicious cheese burst crust.",
+          "dietary": "veg"
+        },
+        {
+          "id": "veg-cheese-burst-pizza",
+          "name": "Veg Cheese Burst Pizza",
+          "price": 450,
+          "description": "A delectable vegetarian pizza featuring a rich cheese burst crust.",
+          "dietary": "veg"
+        },
+        {
+          "id": "corn-cheese-burst-pizza",
+          "name": "Corn Cheese Burst Pizza",
+          "price": 450,
+          "description": "A delightful pizza topped with sweet corn and a delicious cheese burst crust.",
+          "dietary": "veg"
+        },
+        {
+          "id": "paneer-cheese-burst-pizza",
+          "name": "Paneer Cheese Burst Pizza",
+          "price": 500,
+          "description": "A vegetarian pizza made with tender paneer and a rich, cheesy burst crust.",
+          "dietary": "veg"
+        },
+        {
+          "id": "chicken-cheese-burst-pizza",
+          "name": "Chicken Cheese Burst Pizza",
+          "price": 500,
+          "description": "A savory pizza featuring chicken and a mouth-watering cheese burst crust.",
           "dietary": "non-veg"
         },
         {
-          "id": "chicken-wings",
-          "name": "Chicken Wings",
-          "price": null,
-          "description": "",
-          "options": [
-            {
-              "id": "chicken-wings-4-pieces",
-              "name": "4 Pieces",
-              "price": 170
-            },
-            {
-              "id": "chicken-wings-6-pieces",
-              "name": "6 Pieces",
-              "price": 210
-            }
-          ],
-          "image": "pictures/Chicken_Wings_4_6.jpeg",
-          "dietary": "non-veg"
-        },
-        {
-          "id": "crispy-chicken-broast",
-          "name": "Crispy Chicken Broast",
-          "price": null,
-          "description": "",
-          "options": [
-            {
-              "id": "crispy-chicken-broast-5-pieces",
-              "name": "5 Pieces",
-              "price": 290
-            },
-            {
-              "id": "crispy-chicken-broast-10-pieces",
-              "name": "10 Pieces",
-              "price": 530
-            }
-          ],
-          "dietary": "non-veg"
-        },
-        {
-          "id": "crispy-fried-strips",
-          "name": "Crispy Fried Strips",
-          "price": 170,
-          "description": "Fried Strips",
-          "image": "pictures/Strips_4pc_170.jpeg",
+          "id": "chicken-tikka-pizza",
+          "name": "Chicken Tikka Pizza",
+          "price": 500,
+          "description": "A flavorful pizza generously topped with spicy chicken tikka pieces.",
+          "image": "pictures/Chicken_Tikka_Pizza_500.jpeg",
           "dietary": "non-veg"
         }
       ]
@@ -974,7 +938,7 @@
     {
       "id": "cold-coffees",
       "name": "Cold Coffees",
-      "emoji": "☕",
+      "emoji": "🧋",
       "items": [
         {
           "id": "hard-rock-coffee",
