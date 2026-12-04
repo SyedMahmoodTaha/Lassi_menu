@@ -114,7 +114,7 @@
           "id": "veg-cheese-burger-fries-cold",
           "name": "Veg Cheese Burger + Fries + Cold Drink",
           "price": 160,
-          "image": "pictures/Veg_Burger_Combo.jpeg",
+          "image": "pictures/Veg_Burger_Combo.webp",
           "description": "Combo: veg cheese burger, fries, and cold drink.",
           "dietary": "veg"
         },
@@ -122,7 +122,7 @@
           "id": "chicken-cheese-burger-fries-cold",
           "name": "Chicken Cheese Burger + Fries + Cold Drink(small)",
           "price": 190,
-          "image": "pictures/Chicken_Burger_combo_190.jpeg",
+          "image": "pictures/Chicken_Burger_combo_190.webp",
           "description": "Combo: chicken cheese burger, fries, and cold drink.",
           "dietary": "non-veg"
         },
@@ -131,14 +131,14 @@
           "name": "3 Veg Burger + 1 Fries+ 3 Cold Drink(small)",
           "price": 390,
           "description": "",
-          "image":"pictures/3Veg_Burger_Combo_390.jpeg",
+          "image":"pictures/3Veg_Burger_Combo_390.webp",
           "dietary": "veg"
         },
         {
           "id": "3chkn-burger-1fries-3cd-s",
           "name": "3chkn Burger+1fries+3cd(small)",
           "price": 470,
-          "image":"pictures/3_Chicken_Burger_Combo_470.jpeg",
+          "image":"pictures/3_Chicken_Burger_Combo_470.webp",
           "description": "",
           "dietary": "non-veg"
         },
@@ -146,7 +146,7 @@
           "id": "1-veg-burger-1fries-1-veg-sandwich-cd-s",
           "name": "1 Veg Burger+ 1 Fries+ 1 Veg Sandwich + Cold Drink(small)",
           "price": 270,
-          "image":"pictures/Veg_Burger_Sandwich_Combo_270.jpeg",
+          "image":"pictures/Veg_Burger_Sandwich_Combo_270.webp",
           "description": "",
           "dietary": "veg"
         },
@@ -154,7 +154,7 @@
           "id": "1chkn-burger-1ckn-sandwich-1fries-1cd-s",
           "name": "1chkn Burger + 1ckn Sandwich + 1fries + 1cd(s)",
           "price": 300,
-          "image": "pictures/Chicken_Burger_Chicken_Sandwich_Combo_470.jpeg",
+          "image": "pictures/Chicken_Burger_Chicken_Sandwich_Combo_470.webp",
           "description": "",
           "dietary": "non-veg"
         },
@@ -162,7 +162,7 @@
           "id": "1margarita-s-1fries-1cd-s",
           "name": "1 Margherita(small) + 1 Fries + 1 Cold Drink(s)",
           "price": 220,
-          "image":"pictures/Margarita_Combo_220.jpeg",
+          "image":"pictures/Margarita_Combo_220.webp",
           "description": "",
           "dietary": "veg"
         },
@@ -170,7 +170,7 @@
           "id": "1Veg-s-1fries-1cd-s",
           "name": "1 Veg Pizza(small) + 1 Fries + 1 Cold Drink(small)",
           "price": 230,
-          "image":"pictures/Veg_Pizza_Combo_230.jpeg",
+          "image":"pictures/Veg_Pizza_Combo_230.webp",
           "description": "",
           "dietary": "veg"
         },
@@ -179,7 +179,7 @@
           "name": "Small ckn Pizza1 Ckn Popcorn1 Fries2 Watermelon2",
           "price": 560,
           "description": "Special Offer",
-          "image": "pictures/Special_Combo_560.jpeg",
+          "image": "pictures/Special_Combo_560.webp",
           "dietary": "non-veg"
         }
       ]
@@ -194,20 +194,20 @@
           "name": "Margherita Pizza",
           "price": null,
           "description": "Classic delight with tangy tomato sauce and gooey mozzarella cheese.",
-          "image": "pictures/Margarita_Cheese_Pizza_250.jpeg",
+          "image": "pictures/Margarita_Cheese_Pizza_250.webp",
           "options": [
             {
               "id": "margherita-pizza-small",
               "name": "small",
               "price": 150,
-              "image":"pictures/Margarita_Cheese_Pizza_150.jpeg",
+              "image":"pictures/Margarita_Cheese_Pizza_150.webp",
               "description": "Classic delight with tangy tomato sauce and gooey mozzarella cheese."
             },
             {
               "id": "margherita-pizza-large",
               "name": "large",
               "price": 250,
-              "image":"pictures/Margarita_Cheese_Pizza_250.jpeg",
+              "image":"pictures/Margarita_Cheese_Pizza_250.webp",
               "description": "Classic delight with tangy tomato sauce and gooey mozzarella cheese."
             }
           ],
@@ -217,21 +217,21 @@
           "id": "veg-chesse-pizza",
           "name": "Veg Chesse Pizza",
           "price": null,
-          "image": "pictures/Veg_Cheese_Pizza_250.jpeg",
+          "image": "pictures/Veg_Cheese_Pizza_250.webp",
           "description": "Loaded with veggies and topped with a generous layer of melted cheese.",
           "options": [
             {
               "id": "veg-chesse-pizza-small",
               "name": "small",
               "price": 160,
-              "image": "pictures/Veg_cheese_Pizza_160.jpeg",
+              "image": "pictures/Veg_cheese_Pizza_160.webp",
               "description": "Loaded with veggies and topped with a generous layer of melted cheese."
             },
             {
               "id": "veg-chesse-pizza-large",
               "name": "large",
               "price": 250,
-              "image": "pictures/Veg_Cheese_Pizza_250.jpeg",
+              "image": "pictures/Veg_Cheese_Pizza_250.webp",
               "description": "Loaded with veggies and topped with a generous layer of melted cheese."
             }
           ],
@@ -241,13 +241,13 @@
           "id": "corn-chesse-pizza",
           "name": "Corn Chesse Pizza",
           "price": null,
-          "image":"pictures/Corn_Cheese_Pizza_250.jpeg",
+          "image":"pictures/Corn_Cheese_Pizza_250.webp",
           "description": "",
           "options": [
             {
               "id": "corn-chesse-pizza-small",
               "name": "small",
-              "image": "pictures/Corn_Cheese_Pizza_160.jpeg",
+              "image": "pictures/Corn_Cheese_Pizza_160.webp",
               "price": 160
             },
             {
@@ -262,19 +262,19 @@
           "id": "paneer-cheese-pizza",
           "name": "Paneer Cheese Pizza",
           "price": null,
-          "image":"pictures/Panner_Cheese_Pizza_250.jpeg",
+          "image":"pictures/Panner_Cheese_Pizza_250.webp",
           "description": "",
           "options": [
             {
               "id": "paneer-cheese-pizza-small",
               "name": "small",
-              "image":"pictures/Paneer_Cheese_Pizza_190.jpeg",
+              "image":"pictures/Paneer_Cheese_Pizza_190.webp",
               "price": 190
             },
             {
               "id": "paneer-cheese-pizza-large",
               "name": "large",
-              "image":"pictures/Panner_Cheese_Pizza_250.jpeg",
+              "image":"pictures/Panner_Cheese_Pizza_250.webp",
               "price": 350
             }
           ],
@@ -284,19 +284,19 @@
           "id": "crispy-chicken-pizza",
           "name": "Crispy Chicken Pizza",
           "price": null,
-          "image": "pictures/Crispy_Chicken_Cheese_Pizza_410.jpeg",
+          "image": "pictures/Crispy_Chicken_Cheese_Pizza_410.webp",
           "description": "",
           "options": [
             {
               "id": "crispy-chicken-pizza-small",
               "name": "small",
-              "image": "pictures/Crispy_Chicken_Cheese_Pizza_210.jpeg",
+              "image": "pictures/Crispy_Chicken_Cheese_Pizza_210.webp",
               "price": 210
             },
             {
               "id": "crispy-chicken-pizza-large",
               "name": "large",
-              "image": "pictures/Crispy_Chicken_Cheese_Pizza_410.jpeg",
+              "image": "pictures/Crispy_Chicken_Cheese_Pizza_410.webp",
               "price": 410
             }
           ],
@@ -306,21 +306,21 @@
           "id": "chicken-pizza",
           "name": "Chicken Pizza",
           "price": null,
-          "image": "pictures/Chicken_Cheese_Pizza_350.jpeg",
+          "image": "pictures/Chicken_Cheese_Pizza_350.webp",
           "description": "chicken,cheese,olive",
           "options": [
             {
               "id": "chicken-pizza-small",
               "name": "Small",
               "price": 190,
-              "image": "pictures/Chicken_Cheese_Pizza_190.jpeg",
+              "image": "pictures/Chicken_Cheese_Pizza_190.webp",
               "description": "Chicken, Cheese, Onion, Tomato, Olive"
             },
             {
               "id": "chicken-pizza-large",
               "name": "Large",
               "price": 350,
-              "image":"pictures/Chicken_Cheese_Pizza_350.jpeg",
+              "image":"pictures/Chicken_Cheese_Pizza_350.webp",
               "description": "chicken,cheese,veg"
             }
           ],
@@ -328,7 +328,7 @@
         },
         {
           "id": "garlic-cheese-bread",
-          "image": "pictures/Garlic_Bread_170.jpeg",
+          "image": "pictures/Garlic_Bread_170.webp",
           "name": "Garlic Cheese Bread",
           "price": 170,
           "description": "Toasted bread with garlic and cheese.",
@@ -345,21 +345,21 @@
           "id": "french-fries",
           "name": "French Fries",
           "price": null,
-          "image":"pictures/French_Fries_80.jpeg",
+          "image":"pictures/French_Fries_80.webp",
           "description": "Crispy fried potato sticks, available in small and large portions.",
           "options": [
             {
               "id": "french-fries-small",
               "name": "small",
               "price": 80,
-              "image": "pictures/French_Fries_80.jpeg",
+              "image": "pictures/French_Fries_80.webp",
               "description": "Crispy fried potato sticks, available in small and large portions."
             },
             {
               "id": "french-fries-large",
               "name": "large",
               "price": 150,
-              "image": "pictures/French_Fries_150.jpeg",
+              "image": "pictures/French_Fries_150.webp",
               "description": "Crispy fried potato sticks, available in small and large portions."
             }
           ],
@@ -369,21 +369,21 @@
           "id": "masala-french-fries",
           "name": "Masala French Fries",
           "price": null,
-          "image":"pictures/Masala_Fries_100.jpeg",
+          "image":"pictures/Masala_Fries_100.webp",
           "description": "French fries seasoned with a special blend of masala spices.",
           "options": [
             {
               "id": "masala-french-fries-regular",
               "name": "Regular",
               "price": 100,
-              "image": "pictures/Masala_Fries_100.jpeg",
+              "image": "pictures/Masala_Fries_100.webp",
               "description": "French fries seasoned with a special blend of masala spices."
             },
             {
               "id": "masala-french-fries-large",
               "name": "large",
               "price": 190,
-              "image": "pictures/Masala_Fries_190.jpeg",
+              "image": "pictures/Masala_Fries_190.webp",
               "description": "French fries seasoned with a special blend of masala spices."
             }
           ],
@@ -393,21 +393,21 @@
           "id": "cheese-mayo-fries",
           "name": "Cheese Mayo Fries",
           "price": null,
-          "image":"pictures/Cheese_Mayo_Fries_100.jpeg",
+          "image":"pictures/Cheese_Mayo_Fries_100.webp",
           "description": "Crispy fries topped with a creamy cheese and mayonnaise sauce.",
           "options": [
             {
               "id": "cheese-mayo-fries-regular",
               "name": "Regular",
               "price": 100,
-              "image": "pictures/Cheese_Mayo_Fries_100.jpeg",
+              "image": "pictures/Cheese_Mayo_Fries_100.webp",
               "description": "Crispy fries topped with a creamy cheese and mayonnaise sauce."
             },
             {
               "id": "cheese-mayo-fries-large",
               "name": "large",
               "price": 200,
-              "image": "pictures/Cheese_Mayo_Fries_200.jpeg",
+              "image": "pictures/Cheese_Mayo_Fries_200.webp",
               "description": "Crispy fries topped with a creamy cheese and mayonnaise sauce."
             }
           ],
@@ -485,7 +485,7 @@
         },
         {
           "id": "chicken-loaded",
-          "image": "pictures/Chicken_Loaded_170.jpeg",
+          "image": "pictures/Chicken_Loaded_170.webp",
           "name": "Chicken Loaded",
           "price": 170,
           "description": "Delicious chicken prepared in two exciting flavors: classic or spicy Peri Peri.",
@@ -495,7 +495,7 @@
           "id": "chicken-loaded-no-fries",
           "name": "Chicken Loaded No Fries",
           "price": 180,
-          "image": "pictures/Chicken_Loaded_170.jpeg",
+          "image": "pictures/Chicken_Loaded_170.webp",
           "description": "",
           "dietary": "non-veg"
         },
@@ -503,7 +503,7 @@
           "id": "peri-peri-chicken-loaded",
           "name": "Peri Peri Chicken Loaded",
           "price": 190,
-          "image": "pictures/Chicken_Loaded_170.jpeg",
+          "image": "pictures/Chicken_Loaded_170.webp",
           "description": "Delicious chicken prepared in two exciting flavors: classic or spicy Peri Peri.",
           "dietary": "non-veg"
         },
@@ -512,7 +512,7 @@
           "name": "Chicken Popcorn",
           "price": null,
           "description": "",
-          "image": "pictures/Popcorn.jpeg",
+          "image": "pictures/Popcorn.webp",
           "options": [
             {
               "id": "chicken-popcorn-small",
@@ -608,7 +608,7 @@
               "price": 250
             }
           ],
-          "image": "pictures/Chicken_Lollipop_4_6.jpeg",
+          "image": "pictures/Chicken_Lollipop_4_6.webp",
           "dietary": "non-veg"
         },
         {
@@ -628,7 +628,7 @@
               "price": 210
             }
           ],
-          "image": "pictures/Chicken_Wings_4_6.jpeg",
+          "image": "pictures/Chicken_Wings_4_6.webp",
           "dietary": "non-veg"
         },
         {
@@ -655,7 +655,7 @@
           "name": "Crispy Fried Strips",
           "price": 170,
           "description": "Fried Strips",
-          "image": "pictures/Strips_4pc_170.jpeg",
+          "image": "pictures/Strips_4pc_170.webp",
           "dietary": "non-veg"
         }
       ]
@@ -667,7 +667,7 @@
       "items": [
         {
           "id": "veg-chesse-burger",
-          "image": "pictures/Veg_Cheese_Burger_100.jpeg",
+          "image": "pictures/Veg_Cheese_Burger_100.webp",
           "name": "Veg Chesse Burger",
           "price": 100,
           "description": "A delicious vegetarian cheese burger.",
@@ -696,7 +696,7 @@
         },
         {
           "id": "veg-burger-2-1",
-          "image": "pictures/Veg_2+1_Burger_260.jpeg",
+          "image": "pictures/Veg_2+1_Burger_260.webp",
           "name": "Veg Burger 2+1",
           "price": 260,
           "description": "",
@@ -707,7 +707,7 @@
           "name": "Chicken Burger 2+1",
           "price": 370,
           "description": "",
-          "image": "pictures/Chicken_2+1_Burger_370.jpeg",
+          "image": "pictures/Chicken_2+1_Burger_370.webp",
           "dietary": "non-veg"
         },
         {
@@ -770,7 +770,7 @@
           "id": "shawarma-roll",
           "name": "Shawarma Roll",
           "price": 90,
-          "image": "pictures/Shawarma.jpeg",
+          "image": "pictures/Shawarma.webp",
           "description": "",
           "dietary": "veg"
         },
@@ -778,7 +778,7 @@
           "id": "plate-shawarma",
           "name": "Plate Shawarma",
           "price": 130,
-          "image": "pictures/Shawarma.jpeg",
+          "image": "pictures/Shawarma.webp",
           "description": "",
           "dietary": "veg"
         },
@@ -849,7 +849,7 @@
           "id": "cheese-burst-pizza",
           "name": "Cheese Burst Pizza",
           "price": 370,
-          "image": "pictures/SP_Veg_cheese_BURST.jpeg",
+          "image": "pictures/SP_Veg_cheese_BURST.webp",
           "description": "Special pizza with a delicious cheese burst crust.",
           "dietary": "veg"
         },
@@ -857,7 +857,7 @@
           "id": "veg-cheese-burst-pizza",
           "name": "Veg Cheese Burst Pizza",
           "price": 450,
-          "image": "pictures/SP_Veg_cheese_BURST.jpeg",
+          "image": "pictures/SP_Veg_cheese_BURST.webp",
           "description": "A delectable vegetarian pizza featuring a rich cheese burst crust.",
           "dietary": "veg"
         },
@@ -865,7 +865,7 @@
           "id": "corn-cheese-burst-pizza",
           "name": "Corn Cheese Burst Pizza",
           "price": 450,
-          "image": "pictures/Corn_Cheese_Pizza_250.jpeg",
+          "image": "pictures/Corn_Cheese_Pizza_250.webp",
           "description": "A delightful pizza topped with sweet corn and a delicious cheese burst crust.",
           "dietary": "veg"
         },
@@ -873,7 +873,7 @@
           "id": "paneer-cheese-burst-pizza",
           "name": "Paneer Cheese Burst Pizza",
           "price": 500,
-          "image": "pictures/Panner_Cheese_Pizza_250.jpeg",
+          "image": "pictures/Panner_Cheese_Pizza_250.webp",
           "description": "A vegetarian pizza made with tender paneer and a rich, cheesy burst crust.",
           "dietary": "veg"
         },
@@ -881,7 +881,7 @@
           "id": "chicken-cheese-burst-pizza",
           "name": "Chicken Cheese Burst Pizza",
           "price": 500,
-          "image": "pictures/Chicken_Cheese_Pizza_350.jpeg",
+          "image": "pictures/Chicken_Cheese_Pizza_350.webp",
           "description": "A savory pizza featuring chicken and a mouth-watering cheese burst crust.",
           "dietary": "non-veg"
         },
@@ -890,7 +890,7 @@
           "name": "Chicken Tikka Pizza",
           "price": 500,
           "description": "A flavorful pizza generously topped with spicy chicken tikka pieces.",
-          "image": "pictures/Chicken_Tikka_Pizza_500.jpeg",
+          "image": "pictures/Chicken_Tikka_Pizza_500.webp",
           "dietary": "non-veg"
         }
       ]
@@ -979,7 +979,7 @@
         },
         {
           "id": "coffee-on-the-rocks",
-          "image": "pictures/Coffee_On_The_Rocks_70.jpeg",
+          "image": "pictures/Coffee_On_The_Rocks_70.webp",
           "name": "Coffee On The Rocks",
           "price": 70,
           "description": "A classic cold coffee served over ice.",
@@ -994,7 +994,7 @@
         },
         {
           "id": "mud-coffee",
-          "image": "pictures/Mud_Coffee_100.jpeg",
+          "image": "pictures/Mud_Coffee_100.webp",
           "name": "Mud Coffee",
           "price": 100,
           "description": "A thick and rich cold coffee, similar to a 'mudslide' consistency.",
@@ -1002,7 +1002,7 @@
         },
         {
           "id": "ferrerro-coffee",
-          "image": "pictures/Ferror_Coffee_100.jpeg",
+          "image": "pictures/Ferror_Coffee_100.webp",
           "name": "Ferrerro Coffee",
           "price": 100,
           "description": "A luxurious cold coffee flavored with Ferrero Rocher or Belgian chocolate notes.",
@@ -1010,7 +1010,7 @@
         },
         {
           "id": "belgium-coffee",
-          "image": "pictures/Blegium_coffee_100.jpeg",
+          "image": "pictures/Blegium_coffee_100.webp",
           "name": "Belgium Coffee",
           "price": 100,
           "description": "A luxurious cold coffee flavored with Ferrero Rocher or Belgian chocolate notes.",
@@ -1025,7 +1025,7 @@
       "items": [
         {
           "id": "pineapple-juice",
-          "image": "pictures/Pineapple_60.jpeg",
+          "image": "pictures/Pineapple_60.webp",
           "name": "Pineapple Juice",
           "price": 60,
           "description": "A refreshing and tangy juice made from fresh pineapples.",
@@ -1049,13 +1049,13 @@
           "id": "musk-melon-juice",
           "name": "Musk Melon Juice",
           "price": 60,
-          "image": "pictures/Musk_melon_60.jpeg",
+          "image": "pictures/Musk_melon_60.webp",
           "description": "A fragrant and sweet juice made from fresh musk melon.",
           "dietary": "veg"
         },
         {
           "id": "grape-pulpy",
-          "image": "pictures/Grape_Pulpy_60.jpeg",
+          "image": "pictures/Grape_Pulpy_60.webp",
           "name": "Grape Pulpy",
           "price": 60,
           "description": "",
@@ -1065,13 +1065,13 @@
           "id": "pulpy-grape-2-1",
           "name": "Pulpy Grape 2+1",
           "price": 130,
-          "image": "pictures/Grape_Pulpy_60.jpeg",
+          "image": "pictures/Grape_Pulpy_60.webp",
           "description": "",
           "dietary": "veg"
         },
         {
           "id": "grape-pulpy1",
-          "image": "pictures/Grape_Pulpy_60.jpeg",
+          "image": "pictures/Grape_Pulpy_60.webp",
           "name": "Grape Pulpy1",
           "price": 60,
           "description": "",
@@ -1081,7 +1081,7 @@
           "id": "grape-pulpy-buy-2-get-1",
           "name": "Grape Pulpy Buy 2 Get 1",
           "price": 130,
-          "image": "pictures/Grape_Pulpy_60.jpeg",
+          "image": "pictures/Grape_Pulpy_60.webp",
           "description": "",
           "dietary": "veg"
         },
@@ -1104,35 +1104,35 @@
           "name": "Scoop Ice Cream",
           "price": null,
           "description": "A classic single scoop of ice cream.",
-          "image": "pictures/Vanila_Scoop_Ice_cream.jpeg",
+          "image": "pictures/Vanila_Scoop_Ice_cream.webp",
           "options": [
             {
               "id": "scoop-ice-cream-stawberry",
               "name": "Stawberry",
               "price": 60,
               "description": "Stawberry",
-              "image": "pictures/Stawberry_Scoop_Ice_Cream.jpeg"
+              "image": "pictures/Stawberry_Scoop_Ice_Cream.webp"
             },
             {
               "id": "scoop-ice-cream-chocolate",
               "name": "chocolate",
               "price": 60,
               "description": "Choclate",
-              "image": "pictures/Chocolate_Scoop_Ice_Cream.jpeg"
+              "image": "pictures/Chocolate_Scoop_Ice_Cream.webp"
             },
             {
               "id": "scoop-ice-cream-vanilla",
               "name": "Vanilla",
               "price": 60,
               "description": "Vanilla",
-              "image": "pictures/Chocolate_Scoop_Ice_Cream.jpeg"
+              "image": "pictures/Chocolate_Scoop_Ice_Cream.webp"
             },
             {
               "id": "scoop-ice-cream-black-current",
               "name": "Black current",
               "price": 60,
               "description": "Black current",
-              "image": "pictures/Black_Current_Scoop_Ice_Cream.jfif"
+              "image": "pictures/Black_Current_Scoop_Ice_Cream.webp"
             }
           ],
           "dietary": "veg"
@@ -1142,7 +1142,7 @@
           "name": "Fruit Salad With Ice Cream",
           "price": 90,
           "description": "A refreshing fruit salad served with a scoop of ice cream.",
-          "image": "pictures/Fruit_Salad_With_Ice_Cream.jpeg",
+          "image": "pictures/Fruit_Salad_With_Ice_Cream.webp",
           "dietary": "veg"
         },
         {
@@ -1175,7 +1175,7 @@
         },
         {
           "id": "death-by-chocolate",
-          "image": "pictures/Death_By_Choclate_130.jpeg",
+          "image": "pictures/Death_By_Choclate_130.webp",
           "name": "Death By Chocolate",
           "price": 130,
           "description": "An intensely rich chocolate dessert, a chocoholic's dream.",
@@ -1190,7 +1190,7 @@
         },
         {
           "id": "gudbud",
-          "image": "pictures/Gudbud_130.jpeg",
+          "image": "pictures/Gudbud_130.webp",
           "name": "Gudbud",
           "price": 130,
           "description": "A mixed ice cream sundae with various toppings and flavors.",
@@ -1219,7 +1219,7 @@
         },
         {
           "id": "sizzling-brownie-hot-chocolate",
-          "image": "pictures/Sizzling_Brownie_Hot_140.jpeg",
+          "image": "pictures/Sizzling_Brownie_Hot_140.webp",
           "name": "Sizzling Brownie - Hot Chocolate",
           "price": 140,
           "description": "A warm, sizzling brownie served with hot chocolate.",
@@ -1622,7 +1622,7 @@
           "name": "Nutella Fudge",
           "price": 130,
           "description": "Rich and creamy fudge infused with Nutella.",
-          "image": "pictures/Nutella_Fudge_130.jpeg",
+          "image": "pictures/Nutella_Fudge_130.webp",
           "dietary": "veg"
         },
         {
@@ -1630,7 +1630,7 @@
           "name": "Nutella Brownie",
           "price": 130,
           "description": "A decadent brownie made with Nutella.",
-          "image": "pictures/Nutella_Brownie_130.jpeg",
+          "image": "pictures/Nutella_Brownie_130.webp",
           "dietary": "veg"
         },
         {
@@ -1638,7 +1638,7 @@
           "name": "Nutella Lychee",
           "price": 130,
           "description": "An unusual but delicious combination of Nutella and lychee.",
-          "image": "pictures/Nutella_lychee_130.jpeg",
+          "image": "pictures/Nutella_lychee_130.webp",
           "dietary": "veg"
         },
         {
@@ -1646,7 +1646,7 @@
           "name": "Nutella Butterscotch",
           "price": 130,
           "description": "A delightful mix of Nutella and butterscotch flavors.",
-          "image": "pictures/Nutella_butterScotch_130.jpeg",
+          "image": "pictures/Nutella_butterScotch_130.webp",
           "dietary": "veg"
         },
         {
@@ -1654,7 +1654,7 @@
           "name": "Nutella Chocolate",
           "price": 130,
           "description": "A double chocolate treat with Nutella.",
-          "image": "pictures/Nutella_Chocolate_130.jpeg",
+          "image": "pictures/Nutella_Chocolate_130.webp",
           "dietary": "veg"
         },
         {
@@ -1662,7 +1662,7 @@
           "name": "Nutella Cookies",
           "price": 130,
           "description": "Cookies flavored or filled with Nutella.",
-          "image": "pictures/Nutella_Cookies_130.jpeg",
+          "image": "pictures/Nutella_Cookies_130.webp",
           "dietary": "veg"
         },
         {
@@ -1670,7 +1670,7 @@
           "name": "Nutella Oreo",
           "price": 130,
           "description": "A sweet treat combining Nutella and Oreo cookies.",
-          "image": "pictures/Nutella_oreo_130.jpeg",
+          "image": "pictures/Nutella_oreo_130.webp",
           "dietary": "veg"
         },
         {
@@ -1689,7 +1689,7 @@
       "items": [
         {
           "id": "cream-falooda",
-          "image": "pictures/Cream_falooda_90.jpeg",
+          "image": "pictures/Cream_falooda_90.webp",
           "name": "Cream Falooda",
           "price": 90,
           "description": "A popular Indian cold dessert drink with vermicelli, basil seeds, and cream.",
@@ -1697,7 +1697,7 @@
         },
         {
           "id": "kesar-falooda",
-          "image": "pictures/Kesar_falooda_100.jpeg",
+          "image": "pictures/Kesar_falooda_100.webp",
           "name": "Kesar Falooda",
           "price": 100,
           "description": "A fragrant and delicious falooda flavored with aromatic saffron (kesar).",
@@ -1705,7 +1705,7 @@
         },
         {
           "id": "kulfi-falooda",
-          "image": "pictures/Kulfi_falooda_100.jpeg",
+          "image": "pictures/Kulfi_falooda_100.webp",
           "name": "Kulfi Falooda",
           "price": 100,
           "description": "A sweet Indian dessert drink with Kulfi.",
@@ -1713,7 +1713,7 @@
         },
         {
           "id": "anjeer-falooda",
-          "image": "pictures/Anjeer_Falooda_100.jpeg",
+          "image": "pictures/Anjeer_Falooda_100.webp",
           "name": "Anjeer Falooda",
           "price": 100,
           "description": "A sweet Indian dessert drink with figs.",
@@ -1721,7 +1721,7 @@
         },
         {
           "id": "delhi-style-falooda",
-          "image": "pictures/Delhi_Style_Falooda_100.jpeg",
+          "image": "pictures/Delhi_Style_Falooda_100.webp",
           "name": "Delhi Style Falooda",
           "price": 100,
           "description": "A sweet Indian dessert drink prepared in Delhi style.",
@@ -1729,7 +1729,7 @@
         },
         {
           "id": "mango-falooda",
-          "image": "pictures/Mango_falooda_100.jpeg",
+          "image": "pictures/Mango_falooda_100.webp",
           "name": "Mango Falooda",
           "price": 100,
           "description": "A sweet Indian dessert drink featuring mango.",
@@ -1737,7 +1737,7 @@
         },
         {
           "id": "desert-falooda",
-          "image": "pictures/Desert_falooda_100.jpeg",
+          "image": "pictures/Desert_falooda_100.webp",
           "name": "Desert Falooda",
           "price": 100,
           "description": "A sweet Indian dessert drink featuring mango.",
@@ -1745,7 +1745,7 @@
         },
         {
           "id": "royal-falooda",
-          "image": "pictures/Royal_falooda_130.jpeg",
+          "image": "pictures/Royal_falooda_130.webp",
           "name": "Royal Falooda",
           "price": 130,
           "description": "A rich and grand sweet Indian dessert drink.",
@@ -1921,7 +1921,7 @@
         },
         {
           "id": "sapota",
-          "image": "pictures/Sapota_70.jpeg",
+          "image": "pictures/Sapota_70.webp",
           "name": "Sapota",
           "price": 70,
           "description": "A sweet mocktail made from chickoo (sapota).",
@@ -1929,7 +1929,7 @@
         },
         {
           "id": "musk-melon",
-          "image": "pictures/Musk_melon_60.jpeg",
+          "image": "pictures/Musk_melon_60.webp",
           "name": "Musk Melon",
           "price": 60,
           "description": "A cool and refreshing musk melon mocktail.",
@@ -1937,7 +1937,7 @@
         },
         {
           "id": "anar",
-          "image": "pictures/Anar_80.jpeg",
+          "image": "pictures/Anar_80.webp",
           "name": "Anar",
           "price": 80,
           "description": "A delightful blend of pomegranate (anar) and apple in a mocktail.",
@@ -1945,7 +1945,7 @@
         },
         {
           "id": "apple-shake",
-          "image": "pictures/Apple_Shake_80.jpeg",
+          "image": "pictures/Apple_Shake_80.webp",
           "name": "Apple Shake",
           "price": 80,
           "description": "A delightful blend of pomegranate (anar) and apple in a mocktail.",
@@ -1953,7 +1953,7 @@
         },
         {
           "id": "avocado",
-          "image": "pictures/Avcodo_80.jpeg",
+          "image": "pictures/Avcodo_80.webp",
           "name": "Avocado",
           "price": 80,
           "description": "A creamy mocktail featuring avocado, also known as butter fruit.",
@@ -2010,7 +2010,7 @@
         },
         {
           "id": "lychee-lychee",
-          "image": "pictures/Lyche_Lyche_130.jpeg",
+          "image": "pictures/Lyche_Lyche_130.webp",
           "name": "Lychee & Lychee",
           "price": 130,
           "description": "A mocktail featuring a double dose of refreshing lychee flavor.",
@@ -2032,7 +2032,7 @@
         },
         {
           "id": "nutella-shake",
-          "image": "pictures/Nutella_shake_130.jpeg",
+          "image": "pictures/Nutella_shake_130.webp",
           "name": "Nutella Shake",
           "price": 130,
           "description": "A creamy and rich shake made with Nutella.",
@@ -2061,7 +2061,7 @@
         },
         {
           "id": "very-bery-strawberry",
-          "image": "pictures/Very_berry_Stawberry_70.jpeg",
+          "image": "pictures/Very_berry_Stawberry_70.webp",
           "name": "Very Bery Strawberry",
           "price": 70,
           "description": "A delightful mocktail bursting with the sweet and fruity essence of fresh strawberries.",
@@ -2125,7 +2125,7 @@
         },
         {
           "id": "brownie-shake",
-          "image": "pictures/Brownie_shake_90.jpeg",
+          "image": "pictures/Brownie_shake_90.webp",
           "name": "Brownie Shake",
           "price": 90,
           "description": "A rich and creamy shake infused with the irresistible taste of chocolate brownies.",
@@ -2161,7 +2161,7 @@
         },
         {
           "id": "dry-fruit-shake",
-          "image": "pictures/Dry_Fruit_Shake_130.jpeg",
+          "image": "pictures/Dry_Fruit_Shake_130.webp",
           "name": "Dry Fruit Shake",
           "price": null,
           "description": "A nutritious and energy-boosting shake blended with a rich assortment of dry fruits.",
@@ -2177,7 +2177,7 @@
         },
         {
           "id": "mississippi-mud",
-          "image": "pictures/Missisippi_Mud_100.jpeg",
+          "image": "pictures/Missisippi_Mud_100.webp",
           "name": "Mississippi Mud",
           "price": 100,
           "description": "A decadent and rich shake, inspired by the classic Mississippi Mud dessert.",
@@ -2188,7 +2188,7 @@
           "name": "Oreo Mud",
           "price": 100,
           "description": "A delightful shake combining the flavors of rich Oreo mud and crunchy Kitkat.",
-          "image": "pictures/Oreo_Mud_100.jpeg",
+          "image": "pictures/Oreo_Mud_100.webp",
           "dietary": "veg"
         },
         {
@@ -2200,7 +2200,7 @@
         },
         {
           "id": "choco-more-chocolate",
-          "image": "pictures/Choco_more_Chocolate_100.jpeg",
+          "image": "pictures/Choco_more_Chocolate_100.webp",
           "name": "Choco More Chocolate",
           "price": 100,
           "description": "An intensely rich and extra chocolatey shake for true chocolate enthusiasts.",
@@ -2225,7 +2225,7 @@
           "name": "Master Shake",
           "price": null,
           "description": "",
-          "image": "pictures/Maste_Shake.jpeg",
+          "image": "pictures/Maste_Shake.webp",
           "options": [
             {
               "id": "master-shake-chocolate",
@@ -2257,7 +2257,7 @@
         },
         {
           "id": "anjeer-shake",
-          "image": "pictures/Anjeer_shake_130.jpeg",
+          "image": "pictures/Anjeer_shake_130.webp",
           "name": "Anjeer Shake",
           "price": 130,
           "description": "",
@@ -2265,7 +2265,7 @@
         },
         {
           "id": "kit-kat-shake",
-          "image": "pictures/KitKat_Shake_100.jpeg",
+          "image": "pictures/KitKat_Shake_100.webp",
           "name": "Kit Kat Shake",
           "price": 100,
           "description": "",

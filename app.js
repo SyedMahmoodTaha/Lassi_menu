@@ -8,17 +8,21 @@ const reorderDialogContent = $('#reorder-dialog-content');
 const menuRoot = $('#menu');
 const cart = new Map();
 const selectedOptions = new Map();
-const labels = {
-  en: {
-    all: 'All', search: 'Search the menu', clearSearch: 'Clear search', selectLanguage: 'Language', categories: 'Menu categories',
+const preloadingMenuImages = new Map();
+const copy = {
+    all: 'All', search: 'Search the menu', clearSearch: 'Clear search', categories: 'Menu categories',
     dietaryFilter: 'Dietary filter', allItems: 'All items', veg: 'Veg', nonVeg: 'Non-Veg',
     tagline: 'Fresh, fast & tasty',
+    switchToDark: 'Switch to dark mode', switchToLight: 'Switch to light mode',
     installPromptTitle: 'Install the Lassi Shop app',
     installPromptMessage: 'Add it to your home screen for quick access.',
     installApp: 'Install app', dismissInstallPrompt: 'Dismiss install suggestion',
     installConfirmTitle: 'Install app?',
     installConfirmMessage: 'Would you like to install the Lassi Shop app?',
-    installUnavailable: 'Installation is not available in this browser right now.',
+    installIosFallback: 'Automatic installation is not supported here. Open this page in Safari, tap Share, then choose Add to Home Screen.',
+    installAndroidFallback: 'Automatic installation is not available here. Open the browser menu (⋮) and choose Install app or Add to Home screen.',
+    installDesktopFallback: 'Automatic installation is not available here. Open the browser menu and choose Install app or Install page as app.',
+    installGenericFallback: 'Automatic installation is not available here. Look for Install app or Add to Home screen in your browser menu.',
     noResults: 'No menu items match the selected filters.', searchHint: 'Try a shorter search or check the spelling.', add: 'Add',
     profile: 'Profile', createLocalProfile: 'Create local profile', editLocalProfile: 'Edit local profile',
     saveProfile: 'Save profile', deleteProfile: 'Delete local profile',
@@ -52,101 +56,8 @@ const labels = {
     invalidDeliveryDetails: 'Enter a valid phone number and delivery address.',
     missingShopPhone: 'The shop WhatsApp number is missing or invalid in menu.json.',
     orderIntro: 'I’d like to order:', customerName: 'Name', phoneLabel: 'Phone', addressLabel: 'Address'
-  },
-  kn: {
-    all: 'ಎಲ್ಲಾ', search: 'ಮೆನು ಹುಡುಕಿ', clearSearch: 'ಹುಡುಕಾಟ ತೆರವುಗೊಳಿಸಿ', selectLanguage: 'ಭಾಷೆ', categories: 'ಮೆನು ವಿಭಾಗಗಳು',
-    dietaryFilter: 'ಆಹಾರ ಫಿಲ್ಟರ್', allItems: 'ಎಲ್ಲಾ ಐಟಂಗಳು', veg: 'ಸಸ್ಯಾಹಾರಿ', nonVeg: 'ಮಾಂಸಾಹಾರಿ',
-    tagline: 'ತಾಜಾ, ತ್ವರಿತ ಮತ್ತು ರುಚಿಕರ',
-    installPromptTitle: 'ಲಸ್ಸಿ ಶಾಪ್ ಆಪ್ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ',
-    installPromptMessage: 'ತ್ವರಿತವಾಗಿ ತೆರೆಯಲು ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ಗೆ ಸೇರಿಸಿ.',
-    installApp: 'ಆಪ್ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ', dismissInstallPrompt: 'ಇನ್‌ಸ್ಟಾಲ್ ಸೂಚನೆಯನ್ನು ಮುಚ್ಚಿ',
-    installConfirmTitle: 'ಆಪ್ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಬೇಕೆ?',
-    installConfirmMessage: 'ಲಸ್ಸಿ ಶಾಪ್ ಆಪ್ ಅನ್ನು ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಲು ಬಯಸುವಿರಾ?',
-    installUnavailable: 'ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಸಧ್ಯಕ್ಕೆ ಇನ್‌ಸ್ಟಾಲ್ ಲಭ್ಯವಿಲ್ಲ.',
-    noResults: 'ಆಯ್ಕೆ ಮಾಡಿದ ಫಿಲ್ಟರ್‌ಗಳಿಗೆ ಹೊಂದುವ ತಿನಿಸುಗಳು ಸಿಗಲಿಲ್ಲ.',
-    searchHint: 'ಕಡಿಮೆ ಅಕ್ಷರಗಳನ್ನು ಬಳಸಿ ಅಥವಾ ಕಾಗುಣಿತ ಪರಿಶೀಲಿಸಿ.', add: 'ಸೇರಿಸಿ',
-    profile: 'ಪ್ರೊಫೈಲ್', createLocalProfile: 'ಸ್ಥಳೀಯ ಪ್ರೊಫೈಲ್ ರಚಿಸಿ', editLocalProfile: 'ಸ್ಥಳೀಯ ಪ್ರೊಫೈಲ್ ತಿದ್ದು',
-    saveProfile: 'ಪ್ರೊಫೈಲ್ ಉಳಿಸಿ', deleteProfile: 'ಸ್ಥಳೀಯ ಪ್ರೊಫೈಲ್ ಅಳಿಸಿ',
-    confirmDeleteProfile: 'ಈ ಸಾಧನದಿಂದ ಪ್ರೊಫೈಲ್ ಮತ್ತು ಉಳಿಸಿದ ಆರ್ಡರ್ ಇತಿಹಾಸ ಅಳಿಸಬೇಕೆ? ಇದನ್ನು ಹಿಂತಿರುಗಿಸಲಾಗುವುದಿಲ್ಲ.',
-    profileSaved: 'ಪ್ರೊಫೈಲ್ ಈ ಸಾಧನದಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ.', profileNameRequired: 'ನಿಮ್ಮ ಹೆಸರನ್ನು ನಮೂದಿಸಿ.',
-    profilePhoneInvalid: 'ಸರಿಯಾದ ಫೋನ್ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ.',
-    localDataUnavailable: 'ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಸ್ಥಳೀಯ ಪ್ರೊಫೈಲ್ ಸಂಗ್ರಹಣೆ ಲಭ್ಯವಿಲ್ಲ.',
-    recentOrders: 'ಇತ್ತೀಚಿನ ಆರ್ಡರ್‌ಗಳು',
-    noRecentOrders: 'ಈ ಸಾಧನದಲ್ಲಿ ಇನ್ನೂ ಆರ್ಡರ್‌ಗಳು ಉಳಿಸಿಲ್ಲ. ಇಲ್ಲಿ ಮಾಡುವ ಆರ್ಡರ್‌ಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.',
-    clearOrderHistory: 'ಆರ್ಡರ್ ಇತಿಹಾಸ ತೆರವುಗೊಳಿಸಿ',
-    confirmClearOrderHistory: 'ಈ ಸಾಧನದಲ್ಲಿ ಉಳಿಸಿದ ಎಲ್ಲಾ ಇತ್ತೀಚಿನ ಆರ್ಡರ್‌ಗಳನ್ನು ತೆರವುಗೊಳಿಸಬೇಕೆ?',
-    orderHistoryCleared: 'ಆರ್ಡರ್ ಇತಿಹಾಸ ತೆರವುಗೊಳಿಸಲಾಗಿದೆ.',
-    reorder: 'ಮತ್ತೆ ಆರ್ಡರ್ ಮಾಡಿ', reorderHelp: 'ಉಳಿಸಿದ ಆರ್ಡರ್‌ನ ಈಗ ಲಭ್ಯವಿರುವ ಐಟಂಗಳನ್ನು ಕಾರ್ಟ್‌ಗೆ ಸೇರಿಸಿ.',
-    viewOrder: 'ಆರ್ಡರ್ ನೋಡಿ', orderPreview: 'ಆರ್ಡರ್ ಪೂರ್ವವೀಕ್ಷಣೆ', backToOrders: 'ಆರ್ಡರ್‌ಗಳಿಗೆ ಹಿಂತಿರುಗಿ',
-    itemUnavailable: 'ಈಗ ಲಭ್ಯವಿಲ್ಲ', priceUnavailable: 'ಬೆಲೆ ಲಭ್ಯವಿಲ್ಲ',
-    reorderReplaceCart: 'ಈ ಆರ್ಡರ್‌ನಿಂದ ನಿಮ್ಮ ಪ್ರಸ್ತುತ ಕಾರ್ಟ್ ಬದಲಾಯಿಸಬೇಕೆ?',
-    reorderSkipped: 'ಕೆಲವು ಐಟಂಗಳು ಅಥವಾ ಆಯ್ಕೆಗಳು ಲಭ್ಯವಿಲ್ಲ; ಅವುಗಳನ್ನು ಬಿಟ್ಟಿದ್ದೇವೆ.',
-    reorderNoneAvailable: 'ಉಳಿಸಿದ ಯಾವುದೇ ಐಟಂಗಳು ಈಗ ಲಭ್ಯವಿಲ್ಲ.',
-    orderHistorySaveFailed: 'ಮತ್ತೆ ಆರ್ಡರ್ ಮಾಡಲು ಈ ಆರ್ಡರ್ ಉಳಿಸಲಾಗಲಿಲ್ಲ. ಆದರೂ WhatsApp ತೆರೆಯುತ್ತದೆ.',
-    chooseOption: 'ಆಯ್ಕೆಯನ್ನು ಆರಿಸಿ', chooseShort: 'ಆಯ್ಕೆ', item: 'ಐಟಂ', items: 'ಐಟಂಗಳು',
-    ready: 'ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಆರ್ಡರ್ ಮಾಡಲು ಸಿದ್ಧ', placeOrder: 'ಆರ್ಡರ್ ಮಾಡಿ',
-    viewCart: 'ಕಾರ್ಟ್ ನೋಡಿ', yourCart: 'ನಿಮ್ಮ ಕಾರ್ಟ್', cartEmpty: 'ನಿಮ್ಮ ಕಾರ್ಟ್ ಖಾಲಿಯಿದೆ.',
-    cartHelp: 'ಆರ್ಡರ್ ಮಾಡುವ ಮೊದಲು ಐಟಂಗಳು ಮತ್ತು ಪ್ರಮಾಣವನ್ನು ಪರಿಶೀಲಿಸಿ.',
-    subtotal: 'ಉಪಮೊತ್ತ', remove: 'ತೆಗೆದುಹಾಕಿ', continueShopping: 'ಮೆನುಗೆ ಹಿಂತಿರುಗಿ',
-    orderTitle: 'ನಿಮ್ಮ ವಿವರಗಳು', orderHelp: 'ಆರ್ಡರ್ ಕಳುಹಿಸಲು ವಾಟ್ಸಾಪ್ ತೆರೆಯುತ್ತದೆ.',
-    orderType: 'ಆರ್ಡರ್ ವಿಧ', delivery: 'ಡೆಲಿವರಿ', takeaway: 'ಟೇಕ್‌ಅವೇ',
-    name: 'ಹೆಸರು', nameOptional: 'ಹೆಸರು (ಐಚ್ಛಿಕ)', yourName: 'ನಿಮ್ಮ ಹೆಸರು', phone: 'ಫೋನ್ ಸಂಖ್ಯೆ',
-    yourPhone: 'ನಿಮ್ಮ ಫೋನ್ ಸಂಖ್ಯೆ', address: 'ವಿತರಣೆಯ ವಿಳಾಸ',
-    addressPlaceholder: 'ಮನೆ ಸಂಖ್ಯೆ, ರಸ್ತೆ, ಪ್ರದೇಶ', cancel: 'ರದ್ದುಮಾಡಿ',
-    continueWhatsApp: 'ವಾಟ್ಸಾಪ್‌ಗೆ ಮುಂದುವರಿಯಿರಿ', invalidPhone: 'ಸರಿಯಾದ ಫೋನ್ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ.',
-    invalidDeliveryDetails: 'ಸರಿಯಾದ ಫೋನ್ ಸಂಖ್ಯೆ ಮತ್ತು ವಿತರಣೆಯ ವಿಳಾಸ ನಮೂದಿಸಿ.',
-    missingShopPhone: 'menu.json ನಲ್ಲಿ ಅಂಗಡಿಯ ವಾಟ್ಸಾಪ್ ಸಂಖ್ಯೆ ಇಲ್ಲ ಅಥವಾ ತಪ್ಪಾಗಿದೆ.',
-    orderIntro: 'ನನಗೆ ಈ ಆರ್ಡರ್ ಬೇಕು:', customerName: 'ಹೆಸರು', phoneLabel: 'ಫೋನ್', addressLabel: 'ವಿಳಾಸ'
-  },
-  ur: {
-    all: 'سب', search: 'مینو تلاش کریں', clearSearch: 'تلاش صاف کریں', selectLanguage: 'زبان', categories: 'مینو کی اقسام',
-    dietaryFilter: 'غذائی فلٹر', allItems: 'تمام آئٹمز', veg: 'ویج', nonVeg: 'نان ویج',
-    tagline: 'تازہ، جلدی اور مزیدار',
-    installPromptTitle: 'لسی شاپ ایپ انسٹال کریں',
-    installPromptMessage: 'جلدی کھولنے کے لیے اسے ہوم اسکرین پر شامل کریں۔',
-    installApp: 'ایپ انسٹال کریں', dismissInstallPrompt: 'انسٹال کی تجویز بند کریں',
-    installConfirmTitle: 'ایپ انسٹال کریں؟',
-    installConfirmMessage: 'کیا آپ لسی شاپ ایپ انسٹال کرنا چاہتے ہیں؟',
-    installUnavailable: 'اس براؤزر میں فی الحال انسٹال دستیاب نہیں۔',
-    noResults: 'منتخب فلٹرز کے مطابق کوئی آئٹم نہیں ملا۔',
-    searchHint: 'کم حروف سے تلاش کریں یا ہجے درست کریں۔', add: 'شامل کریں',
-    profile: 'پروفائل', createLocalProfile: 'مقامی پروفائل بنائیں', editLocalProfile: 'مقامی پروفائل میں ترمیم',
-    saveProfile: 'پروفائل محفوظ کریں', deleteProfile: 'مقامی پروفائل حذف کریں',
-    confirmDeleteProfile: 'کیا اس ڈیوائس سے پروفائل اور محفوظ آرڈرز حذف کریں؟ اسے واپس نہیں کیا جا سکتا۔',
-    profileSaved: 'پروفائل اسی ڈیوائس پر محفوظ ہوگیا۔', profileNameRequired: 'اپنا نام درج کریں۔',
-    profilePhoneInvalid: 'درست فون نمبر درج کریں۔',
-    localDataUnavailable: 'اس براؤزر میں مقامی پروفائل اسٹوریج دستیاب نہیں۔',
-    recentOrders: 'حالیہ آرڈرز',
-    noRecentOrders: 'اس ڈیوائس پر ابھی کوئی آرڈر محفوظ نہیں۔ یہاں کیے گئے آرڈر یہاں دکھائی دیں گے۔',
-    clearOrderHistory: 'آرڈر ہسٹری صاف کریں',
-    confirmClearOrderHistory: 'کیا اس ڈیوائس پر محفوظ تمام حالیہ آرڈرز صاف کریں؟',
-    orderHistoryCleared: 'آرڈر ہسٹری صاف کردی گئی۔',
-    reorder: 'دوبارہ آرڈر', reorderHelp: 'محفوظ آرڈر کے دستیاب آئٹمز اپنے کارٹ میں شامل کریں۔',
-    viewOrder: 'آرڈر دیکھیں', orderPreview: 'آرڈر کا پیش منظر', backToOrders: 'آرڈرز پر واپس',
-    itemUnavailable: 'اب دستیاب نہیں', priceUnavailable: 'قیمت دستیاب نہیں',
-    reorderReplaceCart: 'کیا موجودہ کارٹ کو اس محفوظ آرڈر سے بدلیں؟',
-    reorderSkipped: 'کچھ آئٹمز یا آپشنز دستیاب نہیں، انہیں چھوڑ دیا گیا۔',
-    reorderNoneAvailable: 'محفوظ کردہ کوئی آئٹم اب دستیاب نہیں۔',
-    orderHistorySaveFailed: 'یہ آرڈر دوبارہ آرڈر کے لیے محفوظ نہیں ہوسکا۔ WhatsApp پھر بھی کھلے گا۔',
-    chooseOption: 'آپشن چنیں', chooseShort: 'آپشن', item: 'آئٹم', items: 'آئٹمز',
-    ready: 'واٹس ایپ پر آرڈر بھیجنے کو تیار', placeOrder: 'آرڈر بھیجیں',
-    viewCart: 'کارٹ دیکھیں', yourCart: 'آپ کا کارٹ', cartEmpty: 'آپ کا کارٹ خالی ہے۔',
-    cartHelp: 'آرڈر دینے سے پہلے آئٹمز اور تعداد دیکھ لیں۔',
-    subtotal: 'کل رقم', remove: 'ہٹائیں', continueShopping: 'مینو پر واپس جائیں',
-    orderTitle: 'آپ کی تفصیل', orderHelp: 'آرڈر دکان کو بھیجنے کے لیے واٹس ایپ کھلے گا۔',
-    orderType: 'آرڈر کی قسم', delivery: 'ڈیلیوری', takeaway: 'ٹیک اوے',
-    name: 'نام', nameOptional: 'نام (ضروری نہیں)', yourName: 'اپنا نام', phone: 'فون نمبر',
-    yourPhone: 'اپنا فون نمبر', address: 'ڈیلیوری کا پتہ',
-    addressPlaceholder: 'مکان نمبر، گلی، علاقہ', cancel: 'منسوخ',
-    continueWhatsApp: 'واٹس ایپ پر آگے بڑھیں', invalidPhone: 'درست فون نمبر درج کریں۔',
-    invalidDeliveryDetails: 'صحیح فون نمبر اور ڈیلیوری کا پتہ درج کریں۔',
-    missingShopPhone: 'menu.json میں دکان کا واٹس ایپ نمبر موجود نہیں یا غلط ہے۔',
-    orderIntro: 'مجھے یہ آرڈر دینا ہے:', customerName: 'نام', phoneLabel: 'فون', addressLabel: 'پتہ'
-  }
 };
 let menuData;
-let translations = { kn: { categories: {}, items: {} }, ur: { categories: {}, items: {} } };
-let currentLanguage = 'en';
 let selectedCategory = 'all';
 let searchTerm = '';
 let selectedDietary = 'all';
@@ -160,8 +71,8 @@ const LOCAL_DATABASE_NAME = 'lassi-shop-local';
 const LOCAL_DATABASE_VERSION = 1;
 const MAX_RECENT_ORDERS = 10;
 
-function t(key) {
-  return labels[currentLanguage][key] || labels.en[key];
+function text(key) {
+  return copy[key];
 }
 
 function normalizeSearchText(value) {
@@ -217,64 +128,62 @@ function scoreSearchText(value, queryTokens) {
 }
 
 function scoreMenuItem(category, item, queryTokens) {
-  const localized = localizedItem(item);
-  const categoryName = localizedCategory(category);
   const fullText = [
-    category.name, categoryName, item.name, item.description,
-    localized.name, localized.description
+    category.name, item.name, item.description
   ].join(' ');
   const fullScore = scoreSearchText(fullText, queryTokens);
   if (fullScore < 0) return -1;
 
-  const titleScore = scoreSearchText(
-    `${category.name} ${categoryName} ${item.name} ${localized.name}`,
-    queryTokens
-  );
+  const titleScore = scoreSearchText(`${category.name} ${item.name}`, queryTokens);
   return fullScore + (titleScore >= 0 ? 120 : 0);
-}
-
-function localizedCategory(category) {
-  return translations[currentLanguage]?.categories?.[category.name] || category.name;
-}
-
-function localizedItem(item) {
-  const translation = translations[currentLanguage]?.items?.[item.id];
-  return {
-    name: translation?.name || item.name,
-    description: translation?.description || item.description || ''
-  };
-}
-
-function localizedOption(option) {
-  return translations[currentLanguage]?.items?.[option.id]?.variation || option.name;
 }
 
 function menuImagePath(item, option, line = {}) {
   return option?.image || line.optionImage || item?.image || line.itemImage || '';
 }
 
-function setLanguage(language) {
-  currentLanguage = labels[language] ? language : 'en';
-  document.documentElement.lang = currentLanguage === 'ur' ? 'ur-IN' : currentLanguage;
-  document.documentElement.dir = currentLanguage === 'ur' ? 'rtl' : 'ltr';
-  $('#search').placeholder = t('search');
-  $('#search').setAttribute('aria-label', t('search'));
-  $('#clear-search').setAttribute('aria-label', t('clearSearch'));
-  $('#dietary-filter').setAttribute('aria-label', t('dietaryFilter'));
-  $('#categories').setAttribute('aria-label', t('categories'));
-  $('#brand-home').setAttribute('aria-label', menuData.title);
-  $('#install-prompt-title').textContent = t('installPromptTitle');
-  $('#install-prompt-message').textContent = t('installPromptMessage');
-  $('#install-app').textContent = t('installApp');
-  $('#dismiss-install-prompt').setAttribute('aria-label', t('dismissInstallPrompt'));
-  $('#reorder-button').setAttribute('aria-label', t('reorder'));
-  $('#reorder-button').title = t('reorder');
-  $('#view-cart').textContent = t('viewCart');
-  $('#open-order').textContent = t('placeOrder');
-  renderProfileButton();
-  renderDietaryFilter();
-  renderCategories();
-  renderMenu();
+function imageSource(imagePath) {
+  return imagePath.startsWith('blob:') ? imagePath : new URL(imagePath, document.baseURI).href;
+}
+
+function preloadMenuImage(imagePath) {
+  if (!imagePath) return;
+  const source = imageSource(imagePath);
+  if (preloadingMenuImages.has(source)) return;
+
+  const image = new Image();
+  preloadingMenuImages.set(source, image);
+  image.decoding = 'async';
+  image.fetchPriority = 'low';
+  image.addEventListener('load', () => preloadingMenuImages.delete(source), { once: true });
+  image.addEventListener('error', () => preloadingMenuImages.delete(source), { once: true });
+  image.src = source;
+}
+
+function updateThemeButton() {
+  const themeButton = $('#theme-button');
+  if (!themeButton) return;
+  const isDark = document.documentElement.dataset.theme === 'dark';
+  const label = isDark ? text('switchToLight') : text('switchToDark');
+  themeButton.setAttribute('aria-label', label);
+  themeButton.title = label;
+  themeButton.setAttribute('aria-pressed', String(isDark));
+}
+
+function applyTheme(theme) {
+  const nextTheme = theme === 'dark' ? 'dark' : 'light';
+  document.documentElement.dataset.theme = nextTheme;
+  document.documentElement.style.colorScheme = nextTheme;
+  try {
+    localStorage.setItem('lassi-shop-theme', nextTheme);
+  } catch (error) {
+    console.warn('Theme preference could not be saved:', error);
+  }
+  document.querySelector('meta[name="theme-color"]')?.setAttribute(
+    'content',
+    nextTheme === 'dark' ? '#171214' : '#c82032'
+  );
+  updateThemeButton();
 }
 
 function isAppInstalled() {
@@ -284,22 +193,32 @@ function isAppInstalled() {
   );
 }
 
+function installFallbackInstructions() {
+  const userAgent = navigator.userAgent || '';
+  const isAppleTouchDevice = /iPhone|iPad|iPod/i.test(userAgent)
+    || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (isAppleTouchDevice) return text('installIosFallback');
+  if (/Android/i.test(userAgent)) return text('installAndroidFallback');
+  if (/Macintosh|Windows|Linux|X11/i.test(userAgent)) return text('installDesktopFallback');
+  return text('installGenericFallback');
+}
+
 function openInstallConfirmation() {
   showDialog(
     dialog,
     dialogContent,
-    t('installConfirmTitle'),
-    t('installConfirmMessage'),
+    text('installConfirmTitle'),
+    text('installConfirmMessage'),
     'dialog-title'
   );
   const status = element('p', 'dialog-status');
   status.setAttribute('role', 'alert');
   const actions = element('div', 'dialog-actions');
-  actions.append(button(t('cancel'), 'button button-outline', () => dialog.close()));
+  actions.append(button(text('cancel'), 'button button-outline', () => dialog.close()));
 
-  const install = button(t('installApp'), 'button button-primary', async () => {
+  const install = button(text('installApp'), 'button button-primary', async () => {
     if (!deferredInstallPrompt) {
-      status.textContent = t('installUnavailable');
+      status.textContent = installFallbackInstructions();
       install.disabled = false;
       return;
     }
@@ -319,7 +238,7 @@ function openInstallConfirmation() {
     } catch (error) {
       console.error('The app install prompt could not be shown:', error);
       deferredInstallPrompt = installEvent;
-      status.textContent = t('installUnavailable');
+      status.textContent = installFallbackInstructions();
     } finally {
       install.disabled = false;
     }
@@ -519,8 +438,8 @@ function renderProfileButton() {
   icon.toggleAttribute('hidden', hasName);
   initial.hidden = !hasName;
   initial.textContent = hasName ? Array.from(name)[0].toLocaleUpperCase() : '';
-  profileButton.setAttribute('aria-label', name ? `${t('profile')}: ${name}` : t('profile'));
-  profileButton.title = t('profile');
+  profileButton.setAttribute('aria-label', name ? `${text('profile')}: ${name}` : text('profile'));
+  profileButton.title = text('profile');
 }
 
 function currentMenuItem(itemId, includeHidden = false) {
@@ -559,10 +478,10 @@ function reorderSavedOrder(order, status) {
   }
 
   if (!availableLines.length) {
-    status.textContent = t('reorderNoneAvailable');
+    status.textContent = text('reorderNoneAvailable');
     return;
   }
-  if (cart.size && !window.confirm(t('reorderReplaceCart'))) return;
+  if (cart.size && !window.confirm(text('reorderReplaceCart'))) return;
 
   cart.clear();
   for (const line of availableLines) {
@@ -572,7 +491,7 @@ function reorderSavedOrder(order, status) {
   reorderDialog.close();
   renderMenu();
   openCartDialog();
-  if (skipped) dialogContent.append(element('p', 'dialog-status', t('reorderSkipped')));
+  if (skipped) dialogContent.append(element('p', 'dialog-status', text('reorderSkipped')));
 }
 
 async function renderRecentOrders(container, status, clearButton) {
@@ -582,11 +501,11 @@ async function renderRecentOrders(container, status, clearButton) {
   try {
     const orders = await readRecentOrders();
     if (!orders.length) {
-      container.append(element('p', 'empty-state', t('noRecentOrders')));
+      container.append(element('p', 'empty-state', text('noRecentOrders')));
       return;
     }
     clearButton.hidden = false;
-    const locale = currentLanguage === 'kn' ? 'kn-IN' : currentLanguage === 'ur' ? 'ur-IN' : 'en-IN';
+    const locale = 'en-IN';
     for (const order of orders) {
       const card = element('article', 'saved-order');
       const details = element('div', 'saved-order-details');
@@ -598,15 +517,15 @@ async function renderRecentOrders(container, status, clearButton) {
         (total, line) => total + (Number.isSafeInteger(line?.quantity) && line.quantity > 0 ? line.quantity : 0),
         0
       );
-      details.append(element('span', 'saved-order-count', `${quantity} ${quantity === 1 ? t('item') : t('items')}`));
+      details.append(element('span', 'saved-order-count', `${quantity} ${quantity === 1 ? text('item') : text('items')}`));
       const itemList = element('ul', 'saved-order-items');
       for (const line of lines) {
         if (!line || typeof line.itemId !== 'string' || !Number.isSafeInteger(line.quantity) || line.quantity < 1) continue;
         const item = currentMenuItem(line.itemId, true);
         const option = item?.options?.find(candidate => candidate.id === line.optionId);
-        const itemName = item ? localizedItem(item).name : line.itemName || line.itemId;
+        const itemName = item ? item.name : line.itemName || line.itemId;
         const optionName = option
-          ? localizedOption(option)
+          ? option.name
           : line.optionName || (line.optionId ? line.optionId : '');
         itemList.append(element(
           'li',
@@ -617,26 +536,26 @@ async function renderRecentOrders(container, status, clearButton) {
       details.append(itemList);
       card.setAttribute('role', 'button');
       card.tabIndex = 0;
-      card.setAttribute('aria-label', `${t('viewOrder')}: ${date}`);
+      card.setAttribute('aria-label', `${text('viewOrder')}: ${date}`);
       card.addEventListener('click', () => openOrderPreview(order));
       card.addEventListener('keydown', event => {
         if (event.key !== 'Enter' && event.key !== ' ') return;
         event.preventDefault();
         openOrderPreview(order);
       });
-      card.append(details, element('span', 'saved-order-open', t('viewOrder')));
+      card.append(details, element('span', 'saved-order-open', text('viewOrder')));
       container.append(card);
     }
   } catch (error) {
     console.error('Recent orders could not be loaded:', error);
-    status.textContent = t('localDataUnavailable');
+    status.textContent = text('localDataUnavailable');
   }
 }
 
 function openOrderPreview(order) {
-  showDialog(reorderDialog, reorderDialogContent, t('orderPreview'), '', 'reorder-dialog-title');
-  const back = button(t('backToOrders'), 'button button-outline order-preview-back', openReorderDialog);
-  const locale = currentLanguage === 'kn' ? 'kn-IN' : currentLanguage === 'ur' ? 'ur-IN' : 'en-IN';
+  showDialog(reorderDialog, reorderDialogContent, text('orderPreview'), '', 'reorder-dialog-title');
+  const back = button(text('backToOrders'), 'button button-outline order-preview-back', openReorderDialog);
+  const locale = 'en-IN';
   const orderDate = new Date(order.createdAt);
   const lines = Array.isArray(order.lines) ? order.lines : [];
   const itemList = element('ul', 'order-preview-list');
@@ -648,9 +567,9 @@ function openOrderPreview(order) {
     const item = currentMenuItem(line.itemId, true);
     const option = item?.options?.find(candidate => candidate.id === line.optionId);
     const resolved = resolveCurrentOrderLine(line);
-    const itemName = item ? localizedItem(item).name : line.itemName || line.itemId;
+    const itemName = item ? item.name : line.itemName || line.itemId;
     const optionName = option
-      ? localizedOption(option)
+      ? option.name
       : line.optionName || (line.optionId ? line.optionId : '');
     const label = `${itemName}${optionName ? ` · ${optionName}` : ''}`;
     const photo = element('div', 'order-preview-photo');
@@ -665,15 +584,15 @@ function openOrderPreview(order) {
       image.loading = 'lazy';
       image.addEventListener('load', () => { fallback.hidden = true; });
       image.addEventListener('error', () => { image.hidden = true; });
-      image.src = imagePath.startsWith('blob:') ? imagePath : new URL(imagePath, document.baseURI).href;
+      image.src = imageSource(imagePath);
       photo.append(image);
     }
 
     const details = element('div', 'order-preview-item-details');
     details.append(element('strong', 'order-preview-item-name', itemName));
     if (optionName) details.append(element('span', 'order-preview-option', optionName));
-    details.append(element('span', 'order-preview-quantity', `${line.quantity} ${line.quantity === 1 ? t('item') : t('items')}`));
-    if (!resolved) details.append(element('span', 'order-preview-unavailable', t('itemUnavailable')));
+    details.append(element('span', 'order-preview-quantity', `${line.quantity} ${line.quantity === 1 ? text('item') : text('items')}`));
+    if (!resolved) details.append(element('span', 'order-preview-unavailable', text('itemUnavailable')));
 
     const rawPrice = option?.price ?? item?.price;
     const unitPrice = rawPrice === '' || rawPrice == null ? NaN : Number(rawPrice);
@@ -685,19 +604,19 @@ function openOrderPreview(order) {
     }
     const price = hasPrice
       ? `₹${unitPrice} × ${line.quantity} = ₹${lineTotal}`
-      : t('priceUnavailable');
+      : text('priceUnavailable');
     const row = element('li', `order-preview-item${resolved ? '' : ' is-unavailable'}`);
     row.append(photo, details, element('span', 'order-preview-line-price', price));
     itemList.append(row);
   }
 
   if (!itemList.childElementCount) {
-    itemList.append(element('li', 'empty-state', t('reorderNoneAvailable')));
+    itemList.append(element('li', 'empty-state', text('reorderNoneAvailable')));
   }
   const status = element('p', 'dialog-status');
   status.setAttribute('role', 'alert');
   const actions = element('div', 'order-preview-actions');
-  actions.append(button(t('reorder'), 'button button-primary', () => reorderSavedOrder(order, status)));
+  actions.append(button(text('reorder'), 'button button-primary', () => reorderSavedOrder(order, status)));
   reorderDialogContent.append(back);
   if (Number.isFinite(orderDate.getTime())) {
     reorderDialogContent.append(element(
@@ -707,28 +626,28 @@ function openOrderPreview(order) {
     ));
   }
   reorderDialogContent.append(itemList);
-  if (pricedLineCount) reorderDialogContent.append(element('p', 'order-preview-total', `${t('subtotal')}: ₹${subtotal}`));
+  if (pricedLineCount) reorderDialogContent.append(element('p', 'order-preview-total', `${text('subtotal')}: ₹${subtotal}`));
   reorderDialogContent.append(status, actions);
 }
 
 async function openReorderDialog() {
-  showDialog(reorderDialog, reorderDialogContent, t('reorder'), t('reorderHelp'), 'reorder-dialog-title');
+  showDialog(reorderDialog, reorderDialogContent, text('reorder'), text('reorderHelp'), 'reorder-dialog-title');
   const status = element('p', 'dialog-status');
   status.setAttribute('role', 'alert');
   const orderHistory = element('section', 'order-history');
   const historyHeading = element('div', 'order-history-heading');
-  historyHeading.append(element('h3', 'order-history-title', t('recentOrders')));
+  historyHeading.append(element('h3', 'order-history-title', text('recentOrders')));
   const orderList = element('div', 'order-history-list');
-  const clearOrders = button(t('clearOrderHistory'), 'button button-outline clear-history-button', async () => {
-    if (!window.confirm(t('confirmClearOrderHistory'))) return;
+  const clearOrders = button(text('clearOrderHistory'), 'button button-outline clear-history-button', async () => {
+    if (!window.confirm(text('confirmClearOrderHistory'))) return;
     clearOrders.disabled = true;
     try {
       await clearRecentOrders();
       await renderRecentOrders(orderList, status, clearOrders);
-      status.textContent = t('orderHistoryCleared');
+      status.textContent = text('orderHistoryCleared');
     } catch (error) {
       console.error('Recent orders could not be cleared:', error);
-      status.textContent = t('localDataUnavailable');
+      status.textContent = text('localDataUnavailable');
     } finally {
       clearOrders.disabled = false;
     }
@@ -739,7 +658,7 @@ async function openReorderDialog() {
   reorderDialogContent.append(orderHistory, status);
   if (!reorderDialog.open) reorderDialog.showModal();
   if (localDatabaseUnavailable) {
-    orderList.append(element('p', 'empty-state', t('localDataUnavailable')));
+    orderList.append(element('p', 'empty-state', text('localDataUnavailable')));
   } else {
     await renderRecentOrders(orderList, status, clearOrders);
   }
@@ -749,33 +668,33 @@ async function openProfileDialog() {
   showDialog(
     profileDialog,
     profileDialogContent,
-    localProfile ? t('editLocalProfile') : t('createLocalProfile'),
+    localProfile ? text('editLocalProfile') : text('createLocalProfile'),
     '',
     'profile-dialog-title'
   );
   const form = document.createElement('form');
   form.className = 'order-form';
-  const name = field(t('name'), localProfile?.name || '', () => {}, 'text', t('yourName'));
+  const name = field(text('name'), localProfile?.name || '', () => {}, 'text', text('yourName'));
   name.input.required = true;
   name.input.autocomplete = 'name';
-  const phone = field(t('phone'), localProfile?.phone || '', () => {}, 'tel', t('yourPhone'));
+  const phone = field(text('phone'), localProfile?.phone || '', () => {}, 'tel', text('yourPhone'));
   phone.input.required = true;
   phone.input.inputMode = 'tel';
   phone.input.autocomplete = 'tel';
-  const address = element('label', 'field', t('address'));
+  const address = element('label', 'field', text('address'));
   const addressInput = document.createElement('textarea');
   addressInput.value = localProfile?.address || '';
-  addressInput.placeholder = t('addressPlaceholder');
+  addressInput.placeholder = text('addressPlaceholder');
   addressInput.autocomplete = 'street-address';
   address.append(addressInput);
 
   const status = element('p', 'dialog-status');
   status.setAttribute('role', 'alert');
-  if (localDatabaseUnavailable) status.textContent = t('localDataUnavailable');
+  if (localDatabaseUnavailable) status.textContent = text('localDataUnavailable');
   const actions = element('div', 'dialog-actions');
   if (localProfile) {
-    actions.append(button(t('deleteProfile'), 'button button-outline', async () => {
-      if (!window.confirm(t('confirmDeleteProfile'))) return;
+    actions.append(button(text('deleteProfile'), 'button button-outline', async () => {
+      if (!window.confirm(text('confirmDeleteProfile'))) return;
       try {
         await deleteLocalProfileAndOrders();
         localProfile = null;
@@ -784,11 +703,11 @@ async function openProfileDialog() {
         await openProfileDialog();
       } catch (error) {
         console.error('Local profile could not be deleted:', error);
-        status.textContent = t('localDataUnavailable');
+        status.textContent = text('localDataUnavailable');
       }
     }));
   }
-  const save = element('button', 'button button-primary', t('saveProfile'));
+  const save = element('button', 'button button-primary', text('saveProfile'));
   save.type = 'submit';
   actions.append(save);
   form.append(name.label, phone.label, address, status, actions);
@@ -796,11 +715,11 @@ async function openProfileDialog() {
     event.preventDefault();
     const phoneDigits = phone.input.value.replace(/\D/g, '');
     if (!name.input.value.trim()) {
-      status.textContent = t('profileNameRequired');
+      status.textContent = text('profileNameRequired');
       return;
     }
     if (phoneDigits.length < 10) {
-      status.textContent = t('profilePhoneInvalid');
+      status.textContent = text('profilePhoneInvalid');
       return;
     }
     save.disabled = true;
@@ -814,11 +733,11 @@ async function openProfileDialog() {
       localProfile = savedProfile;
       localDatabaseUnavailable = false;
       renderProfileButton();
-      $('#profile-dialog-title').textContent = t('editLocalProfile');
-      status.textContent = t('profileSaved');
+      $('#profile-dialog-title').textContent = text('editLocalProfile');
+      status.textContent = text('profileSaved');
     } catch (error) {
       console.error('Local profile could not be saved:', error);
-      status.textContent = t('localDataUnavailable');
+      status.textContent = text('localDataUnavailable');
     } finally {
       save.disabled = false;
     }
@@ -852,7 +771,7 @@ function renderCategories() {
   const root = $('#categories');
   root.replaceChildren();
   const choices = [
-    { id: 'all', name: t('all'), emoji: '🍽️' },
+    { id: 'all', name: text('all'), emoji: '🍽️' },
     ...menuData.categories.filter(category => category.visible !== false)
   ];
 
@@ -866,7 +785,7 @@ function renderCategories() {
     choice.setAttribute('aria-current', String(selectedCategory === category.id));
     const icon = element('span', 'category-emoji', category.emoji || category.name.slice(0, 1));
     icon.setAttribute('aria-hidden', 'true');
-    choice.append(icon, element('span', '', category.id === 'all' ? category.name : localizedCategory(category)));
+    choice.append(icon, element('span', '', category.name));
     root.append(choice);
   }
   requestAnimationFrame(updateCategoryRailHint);
@@ -875,10 +794,10 @@ function renderCategories() {
 function renderMenu() {
   menuRoot.replaceChildren();
   $('#shop-title').textContent = menuData.title;
-  $('#shop-tagline').textContent = currentLanguage === 'en' ? (menuData.tagline || t('tagline')) : t('tagline');
+  $('#shop-tagline').textContent = menuData.tagline || text('tagline');
   document.title = `${menuData.title} — Menu`;
 
-  const tagline = currentLanguage === 'en' ? (menuData.tagline || t('tagline')) : t('tagline');
+  const tagline = menuData.tagline || text('tagline');
   if (tagline) menuRoot.append(element('p', 'tagline', tagline));
   const query = normalizeSearchText(searchTerm);
   const queryTokens = query.split(/\s+/).filter(Boolean);
@@ -906,26 +825,32 @@ function renderMenu() {
     categoryResults.sort((left, right) => right.items[0].score - left.items[0].score);
   }
 
+  let eagerImageCount = 0;
   for (const { category, items } of categoryResults) {
-    menuRoot.append(element('h2', 'category-title', localizedCategory(category)));
+    menuRoot.append(element('h2', 'category-title', category.name));
     const grid = element('div', 'product-grid');
-    for (const { item } of items) grid.append(renderProduct(category, item));
+    for (const { item } of items) {
+      const selectedOption = item.options?.find(option => option.id === selectedOptions.get(item.id));
+      const imagePriority = menuImagePath(item, selectedOption) ? eagerImageCount++ : Number.POSITIVE_INFINITY;
+      grid.append(renderProduct(category, item, imagePriority));
+    }
     menuRoot.append(grid);
     matches += items.length;
   }
 
   if (!matches) {
-    const emptyState = element('p', 'empty-state', t('noResults'));
-    if (queryTokens.length) emptyState.append(element('small', 'empty-state-hint', t('searchHint')));
+    const emptyState = element('p', 'empty-state', text('noResults'));
+    if (queryTokens.length) emptyState.append(element('small', 'empty-state-hint', text('searchHint')));
     menuRoot.append(emptyState);
   }
   renderCart();
 }
 
-function renderProduct(category, item) {
+function renderProduct(category, item, imagePriority) {
   const card = element('article', 'product-card');
   card.dataset.itemId = item.id;
-  const localized = localizedItem(item);
+  const name = item.name;
+  const description = item.description || '';
   const selectedOption = item.options?.find(entry => entry.id === selectedOptions.get(item.id));
   const photo = element('div', 'product-photo');
   const fallback = element('span', 'fallback-emoji', category.emoji || '🍽️');
@@ -935,34 +860,42 @@ function renderProduct(category, item) {
   const imagePath = menuImagePath(item, selectedOption);
   if (imagePath) {
     const image = document.createElement('img');
-    image.alt = selectedOption ? `${localized.name} - ${localizedOption(selectedOption)}` : localized.name;
-    image.loading = 'lazy';
+    image.alt = selectedOption ? `${name} - ${selectedOption.name}` : name;
+    image.loading = imagePriority < 4 ? 'eager' : 'lazy';
+    image.fetchPriority = imagePriority < 2 ? 'high' : 'auto';
+    image.decoding = 'async';
     image.style.visibility = 'hidden';
+    image.classList.add('is-entering');
+    const source = imageSource(imagePath);
+    photo.dataset.imageSource = source;
     image.addEventListener('load', () => {
+      if (photo.dataset.imageSource !== source) return;
       image.style.visibility = 'visible';
       fallback.hidden = true;
+      requestAnimationFrame(() => image.classList.remove('is-entering'));
     });
     image.addEventListener('error', () => {
+      if (photo.dataset.imageSource !== source) return;
       image.hidden = true;
       fallback.hidden = false;
     });
-    image.src = imagePath.startsWith('blob:') ? imagePath : new URL(imagePath, document.baseURI).href;
+    image.src = source;
     photo.append(image);
   }
 
   if (item.size) photo.append(element('span', 'size-label', item.size));
   card.append(photo);
   const productName = element('div', 'product-name');
-  productName.append(element('span', 'product-name-text', localized.name));
+  productName.append(element('span', 'product-name-text', name));
   if (item.dietary === 'veg' || item.dietary === 'non-veg') {
     const markerClass = item.dietary === 'veg' ? 'dietary-marker--veg' : 'dietary-marker--non-veg';
     const marker = element('span', `dietary-marker ${markerClass}`);
     marker.setAttribute('role', 'img');
-    marker.setAttribute('aria-label', item.dietary === 'veg' ? t('veg') : t('nonVeg'));
+    marker.setAttribute('aria-label', item.dietary === 'veg' ? text('veg') : text('nonVeg'));
     productName.append(marker);
   }
   card.append(productName);
-  if (localized.description) card.append(element('div', 'product-description', localized.description));
+  if (description) card.append(element('div', 'product-description', description));
   if (item.options?.length) {
     card.append(renderOptionPicker(item));
     card.append(element('div', 'variation-price', selectedOption ? `₹${selectedOption.price}` : ''));
@@ -980,14 +913,15 @@ function renderOptionPicker(item) {
   return renderCustomDropdown({
     id: `variation-${item.id}`,
     className: 'variation-picker',
-    label: localizedItem(item).name,
-    placeholder: t('chooseShort'),
+    label: item.name,
+    placeholder: text('chooseShort'),
     selectedId: selectedOptions.get(item.id),
     options: item.options.map(option => ({
       id: option.id,
-      label: localizedOption(option),
+      label: option.name,
       detail: `₹${option.price}`,
-      display: `${localizedOption(option)} · ₹${option.price}`
+      display: `${option.name} · ₹${option.price}`,
+      image: menuImagePath(item, option)
     })),
     onSelect: optionId => {
       selectedOptions.set(item.id, optionId);
@@ -1011,34 +945,62 @@ function updateVariationProduct(item) {
 
 function updateProductPhoto(photo, item, selectedOption) {
   const imagePath = selectedOption?.image || item.image || '';
-  const currentImage = photo.querySelector('img');
   const fallback = photo.querySelector('.fallback-emoji');
   if (!imagePath) {
-    currentImage?.remove();
+    delete photo.dataset.imageSource;
+    photo.querySelectorAll('img').forEach(image => image.remove());
     fallback.hidden = false;
     return;
   }
 
-  const source = imagePath.startsWith('blob:') ? imagePath : new URL(imagePath, document.baseURI).href;
+  const source = imageSource(imagePath);
+  photo.dataset.imageSource = source;
   const alt = selectedOption
-    ? `${localizedItem(item).name} - ${localizedOption(selectedOption)}`
-    : localizedItem(item).name;
-  if (currentImage?.src === source) {
-    currentImage.alt = alt;
+    ? `${item.name} - ${selectedOption.name}`
+    : item.name;
+  const existingImage = [...photo.querySelectorAll('img')].find(image => image.src === source);
+  if (existingImage) {
+    photo.querySelectorAll('img').forEach(image => {
+      if (image !== existingImage) image.remove();
+    });
+    existingImage.alt = alt;
+    existingImage.hidden = false;
+    existingImage.style.visibility = 'visible';
+    existingImage.classList.remove('is-entering', 'is-leaving');
+    fallback.hidden = true;
     return;
   }
 
   const image = document.createElement('img');
   image.alt = alt;
+  image.loading = 'eager';
+  image.fetchPriority = 'high';
+  image.decoding = 'async';
+  image.classList.add('is-entering');
   image.addEventListener('load', () => {
-    if (selectedOptions.get(item.id) !== selectedOption?.id) return;
-    photo.querySelector('img')?.remove();
+    if (photo.dataset.imageSource !== source || selectedOptions.get(item.id) !== selectedOption?.id) return;
+    const previousImages = [...photo.querySelectorAll('img')];
     image.style.visibility = 'visible';
+    const sizeLabel = photo.querySelector('.size-label');
+    if (sizeLabel) photo.insertBefore(image, sizeLabel);
+    else photo.append(image);
     fallback.hidden = true;
-    photo.append(image);
+    requestAnimationFrame(() => {
+      image.classList.remove('is-entering');
+      for (const previousImage of previousImages) {
+        previousImage.classList.add('is-leaving');
+        const removePreviousImage = () => previousImage.remove();
+        previousImage.addEventListener('transitionend', event => {
+          if (event.propertyName === 'opacity') removePreviousImage();
+        }, { once: true });
+        window.setTimeout(removePreviousImage, 240);
+      }
+    });
   });
   image.addEventListener('error', () => {
-    if (!photo.querySelector('img')) fallback.hidden = false;
+    if (photo.dataset.imageSource !== source || selectedOptions.get(item.id) !== selectedOption?.id) return;
+    photo.querySelectorAll('img').forEach(existing => existing.remove());
+    fallback.hidden = false;
   });
   image.src = source;
 }
@@ -1124,6 +1086,7 @@ function renderCustomDropdown({ id, className, label, placeholder, selectedId, o
     for (const openPickerNode of document.querySelectorAll('.custom-dropdown.is-open')) {
       if (openPickerNode !== picker) closeCustomDropdown(openPickerNode);
     }
+    for (const option of options) preloadMenuImage(option.image);
     picker.classList.add('is-open');
     listbox.hidden = false;
     trigger.setAttribute('aria-expanded', 'true');
@@ -1180,13 +1143,13 @@ function renderDietaryFilter() {
   root.replaceChildren(renderCustomDropdown({
     id: 'dietary-filter',
     className: 'dietary-picker',
-    label: t('dietaryFilter'),
-    placeholder: t('allItems'),
+    label: text('dietaryFilter'),
+    placeholder: text('allItems'),
     selectedId: selectedDietary,
     options: [
-      { id: 'all', label: t('allItems'), display: t('allItems') },
-      { id: 'veg', label: t('veg'), display: t('veg'), indicator: 'dietary-marker--veg' },
-      { id: 'non-veg', label: t('nonVeg'), display: t('nonVeg'), indicator: 'dietary-marker--non-veg' }
+      { id: 'all', label: text('allItems'), display: text('allItems') },
+      { id: 'veg', label: text('veg'), display: text('veg'), indicator: 'dietary-marker--veg' },
+      { id: 'non-veg', label: text('nonVeg'), display: text('nonVeg'), indicator: 'dietary-marker--non-veg' }
     ],
     onSelect: dietary => {
       selectedDietary = dietary;
@@ -1204,7 +1167,7 @@ function renderQuantity(item, option) {
   const key = cartKey(item.id, option?.id);
   const quantity = cart.get(key)?.quantity || 0;
   if (!quantity) {
-    const add = button(t('add'), 'add-button', () => {
+    const add = button(text('add'), 'add-button', () => {
       if (item.options?.length && !option) return;
       cart.set(key, { itemId: item.id, optionId: option?.id || '', quantity: 1 });
       renderMenu();
@@ -1263,12 +1226,12 @@ function renderCart() {
     requestAnimationFrame(() => { rail.scrollTop = rail.scrollHeight; });
   }
   if (!hasItems) return;
-  summary.append(element('strong', '', `${count} ${count === 1 ? t('item') : t('items')} · ₹${total}`));
-  summary.append(element('small', '', t('ready')));
+  summary.append(element('strong', '', `${count} ${count === 1 ? text('item') : text('items')} · ₹${total}`));
+  summary.append(element('small', '', text('ready')));
 }
 
 function openCartDialog() {
-  showDialog(dialog, dialogContent, t('yourCart'), t('cartHelp'), 'dialog-title');
+  showDialog(dialog, dialogContent, text('yourCart'), text('cartHelp'), 'dialog-title');
   const rows = element('div', 'cart-items');
   let total = 0;
   let count = 0;
@@ -1278,11 +1241,10 @@ function openCartDialog() {
     if (!item) continue;
     const option = item.options?.find(candidate => candidate.id === entry.optionId);
     const price = Number(option?.price ?? item.price) || 0;
-    const localized = localizedItem(item);
     const row = element('section', 'cart-line');
     const details = element('div', 'cart-line-details');
-    details.append(element('strong', 'cart-line-name', localized.name));
-    if (option) details.append(element('span', 'cart-line-option', localizedOption(option)));
+    details.append(element('strong', 'cart-line-name', item.name));
+    if (option) details.append(element('span', 'cart-line-option', option.name));
     details.append(element('span', 'cart-line-price', `₹${price} × ${entry.quantity} = ₹${price * entry.quantity}`));
 
     const controls = element('div', 'cart-line-controls');
@@ -1292,7 +1254,7 @@ function openCartDialog() {
       element('span', 'quantity-value', String(entry.quantity)),
       button('+', 'quantity-button', () => updateCartLine(key, 1))
     );
-    controls.append(quantity, button(t('remove'), 'button button-outline cart-remove', () => {
+    controls.append(quantity, button(text('remove'), 'button button-outline cart-remove', () => {
       cart.delete(key);
       renderMenu();
       openCartDialog();
@@ -1303,13 +1265,13 @@ function openCartDialog() {
     total += price * entry.quantity;
   }
 
-  if (!count) rows.append(element('p', 'empty-state', t('cartEmpty')));
+  if (!count) rows.append(element('p', 'empty-state', text('cartEmpty')));
   const subtotal = element('div', 'cart-subtotal');
-  subtotal.append(element('span', '', `${t('subtotal')} · ${count} ${count === 1 ? t('item') : t('items')}`));
+  subtotal.append(element('span', '', `${text('subtotal')} · ${count} ${count === 1 ? text('item') : text('items')}`));
   subtotal.append(element('strong', '', `₹${total}`));
   const actions = element('div', 'dialog-actions');
-  actions.append(button(t('continueShopping'), 'button button-outline', () => dialog.close()));
-  const checkout = button(t('placeOrder'), 'button button-primary', () => {
+  actions.append(button(text('continueShopping'), 'button button-outline', () => dialog.close()));
+  const checkout = button(text('placeOrder'), 'button button-primary', () => {
     dialog.close();
     openOrderDialog();
   });
@@ -1330,23 +1292,22 @@ function orderMessage(details) {
     const item = getItemById(entry.itemId);
     if (!item) continue;
     const option = item.options?.find(candidate => candidate.id === entry.optionId);
-    const localized = localizedItem(item);
-    const optionText = option ? ` (${localizedOption(option)})` : '';
+    const optionText = option ? ` (${option.name})` : '';
     const price = option?.price ?? item.price;
-    lines.push(`${entry.quantity} × ${localized.name}${optionText} · ₹${price}`);
+    lines.push(`${entry.quantity} × ${item.name}${optionText} · ₹${price}`);
   }
-  const greeting = currentLanguage === 'ur' ? 'السلام علیکم' : currentLanguage === 'kn' ? 'ನಮಸ್ಕಾರ' : 'Hello';
+  const greeting = 'Hello';
   const orderDetails = [
-    `${t('orderType')}: ${t(details.orderType)}`,
-    `${t('customerName')}: ${details.name || '-'}`,
-    `${t('phoneLabel')}: ${details.phone}`
+    `${text('orderType')}: ${text(details.orderType)}`,
+    `${text('customerName')}: ${details.name || '-'}`,
+    `${text('phoneLabel')}: ${details.phone}`
   ];
-  if (details.orderType === 'delivery') orderDetails.push(`${t('addressLabel')}: ${details.address}`);
-  return `${greeting} ${menuData.title}! ${t('orderIntro')}\n\n${lines.join('\n')}\n\n${orderDetails.join('\n')}`;
+  if (details.orderType === 'delivery') orderDetails.push(`${text('addressLabel')}: ${details.address}`);
+  return `${greeting} ${menuData.title}! ${text('orderIntro')}\n\n${lines.join('\n')}\n\n${orderDetails.join('\n')}`;
 }
 
 function openOrderDialog() {
-  showDialog(dialog, dialogContent, t('orderTitle'), t('orderHelp'), 'dialog-title');
+  showDialog(dialog, dialogContent, text('orderTitle'), text('orderHelp'), 'dialog-title');
   const form = document.createElement('form');
   form.className = 'order-form';
   const details = {
@@ -1355,44 +1316,44 @@ function openOrderDialog() {
     address: localProfile?.address || '',
     orderType: 'delivery'
   };
-  const name = field(t('nameOptional'), details.name, value => { details.name = value; }, 'text', t('yourName'));
-  const phone = field(t('phone'), details.phone, value => { details.phone = value; }, 'tel', t('yourPhone'));
+  const name = field(text('nameOptional'), details.name, value => { details.name = value; }, 'text', text('yourName'));
+  const phone = field(text('phone'), details.phone, value => { details.phone = value; }, 'tel', text('yourPhone'));
   phone.input.required = true;
   phone.input.inputMode = 'tel';
   phone.input.autocomplete = 'tel';
-  const address = element('label', 'field', t('address'));
+  const address = element('label', 'field', text('address'));
   const addressInput = document.createElement('textarea');
   addressInput.value = details.address;
   address.classList.add('order-address');
-  addressInput.placeholder = t('addressPlaceholder');
+  addressInput.placeholder = text('addressPlaceholder');
   addressInput.autocomplete = 'street-address';
   addressInput.addEventListener('input', () => { details.address = addressInput.value; });
   address.append(addressInput);
   const orderTypeControl = element('div', 'order-type-control');
-  orderTypeControl.append(element('span', 'order-type-label', t('orderType')));
+  orderTypeControl.append(element('span', 'order-type-label', text('orderType')));
   const orderTypeButtons = element('div', 'order-type-toggle');
   orderTypeButtons.setAttribute('role', 'group');
-  orderTypeButtons.setAttribute('aria-label', t('orderType'));
+  orderTypeButtons.setAttribute('aria-label', text('orderType'));
   const updateOrderType = orderType => {
     details.orderType = orderType;
     const isTakeaway = orderType === 'takeaway';
     deliveryButton.setAttribute('aria-pressed', String(!isTakeaway));
     takeawayButton.setAttribute('aria-pressed', String(isTakeaway));
     name.input.required = isTakeaway;
-    name.label.firstChild.textContent = isTakeaway ? t('name') : t('nameOptional');
+    name.label.firstChild.textContent = isTakeaway ? text('name') : text('nameOptional');
     address.hidden = isTakeaway;
     addressInput.required = !isTakeaway;
   };
-  const deliveryButton = button(t('delivery'), 'order-type-button', () => updateOrderType('delivery'));
-  const takeawayButton = button(t('takeaway'), 'order-type-button', () => updateOrderType('takeaway'));
+  const deliveryButton = button(text('delivery'), 'order-type-button', () => updateOrderType('delivery'));
+  const takeawayButton = button(text('takeaway'), 'order-type-button', () => updateOrderType('takeaway'));
   orderTypeButtons.append(deliveryButton, takeawayButton);
   orderTypeControl.append(orderTypeButtons);
   updateOrderType('delivery');
   const status = element('p', 'dialog-status');
   status.setAttribute('role', 'alert');
   const actions = element('div', 'dialog-actions');
-  actions.append(button(t('cancel'), 'button button-outline', () => dialog.close()));
-  const submit = element('button', 'button button-primary', t('continueWhatsApp'));
+  actions.append(button(text('cancel'), 'button button-outline', () => dialog.close()));
+  const submit = element('button', 'button button-primary', text('continueWhatsApp'));
   submit.type = 'submit';
   actions.append(submit);
   form.append(orderTypeControl, name.label, phone.label, address, status, actions);
@@ -1400,12 +1361,12 @@ function openOrderDialog() {
     event.preventDefault();
     const phoneDigits = details.phone.replace(/\D/g, '');
     if (phoneDigits.length < 10 || (details.orderType === 'delivery' && !details.address.trim())) {
-      status.textContent = details.orderType === 'delivery' ? t('invalidDeliveryDetails') : t('invalidPhone');
+      status.textContent = details.orderType === 'delivery' ? text('invalidDeliveryDetails') : text('invalidPhone');
       return;
     }
     const shopNumber = String(menuData.whatsapp || '').replace(/\D/g, '');
     if (shopNumber.length < 10) {
-      status.textContent = t('missingShopPhone');
+      status.textContent = text('missingShopPhone');
       return;
     }
     submit.disabled = true;
@@ -1434,23 +1395,9 @@ function openOrderDialog() {
 
 async function start() {
   try {
-    const [menuResponse, kannadaResponse, urduResponse] = await Promise.all([
-      fetch('./menu.json'),
-      fetch('./locales/kn.json'),
-      fetch('./locales/ur.json')
-    ]);
-    for (const [name, response] of [
-      ['menu.json', menuResponse],
-      ['Kannada translations', kannadaResponse],
-      ['Urdu translations', urduResponse]
-    ]) {
-      if (!response.ok) throw new Error(`Could not load ${name} (${response.status}).`);
-    }
-    [menuData, translations.kn, translations.ur] = await Promise.all([
-      menuResponse.json(),
-      kannadaResponse.json(),
-      urduResponse.json()
-    ]);
+    const menuResponse = await fetch('./menu.json');
+    if (!menuResponse.ok) throw new Error(`Could not load menu.json (${menuResponse.status}).`);
+    menuData = await menuResponse.json();
   } catch (error) {
     menuRoot.textContent = `The menu could not be loaded. ${error.message}`;
     console.error('Menu loading failed:', error);
@@ -1481,6 +1428,9 @@ async function start() {
   $('#open-order').addEventListener('click', openOrderDialog);
   $('#reorder-button').addEventListener('click', openReorderDialog);
   $('#profile-button').addEventListener('click', openProfileDialog);
+  $('#theme-button').addEventListener('click', () => {
+    applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+  });
   document.addEventListener('click', event => {
     const clickedPicker = event.target instanceof Element
       ? event.target.closest('.custom-dropdown')
@@ -1489,7 +1439,11 @@ async function start() {
       if (picker !== clickedPicker) closeCustomDropdown(picker);
     }
   });
-  setLanguage('en');
+  renderProfileButton();
+  updateThemeButton();
+  renderDietaryFilter();
+  renderCategories();
+  renderMenu();
 
   if ('serviceWorker' in navigator && window.isSecureContext && location.protocol !== 'file:') {
     let firstControllerChange = !navigator.serviceWorker.controller;
