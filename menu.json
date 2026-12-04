@@ -4,7 +4,7 @@
   "whatsapp": "919611648843",
   "categories": [
     {
-      "id": "todays-offers",
+      "id": "todays-offers-Burger",
       "name": "Today's Offers",
       "emoji": "🔥",
       "visible": false,
@@ -17,13 +17,21 @@
           "dietary": "non-veg"
         },
         {
-          "id": "veg-cheese-burger-buy-1-get-1",
-          "name": "Veg Cheese Burger Buy 1 Get 1",
-          "price": 120,
+          "id": "veg-cheese-burger-1+1",
+          "name": "Veg Cheese Burger 1+1",
+          "price": 150,
           "description": "",
           "dietary": "veg"
-        },
-        {
+        }
+      ]
+    },
+    {
+      "id": "todays-offers-Sandwich",
+      "name": "Today's Offers",
+      "emoji": "🔥",
+      "visible": false,
+      "items": [
+      {
           "id": "chicken-sandwich-1-1",
           "name": "Chicken Sandwich 1+1",
           "price": 140,
@@ -49,58 +57,6 @@
           "name": "Veg Cheese Sandwich 1+1",
           "price": 120,
           "description": "",
-          "dietary": "veg"
-        },
-        {
-          "id": "veg-cheese-burger",
-          "name": "Veg Cheese Burger 1+1",
-          "price": 100,
-          "description": "",
-          "dietary": "veg"
-        },
-        {
-          "id": "veg-cheese-sandwich",
-          "name": "Veg Cheese Sandwich 1+1",
-          "price": 100,
-          "description": "",
-          "dietary": "veg"
-        },
-        {
-          "id": "family-pack-1-1",
-          "name": "Family Pack 1+1",
-          "price": null,
-          "description": "",
-          "options": [
-            {
-              "id": "family-pack-1-1-buy-1-get-1",
-              "name": "Buy 1 Get 1",
-              "price": 320
-            },
-            {
-              "id": "family-pack-1-1-one-one",
-              "name": "One + One",
-              "price": 380
-            }
-          ],
-          "dietary": "veg"
-        },
-        {
-          "id": "amul-family-pack",
-          "name": "Amul Family Pack",
-          "price": null,
-          "description": "",
-          "options": [
-            {
-              "id": "amul-family-pack-buy-1-get-1",
-              "name": "Buy 1 Get 1",
-              "price": 230
-            },
-            {
-              "id": "amul-family-pack-one-one",
-              "name": "One + One",
-              "price": 250
-            }
-          ],
           "dietary": "veg"
         }
       ]
