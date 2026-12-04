@@ -450,7 +450,7 @@
         {
           "id": "chicken-loaded-no-fries",
           "name": "Chicken Loaded No Fries",
-          "price": 180,
+          "price": 190,
           "image": "pictures/Chicken_Loaded_170.webp",
           "description": "",
           "dietary": "non-veg"
