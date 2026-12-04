@@ -112,7 +112,7 @@
       "items": [
         {
           "id": "veg-cheese-burger-fries-cold",
-          "name": "Veg Cheese Burger+fries+cold",
+          "name": "Veg Cheese Burger + Fries + Cold Drink",
           "price": 160,
           "image": "pictures/Veg_Burger_Combo.jpeg",
           "description": "Combo: veg cheese burger, fries, and cold drink.",
@@ -120,37 +120,33 @@
         },
         {
           "id": "chicken-cheese-burger-fries-cold",
-          "name": "Chicken Cheese Burger+fries +cold",
+          "name": "Chicken Cheese Burger + Fries + Cold Drink(small)",
           "price": 190,
           "image": "pictures/Chicken_Burger_combo_190.jpeg",
           "description": "Combo: chicken cheese burger, fries, and cold drink.",
           "dietary": "non-veg"
         },
         {
-          "id": "1margarita-s-1fries-1cd-s",
-          "name": "1margarita(s) +1fries + 1cd(s)",
-          "price": 220,
-          "description": "",
-          "dietary": "veg"
-        },
-        {
           "id": "3-veg-burger-1-fries-3-cd-s",
-          "name": "3 Veg Burger + 1 Fries+ 3 Cd(s)",
+          "name": "3 Veg Burger + 1 Fries+ 3 Cold Drink(small)",
           "price": 390,
           "description": "",
+          "image":"pictures/3Veg_Burger_Combo_390.jpeg",
           "dietary": "veg"
         },
         {
           "id": "3chkn-burger-1fries-3cd-s",
-          "name": "3chkn Burger+1fries+3cd(s)",
+          "name": "3chkn Burger+1fries+3cd(small)",
           "price": 470,
+          "image":"pictures/3_Chicken_Burger_Combo_470.jpeg",
           "description": "",
           "dietary": "non-veg"
         },
         {
           "id": "1-veg-burger-1fries-1-veg-sandwich-cd-s",
-          "name": "1 Veg Burger+1fries+1 Veg Sandwich +cd(s)",
+          "name": "1 Veg Burger+ 1 Fries+ 1 Veg Sandwich + Cold Drink(small)",
           "price": 270,
+          "image":"pictures/Veg_Burger_Sandwich_Combo_270.jpeg",
           "description": "",
           "dietary": "veg"
         },
@@ -158,15 +154,32 @@
           "id": "1chkn-burger-1ckn-sandwich-1fries-1cd-s",
           "name": "1chkn Burger + 1ckn Sandwich + 1fries + 1cd(s)",
           "price": 300,
+          "image": "pictures/Chicken_Burger_Chicken_Sandwich_Combo_470.jpeg",
           "description": "",
           "dietary": "non-veg"
+        },
+        {
+          "id": "1margarita-s-1fries-1cd-s",
+          "name": "1 Margherita(small) + 1 Fries + 1 Cold Drink(s)",
+          "price": 220,
+          "image":"pictures/Margarita_Combo_220.jpeg",
+          "description": "",
+          "dietary": "veg"
+        },
+        {
+          "id": "1Veg-s-1fries-1cd-s",
+          "name": "1 Veg Pizza(small) + 1 Fries + 1 Cold Drink(small)",
+          "price": 230,
+          "image":"pictures/Veg_Pizza_Combo_230.jpeg",
+          "description": "",
+          "dietary": "veg"
         },
         {
           "id": "small-ckn-pizza1-ckn-popcorn1-fries2-watermelon2",
           "name": "Small ckn Pizza1 Ckn Popcorn1 Fries2 Watermelon2",
           "price": 560,
           "description": "Special Offer",
-          "image": "pictures/Special_Pizza_combo_560.jpeg",
+          "image": "pictures/Special_Combo_560.jpeg",
           "dietary": "non-veg"
         }
       ]
@@ -332,18 +345,21 @@
           "id": "french-fries",
           "name": "French Fries",
           "price": null,
+          "image":"pictures/French_Fries_80.jpeg",
           "description": "Crispy fried potato sticks, available in small and large portions.",
           "options": [
             {
               "id": "french-fries-small",
               "name": "small",
               "price": 80,
+              "image": "pictures/French_Fries_80.jpeg",
               "description": "Crispy fried potato sticks, available in small and large portions."
             },
             {
               "id": "french-fries-large",
               "name": "large",
               "price": 150,
+              "image": "pictures/French_Fries_150.jpeg",
               "description": "Crispy fried potato sticks, available in small and large portions."
             }
           ],
@@ -353,18 +369,21 @@
           "id": "masala-french-fries",
           "name": "Masala French Fries",
           "price": null,
+          "image":"pictures/Masala_Fries_100.jpeg",
           "description": "French fries seasoned with a special blend of masala spices.",
           "options": [
             {
               "id": "masala-french-fries-regular",
               "name": "Regular",
               "price": 100,
+              "image": "pictures/Masala_Fries_100.jpeg",
               "description": "French fries seasoned with a special blend of masala spices."
             },
             {
               "id": "masala-french-fries-large",
               "name": "large",
               "price": 190,
+              "image": "pictures/Masala_Fries_190.jpeg",
               "description": "French fries seasoned with a special blend of masala spices."
             }
           ],
@@ -374,18 +393,21 @@
           "id": "cheese-mayo-fries",
           "name": "Cheese Mayo Fries",
           "price": null,
+          "image":"pictures/Cheese_Mayo_Fries_100.jpeg",
           "description": "Crispy fries topped with a creamy cheese and mayonnaise sauce.",
           "options": [
             {
               "id": "cheese-mayo-fries-regular",
               "name": "Regular",
               "price": 100,
+              "image": "pictures/Cheese_Mayo_Fries_100.jpeg",
               "description": "Crispy fries topped with a creamy cheese and mayonnaise sauce."
             },
             {
               "id": "cheese-mayo-fries-large",
               "name": "large",
               "price": 200,
+              "image": "pictures/Cheese_Mayo_Fries_200.jpeg",
               "description": "Crispy fries topped with a creamy cheese and mayonnaise sauce."
             }
           ],
@@ -473,6 +495,7 @@
           "id": "chicken-loaded-no-fries",
           "name": "Chicken Loaded No Fries",
           "price": 180,
+          "image": "pictures/Chicken_Loaded_170.jpeg",
           "description": "",
           "dietary": "non-veg"
         },
@@ -480,6 +503,7 @@
           "id": "peri-peri-chicken-loaded",
           "name": "Peri Peri Chicken Loaded",
           "price": 190,
+          "image": "pictures/Chicken_Loaded_170.jpeg",
           "description": "Delicious chicken prepared in two exciting flavors: classic or spicy Peri Peri.",
           "dietary": "non-veg"
         },
@@ -754,6 +778,7 @@
           "id": "plate-shawarma",
           "name": "Plate Shawarma",
           "price": 130,
+          "image": "pictures/Shawarma.jpeg",
           "description": "",
           "dietary": "veg"
         },
@@ -824,6 +849,7 @@
           "id": "cheese-burst-pizza",
           "name": "Cheese Burst Pizza",
           "price": 370,
+          "image": "pictures/SP_Veg_cheese_BURST.jpeg",
           "description": "Special pizza with a delicious cheese burst crust.",
           "dietary": "veg"
         },
@@ -831,6 +857,7 @@
           "id": "veg-cheese-burst-pizza",
           "name": "Veg Cheese Burst Pizza",
           "price": 450,
+          "image": "pictures/SP_Veg_cheese_BURST.jpeg",
           "description": "A delectable vegetarian pizza featuring a rich cheese burst crust.",
           "dietary": "veg"
         },
@@ -838,6 +865,7 @@
           "id": "corn-cheese-burst-pizza",
           "name": "Corn Cheese Burst Pizza",
           "price": 450,
+          "image": "pictures/Corn_Cheese_Pizza_250.jpeg",
           "description": "A delightful pizza topped with sweet corn and a delicious cheese burst crust.",
           "dietary": "veg"
         },
@@ -845,6 +873,7 @@
           "id": "paneer-cheese-burst-pizza",
           "name": "Paneer Cheese Burst Pizza",
           "price": 500,
+          "image": "pictures/Panner_Cheese_Pizza_250.jpeg",
           "description": "A vegetarian pizza made with tender paneer and a rich, cheesy burst crust.",
           "dietary": "veg"
         },
@@ -852,6 +881,7 @@
           "id": "chicken-cheese-burst-pizza",
           "name": "Chicken Cheese Burst Pizza",
           "price": 500,
+          "image": "pictures/Chicken_Cheese_Pizza_350.jpeg",
           "description": "A savory pizza featuring chicken and a mouth-watering cheese burst crust.",
           "dietary": "non-veg"
         },
@@ -1019,6 +1049,7 @@
           "id": "musk-melon-juice",
           "name": "Musk Melon Juice",
           "price": 60,
+          "image": "pictures/Musk_melon_60.jpeg",
           "description": "A fragrant and sweet juice made from fresh musk melon.",
           "dietary": "veg"
         },
@@ -1034,6 +1065,7 @@
           "id": "pulpy-grape-2-1",
           "name": "Pulpy Grape 2+1",
           "price": 130,
+          "image": "pictures/Grape_Pulpy_60.jpeg",
           "description": "",
           "dietary": "veg"
         },
@@ -1049,6 +1081,7 @@
           "id": "grape-pulpy-buy-2-get-1",
           "name": "Grape Pulpy Buy 2 Get 1",
           "price": 130,
+          "image": "pictures/Grape_Pulpy_60.jpeg",
           "description": "",
           "dietary": "veg"
         },

@@ -309,7 +309,7 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 
 .menu-main { min-width: 0; padding: 10px 12px 110px; }
 .tagline { margin: 3px 0 10px; color: var(--muted); font-size: 14px; }
-.category-title { margin: 10px 0; font: 700 21px Georgia, serif; }
+.category-title { margin: 10px 0; color: var(--ink); font: 800 24px Georgia, serif; }
 .product-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px 10px; margin-bottom: 22px; }
 
 .product-card {

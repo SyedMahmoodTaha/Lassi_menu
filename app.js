@@ -16,10 +16,9 @@ const labels = {
     installPromptTitle: 'Install the Lassi Shop app',
     installPromptMessage: 'Add it to your home screen for quick access.',
     installApp: 'Install app', dismissInstallPrompt: 'Dismiss install suggestion',
-    installInstructionsIos: 'In Safari, tap Share, then choose Add to Home Screen.',
-    installInstructionsAndroid: 'Open your browser menu and choose Install app or Add to Home screen.',
-    installInstructionsDesktop: 'Use the install icon in the address bar or choose Install from your browser menu.',
-    installInstructionsGeneric: 'Open your browser menu and look for Install app or Add to Home screen.',
+    installConfirmTitle: 'Install app?',
+    installConfirmMessage: 'Would you like to install the Lassi Shop app?',
+    installUnavailable: 'Installation is not available in this browser right now.',
     noResults: 'No menu items match the selected filters.', searchHint: 'Try a shorter search or check the spelling.', add: 'Add',
     profile: 'Profile', createLocalProfile: 'Create local profile', editLocalProfile: 'Edit local profile',
     saveProfile: 'Save profile', deleteProfile: 'Delete local profile',
@@ -61,10 +60,9 @@ const labels = {
     installPromptTitle: 'ಲಸ್ಸಿ ಶಾಪ್ ಆಪ್ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ',
     installPromptMessage: 'ತ್ವರಿತವಾಗಿ ತೆರೆಯಲು ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ಗೆ ಸೇರಿಸಿ.',
     installApp: 'ಆಪ್ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ', dismissInstallPrompt: 'ಇನ್‌ಸ್ಟಾಲ್ ಸೂಚನೆಯನ್ನು ಮುಚ್ಚಿ',
-    installInstructionsIos: 'Safari ನಲ್ಲಿ Share ಒತ್ತಿ, ನಂತರ Add to Home Screen ಆಯ್ಕೆಮಾಡಿ.',
-    installInstructionsAndroid: 'ಬ್ರೌಸರ್ ಮೆನು ತೆರೆಯಿರಿ ಮತ್ತು Install app ಅಥವಾ Add to Home screen ಆಯ್ಕೆಮಾಡಿ.',
-    installInstructionsDesktop: 'ಅಡ್ರೆಸ್ ಬಾರ್‌ನ ಇನ್‌ಸ್ಟಾಲ್ ಐಕಾನ್ ಬಳಸಿ ಅಥವಾ ಬ್ರೌಸರ್ ಮೆನುವಿನಲ್ಲಿ Install ಆಯ್ಕೆಮಾಡಿ.',
-    installInstructionsGeneric: 'ಬ್ರೌಸರ್ ಮೆನುವಿನಲ್ಲಿ Install app ಅಥವಾ Add to Home screen ಹುಡುಕಿ.',
+    installConfirmTitle: 'ಆಪ್ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಬೇಕೆ?',
+    installConfirmMessage: 'ಲಸ್ಸಿ ಶಾಪ್ ಆಪ್ ಅನ್ನು ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಲು ಬಯಸುವಿರಾ?',
+    installUnavailable: 'ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಸಧ್ಯಕ್ಕೆ ಇನ್‌ಸ್ಟಾಲ್ ಲಭ್ಯವಿಲ್ಲ.',
     noResults: 'ಆಯ್ಕೆ ಮಾಡಿದ ಫಿಲ್ಟರ್‌ಗಳಿಗೆ ಹೊಂದುವ ತಿನಿಸುಗಳು ಸಿಗಲಿಲ್ಲ.',
     searchHint: 'ಕಡಿಮೆ ಅಕ್ಷರಗಳನ್ನು ಬಳಸಿ ಅಥವಾ ಕಾಗುಣಿತ ಪರಿಶೀಲಿಸಿ.', add: 'ಸೇರಿಸಿ',
     profile: 'ಪ್ರೊಫೈಲ್', createLocalProfile: 'ಸ್ಥಳೀಯ ಪ್ರೊಫೈಲ್ ರಚಿಸಿ', editLocalProfile: 'ಸ್ಥಳೀಯ ಪ್ರೊಫೈಲ್ ತಿದ್ದು',
@@ -107,10 +105,9 @@ const labels = {
     installPromptTitle: 'لسی شاپ ایپ انسٹال کریں',
     installPromptMessage: 'جلدی کھولنے کے لیے اسے ہوم اسکرین پر شامل کریں۔',
     installApp: 'ایپ انسٹال کریں', dismissInstallPrompt: 'انسٹال کی تجویز بند کریں',
-    installInstructionsIos: 'Safari میں Share پر ٹیپ کریں، پھر Add to Home Screen منتخب کریں۔',
-    installInstructionsAndroid: 'براؤزر مینو کھولیں اور Install app یا Add to Home screen منتخب کریں۔',
-    installInstructionsDesktop: 'ایڈریس بار میں انسٹال آئیکن استعمال کریں یا براؤزر مینو سے Install منتخب کریں۔',
-    installInstructionsGeneric: 'براؤزر مینو میں Install app یا Add to Home screen تلاش کریں۔',
+    installConfirmTitle: 'ایپ انسٹال کریں؟',
+    installConfirmMessage: 'کیا آپ لسی شاپ ایپ انسٹال کرنا چاہتے ہیں؟',
+    installUnavailable: 'اس براؤزر میں فی الحال انسٹال دستیاب نہیں۔',
     noResults: 'منتخب فلٹرز کے مطابق کوئی آئٹم نہیں ملا۔',
     searchHint: 'کم حروف سے تلاش کریں یا ہجے درست کریں۔', add: 'شامل کریں',
     profile: 'پروفائل', createLocalProfile: 'مقامی پروفائل بنائیں', editLocalProfile: 'مقامی پروفائل میں ترمیم',
@@ -270,8 +267,6 @@ function setLanguage(language) {
   $('#install-prompt-message').textContent = t('installPromptMessage');
   $('#install-app').textContent = t('installApp');
   $('#dismiss-install-prompt').setAttribute('aria-label', t('dismissInstallPrompt'));
-  const installHelp = $('#install-prompt-help');
-  if (!installHelp.hidden) installHelp.textContent = installInstructions();
   $('#reorder-button').setAttribute('aria-label', t('reorder'));
   $('#reorder-button').title = t('reorder');
   $('#view-cart').textContent = t('viewCart');
@@ -289,14 +284,49 @@ function isAppInstalled() {
   );
 }
 
-function installInstructions() {
-  const userAgent = navigator.userAgent || '';
-  const isAppleTouchDevice = /iPhone|iPad|iPod/i.test(userAgent)
-    || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  if (isAppleTouchDevice) return t('installInstructionsIos');
-  if (/Android/i.test(userAgent)) return t('installInstructionsAndroid');
-  if (/Macintosh|Windows|Linux|X11/i.test(userAgent)) return t('installInstructionsDesktop');
-  return t('installInstructionsGeneric');
+function openInstallConfirmation() {
+  showDialog(
+    dialog,
+    dialogContent,
+    t('installConfirmTitle'),
+    t('installConfirmMessage'),
+    'dialog-title'
+  );
+  const status = element('p', 'dialog-status');
+  status.setAttribute('role', 'alert');
+  const actions = element('div', 'dialog-actions');
+  actions.append(button(t('cancel'), 'button button-outline', () => dialog.close()));
+
+  const install = button(t('installApp'), 'button button-primary', async () => {
+    if (!deferredInstallPrompt) {
+      status.textContent = t('installUnavailable');
+      install.disabled = false;
+      return;
+    }
+
+    install.disabled = true;
+    const installEvent = deferredInstallPrompt;
+    deferredInstallPrompt = null;
+    try {
+      await installEvent.prompt();
+      const choice = await installEvent.userChoice;
+      if (choice.outcome === 'accepted') {
+        dialog.close();
+        $('#install-prompt').hidden = true;
+      } else {
+        dialog.close();
+      }
+    } catch (error) {
+      console.error('The app install prompt could not be shown:', error);
+      deferredInstallPrompt = installEvent;
+      status.textContent = t('installUnavailable');
+    } finally {
+      install.disabled = false;
+    }
+  });
+  actions.append(install);
+  dialogContent.append(status, actions);
+  dialog.showModal();
 }
 
 function initializeInstallPrompt() {
@@ -306,30 +336,7 @@ function initializeInstallPrompt() {
   const installHelp = $('#install-prompt-help');
   installPrompt.hidden = isAppInstalled();
 
-  installButton.addEventListener('click', async () => {
-    if (!deferredInstallPrompt) {
-      installHelp.textContent = installInstructions();
-      installHelp.hidden = false;
-      return;
-    }
-
-    const installEvent = deferredInstallPrompt;
-    deferredInstallPrompt = null;
-    try {
-      await installEvent.prompt();
-      const choice = await installEvent.userChoice;
-      if (choice.outcome === 'accepted') {
-        installPrompt.hidden = true;
-      } else {
-        installHelp.textContent = installInstructions();
-        installHelp.hidden = false;
-      }
-    } catch (error) {
-      console.error('The app install prompt could not be shown:', error);
-      installHelp.textContent = installInstructions();
-      installHelp.hidden = false;
-    }
-  });
+  installButton.addEventListener('click', openInstallConfirmation);
 
   dismissButton.addEventListener('click', () => {
     installPromptDismissed = true;
