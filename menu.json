@@ -1198,7 +1198,7 @@
           "id": "cone-ice",
           "name": "Cone Ice 20",
           "price": 20,
-          "description": "",
+          "description" : "",
           "dietary": "veg"
         },
         {
@@ -1216,7 +1216,7 @@
           "dietary": "veg"
         },
         {
-          "id" "cone-ice-45",
+          "id":"cone-ice-45",
           "name":"Dark Chocolate Cone",
           "price": 45,
           "description":"",
