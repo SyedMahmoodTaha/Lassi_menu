@@ -7,12 +7,13 @@
       "id": "todays-offers-Burger",
       "name": "Today's Offers",
       "emoji": "🔥",
-      "visible": false,
+      "visible": true,
       "items": [
         {
           "id": "chicken-burger-buy-1-get-1",
           "name": "Chicken Burger Buy 1 Get 1",
           "price": 190,
+          "image":"pictures/Chicken_Burger_1.jpeg",
           "description": "",
           "dietary": "non-veg"
         },
@@ -20,6 +21,7 @@
           "id": "veg-cheese-burger-1+1",
           "name": "Veg Cheese Burger 1+1",
           "price": 150,
+          "image":"pictures/Veg_burger_1.jpeg",
           "description": "",
           "dietary": "veg"
         }
