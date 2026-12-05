@@ -396,14 +396,6 @@
           "dietary": "veg"
         },
         {
-          "id": "potato-wedges",
-          "name": "Potato Wedges",
-          "price": 90,
-          "image":"pictures/Potato_Wedges_90.jpeg",
-          "description": "Thick-cut potato wedges, seasoned and fried to perfection.",
-          "dietary": "veg"
-        },
-        {
           "id": "potato-smileys",
           "name": "Potato Smileys",
           "price": 90,
@@ -417,13 +409,6 @@
           "price": 90,
           "image":"pictures/Veg_Fingers_90.jpeg",
           "description": "Long, crispy sticks made from mixed vegetables.",
-          "dietary": "veg"
-        },
-        {
-          "id": "garlic-potato-pops",
-          "name": "Garlic Potato Pops",
-          "price": 90,
-          "description": "Bite-sized potato snacks infused with garlic flavor.",
           "dietary": "veg"
         },
         {
@@ -480,25 +465,8 @@
         {
           "id": "extra-mayonnaise",
           "name": "Extra Mayonnaise",
-          "price": null,
+          "price": 30,
           "description": "",
-          "options": [
-            {
-              "id": "extra-mayonnaise-small",
-              "name": "Small",
-              "price": 30
-            },
-            {
-              "id": "extra-mayonnaise-medium",
-              "name": "Medium",
-              "price": 50
-            },
-            {
-              "id": "extra-mayonnaise-large",
-              "name": "Large",
-              "price": 60
-            }
-          ],
           "dietary": "veg"
         },
         {
