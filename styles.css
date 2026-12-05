@@ -379,6 +379,11 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 .product-card .quantity-control { flex: 0 0 auto; }
 .product-card:focus:not(:focus-visible) { outline: none; }
 .product-card:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+.product-card.has-open-dropdown {
+  z-index: 20;
+  contain: none;
+  content-visibility: visible;
+}
 
 @media (hover: hover) {
   .product-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(111,19,30,.12); }
@@ -556,6 +561,7 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 .empty-state-hint { display: block; margin-top: 5px; font-size: 13px; }
 .cart-dialog .dialog-content { gap: 10px; }
 .cart-dialog .dialog-actions { display: grid; grid-template-columns: minmax(0,1.35fr) minmax(0,1fr); gap: 8px; margin-top: 0; }
+.cart-dialog .cart-dialog-clear { grid-column: 1 / -1; }
 .cart-dialog .dialog-actions .button { width: 100%; min-height: 46px; padding-inline: 8px; font-size: 14px; }
 
 .dialog {

@@ -104,6 +104,7 @@ const copy = {
     profileSaved: 'Profile saved on this device.', profileNameRequired: 'Enter your name.',
     profilePhoneInvalid: 'Enter a valid 10-digit phone number.',
     localDataUnavailable: 'Local profile storage is unavailable in this browser.',
+    clearCart: 'Clear cart', confirmClearCart: 'Remove all items from your cart?',
     recentOrders: 'Recent orders',
     noRecentOrders: 'No orders saved on this device yet. Orders you place here will appear here.',
     clearOrderHistory: 'Clear history',
@@ -1290,6 +1291,16 @@ function refreshCartUI(items) {
   }
 }
 
+function clearCart() {
+  const affectedItems = [...new Set(
+    [...cart.values()]
+      .map(({ itemId }) => currentMenuItem(itemId, true))
+      .filter(Boolean)
+  )];
+  cart.clear();
+  refreshCartUI(affectedItems);
+}
+
 function updateProductPhoto(photo, item, selectedOption) {
   const imagePath = selectedOption?.image || item.image || '';
   const fallback = photo.querySelector('.fallback-emoji');
@@ -1384,6 +1395,7 @@ function renderCustomDropdown({ id, className, label, placeholder, selectedId, o
     details.append(check);
     optionNode.append(details);
     optionNode.addEventListener('click', () => {
+      closeCustomDropdown(picker);
       onSelect(option.id);
       document.getElementById(`${id}-trigger`)?.focus();
     });
@@ -1435,6 +1447,7 @@ function renderCustomDropdown({ id, className, label, placeholder, selectedId, o
     }
     for (const option of options) preloadMenuImage(option.image);
     picker.classList.add('is-open');
+    picker.closest('.product-card')?.classList.add('has-open-dropdown');
     listbox.hidden = false;
     trigger.setAttribute('aria-expanded', 'true');
     setActiveOption(index);
@@ -1455,6 +1468,7 @@ function renderCustomDropdown({ id, className, label, placeholder, selectedId, o
 
     if (event.key === 'Enter' || event.key === ' ') {
       if (picker.classList.contains('is-open')) {
+        closeCustomDropdown(picker);
         onSelect(options[activeIndex].id);
         document.getElementById(`${id}-trigger`)?.focus();
       } else {
@@ -1479,6 +1493,7 @@ function renderCustomDropdown({ id, className, label, placeholder, selectedId, o
 
 function closeCustomDropdown(picker) {
   picker.classList.remove('is-open');
+  picker.closest('.product-card')?.classList.remove('has-open-dropdown');
   picker.querySelector('.custom-dropdown-options').hidden = true;
   const trigger = picker.querySelector('.custom-dropdown-trigger');
   trigger.setAttribute('aria-expanded', 'false');
@@ -1519,8 +1534,7 @@ function renderQuantity(item, option) {
   if (!quantity) {
     const add = button(text('add'), 'add-button', () => {
       if (item.options?.length && !option) return;
-      cart.set(key, { itemId: item.id, optionId: option?.id || '', quantity: 1 });
-      renderMenu();
+      adjustItemQuantity(item, option, 1);
     });
     add.disabled = Boolean(item.options?.length && !option);
     return add;
@@ -1535,6 +1549,26 @@ function renderQuantity(item, option) {
   return control;
 }
 
+function adjustItemQuantity(item, option, amount) {
+  const optionId = option?.id || '';
+  const matchingEntries = [...cart].filter(([, entry]) =>
+    entry.itemId === item.id && entry.optionId === optionId
+  );
+  if (amount > 0) {
+    const key = cartKey(item.id, optionId);
+    const current = cart.get(key);
+    cart.set(key, {
+      itemId: item.id,
+      optionId,
+      quantity: (current?.quantity || 0) + amount,
+      note: ''
+    });
+    refreshCartUI([item]);
+  } else if (matchingEntries.length) {
+    changeQuantity(matchingEntries[matchingEntries.length - 1][0], amount);
+  }
+}
+
 function changeQuantity(key, amount) {
   const entry = cart.get(key);
   if (!entry) return;
@@ -1542,7 +1576,7 @@ function changeQuantity(key, amount) {
   const next = entry.quantity + amount;
   if (next > 0) cart.set(key, { ...entry, quantity: next });
   else cart.delete(key);
-  renderMenu();
+  refreshCartUI(item ? [item] : []);
 }
 
 function getItemById(id) {
@@ -1639,6 +1673,14 @@ function openCartDialog(focusTarget = null, statusMessage = '') {
     dialogContent.append(status);
   }
   const actions = element('div', 'dialog-actions');
+  if (count) {
+    actions.append(button(text('clearCart'), 'button button-outline cart-dialog-clear', () => {
+      if (!window.confirm(text('confirmClearCart'))) return;
+      clearCart();
+      openCartDialog();
+      dialogContent.querySelector('.cart-dialog-continue')?.focus({ preventScroll: true });
+    }));
+  }
   actions.append(button(text('continueShopping'), 'button button-outline cart-dialog-continue', () => dialog.close()));
   const checkout = button(text('placeOrder'), 'button button-primary', () => {
     dialog.close();
@@ -1768,7 +1810,6 @@ function openOrderDialog() {
       status.textContent = text('missingShopPhone');
       return;
     }
-    submit.disabled = true;
     const lines = Array.from(cart.values(), ({ itemId, optionId, quantity, note }) => {
       const item = currentMenuItem(itemId, true);
       const option = item?.options?.find(candidate => candidate.id === optionId);
@@ -1783,10 +1824,14 @@ function openOrderDialog() {
         optionImage: option?.image || ''
       };
     });
+    const orderUrl = `https://wa.me/${shopNumber}?text=${encodeURIComponent(orderMessage(details))}`;
+    submit.disabled = true;
     writeRecentOrder(lines).catch(error => {
       console.error('Order could not be saved for Reorder:', error);
     });
-    window.location.assign(`https://wa.me/${shopNumber}?text=${encodeURIComponent(orderMessage(details))}`);
+    clearCart();
+    dialog.close();
+    window.location.assign(orderUrl);
   });
   dialogContent.append(form, actions);
   if (!dialog.open) {
