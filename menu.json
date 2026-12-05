@@ -375,6 +375,7 @@
           "id": "sweet-corn",
           "name": "Sweet Corn",
           "price": 60,
+          "image":"pictures/Sweet_corn_60.jpeg",
           "description": "Boiled sweet corn kernels, a simple and tasty snack.",
           "dietary": "veg"
         },
@@ -382,6 +383,7 @@
           "id": "masala-sweet-corn",
           "name": "Masala Sweet Corn",
           "price": 60,
+          "image": "pictures/Masala_Sweet_Corn_60.jpeg",
           "description": "Sweet corn kernels seasoned with a flavorful masala spice blend.",
           "dietary": "veg"
         },
