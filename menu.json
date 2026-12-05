@@ -391,6 +391,7 @@
           "id": "aloo-tikki",
           "name": "Aloo Tikki",
           "price": 90,
+          "image":"pictures/Aloo_Tikki_90.jpeg",
           "description": "Spiced potato patty, fried until golden and crispy.",
           "dietary": "veg"
         },
@@ -398,6 +399,7 @@
           "id": "potato-wedges",
           "name": "Potato Wedges",
           "price": 90,
+          "image":"pictures/Potato_Wedges_90.jpeg",
           "description": "Thick-cut potato wedges, seasoned and fried to perfection.",
           "dietary": "veg"
         },
@@ -405,28 +407,16 @@
           "id": "potato-smileys",
           "name": "Potato Smileys",
           "price": 90,
+          "image":"pictures/Potato_Smiley_90.jpeg",
           "description": "Fun, smile-shaped potato bites, crispy on the outside and soft inside.",
-          "dietary": "veg"
-        },
-        {
-          "id": "veg-nuggets",
-          "name": "Veg Nuggets",
-          "price": 90,
-          "description": "Crispy fried nuggets made with a mix of vegetables.",
           "dietary": "veg"
         },
         {
           "id": "veggie-finger",
           "name": "Veggie Finger",
           "price": 90,
+          "image":"pictures/Veg_Fingers_90.jpeg",
           "description": "Long, crispy sticks made from mixed vegetables.",
-          "dietary": "veg"
-        },
-        {
-          "id": "chesse-mini-samosa",
-          "name": "Chesse Mini Samosa",
-          "price": 90,
-          "description": "Small, crispy samosas filled with savory cheese.",
           "dietary": "veg"
         },
         {
