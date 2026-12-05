@@ -5,10 +5,84 @@ const profileDialog = $('#profile-dialog');
 const profileDialogContent = $('#profile-dialog-content');
 const reorderDialog = $('#reorder-dialog');
 const reorderDialogContent = $('#reorder-dialog-content');
+const itemDialog = $('#item-dialog');
+const itemDialogContent = $('#item-dialog-content');
 const menuRoot = $('#menu');
 const cart = new Map();
 const selectedOptions = new Map();
 const preloadingMenuImages = new Map();
+let itemDialogScrollY = 0;
+let itemDialogCloseTimer;
+let dialogScrollY = 0;
+
+function lockDialogBackground() {
+  if (document.body.classList.contains('dialog-open')) return;
+  dialogScrollY = window.scrollY;
+  document.body.style.setProperty('--dialog-scroll-top', `-${dialogScrollY}px`);
+  document.documentElement.classList.add('dialog-open');
+  document.body.classList.add('dialog-open');
+}
+
+function unlockDialogBackground() {
+  if (!document.body.classList.contains('dialog-open')) return;
+  if ([dialog, profileDialog, reorderDialog].some(targetDialog => targetDialog.open)) return;
+  document.body.classList.remove('dialog-open');
+  document.documentElement.classList.remove('dialog-open');
+  document.body.style.removeProperty('--dialog-scroll-top');
+  window.scrollTo(0, dialogScrollY);
+}
+
+function lockItemDialogBackground() {
+  if (document.body.classList.contains('item-dialog-open')) return;
+  itemDialogScrollY = window.scrollY;
+  document.body.style.setProperty('--item-dialog-scroll-top', `-${itemDialogScrollY}px`);
+  document.documentElement.classList.add('item-dialog-open');
+  document.body.classList.add('item-dialog-open');
+}
+
+function unlockItemDialogBackground() {
+  if (!document.body.classList.contains('item-dialog-open')) return;
+  clearTimeout(itemDialogCloseTimer);
+  itemDialogCloseTimer = null;
+  itemDialog.classList.remove('is-closing');
+  itemDialog.classList.remove('is-preparing');
+  document.body.classList.remove('item-dialog-open');
+  document.documentElement.classList.remove('item-dialog-open');
+  document.body.style.removeProperty('--item-dialog-scroll-top');
+  itemDialog.style.removeProperty('--item-dialog-start-x');
+  itemDialog.style.removeProperty('--item-dialog-start-y');
+  itemDialog.style.removeProperty('--item-dialog-start-scale-x');
+  itemDialog.style.removeProperty('--item-dialog-start-scale-y');
+  window.scrollTo(0, itemDialogScrollY);
+}
+
+function closeItemDialog() {
+  if (!itemDialog.open || itemDialog.classList.contains('is-closing')) return;
+  itemDialog.classList.add('is-closing');
+
+  const finishClose = () => {
+    itemDialog.removeEventListener('animationend', onAnimationEnd);
+    clearTimeout(itemDialogCloseTimer);
+    itemDialogCloseTimer = null;
+    itemDialog.classList.remove('is-closing');
+    if (itemDialog.open) itemDialog.close();
+  };
+  const onAnimationEnd = event => {
+    if (event.target === itemDialog && event.animationName === 'item-dialog-expand-out') finishClose();
+  };
+  itemDialog.addEventListener('animationend', onAnimationEnd);
+  itemDialogCloseTimer = window.setTimeout(finishClose, 220);
+}
+
+itemDialog.addEventListener('close', unlockItemDialogBackground);
+itemDialog.addEventListener('cancel', event => {
+  event.preventDefault();
+  closeItemDialog();
+});
+[dialog, profileDialog, reorderDialog].forEach(targetDialog => {
+  targetDialog.addEventListener('close', unlockDialogBackground);
+});
+
 const copy = {
     all: 'All', search: 'Search the menu', clearSearch: 'Clear search', categories: 'Menu categories',
     dietaryFilter: 'Dietary filter', allItems: 'All items', veg: 'Veg', nonVeg: 'Non-Veg',
@@ -28,7 +102,7 @@ const copy = {
     saveProfile: 'Save profile', deleteProfile: 'Delete local profile',
     confirmDeleteProfile: 'Delete your profile and saved order history from this device? This cannot be undone.',
     profileSaved: 'Profile saved on this device.', profileNameRequired: 'Enter your name.',
-    profilePhoneInvalid: 'Enter a valid phone number.',
+    profilePhoneInvalid: 'Enter a valid 10-digit phone number.',
     localDataUnavailable: 'Local profile storage is unavailable in this browser.',
     recentOrders: 'Recent orders',
     noRecentOrders: 'No orders saved on this device yet. Orders you place here will appear here.',
@@ -36,26 +110,37 @@ const copy = {
     confirmClearOrderHistory: 'Clear all recent orders saved on this device?',
     orderHistoryCleared: 'Order history cleared.',
     reorder: 'Reorder', reorderHelp: 'Choose a saved order to add its current items to your cart.',
-    viewOrder: 'View order', orderPreview: 'Order preview', backToOrders: 'Back to orders',
+    viewOrder: 'Review order', moreItems: 'more items', orderPreview: 'Order preview', backToOrders: 'Back to orders',
     itemUnavailable: 'No longer available', priceUnavailable: 'Price unavailable',
+    price: 'Price',
     reorderReplaceCart: 'Replace your current cart with this saved order?',
     reorderSkipped: 'Some items or options are no longer available and were skipped.',
     reorderNoneAvailable: 'None of the saved items are available now.',
+    viewDetails: 'View item details', details: 'Details',
+    closeItemDetails: 'Close item details',
+    quantity: 'Quantity',
+    decreaseItemQuantity: 'Decrease quantity',
+    increaseItemQuantity: 'Increase quantity',
+    noteForChef: 'Note for chef (optional)',
+    chefNoteLabel: 'Chef note',
+    notePlaceholder: 'Less sugar, no ice, extra dry fruits...',
+    addToOrder: 'Add to order',
     orderHistorySaveFailed: 'Could not save this order for Reorder. It will still open in WhatsApp.',
     chooseOption: 'Choose an option', chooseShort: 'Choose', item: 'item', items: 'items',
     ready: 'Ready to order on WhatsApp', placeOrder: 'Place order',
     viewCart: 'View cart', yourCart: 'Your cart', cartEmpty: 'Your cart is empty.',
     cartHelp: 'Review items and quantities before placing your order.',
-    subtotal: 'Subtotal', remove: 'Remove', continueShopping: 'Continue shopping',
+    subtotal: 'Subtotal', each: 'each', remove: 'Remove', continueShopping: 'Continue shopping',
     orderTitle: 'Your details', orderHelp: 'Your order will open in WhatsApp so you can send it to the shop.',
     orderType: 'Order type', delivery: 'Delivery', takeaway: 'Takeaway',
     name: 'Name', nameOptional: 'Name (optional)', yourName: 'Your name', phone: 'Phone number',
     yourPhone: 'Your phone number', address: 'Delivery address',
     addressPlaceholder: 'House number, street, area', cancel: 'Cancel',
-    continueWhatsApp: 'Continue to WhatsApp', invalidPhone: 'Enter a valid phone number.',
-    invalidDeliveryDetails: 'Enter a valid phone number and delivery address.',
+    continueWhatsApp: 'Continue to WhatsApp', invalidPhone: 'Enter a valid 10-digit phone number.',
+    invalidDeliveryDetails: 'Enter a valid 10-digit phone number and delivery address.',
     missingShopPhone: 'The shop WhatsApp number is missing or invalid in menu.json.',
-    orderIntro: 'I’d like to order:', customerName: 'Name', phoneLabel: 'Phone', addressLabel: 'Address'
+    orderSummary: 'Order summary', orderIntro: 'I’d like to order:',
+    customerName: 'Name', phoneLabel: 'Phone', addressLabel: 'Address'
 };
 let menuData;
 let selectedCategory = 'all';
@@ -302,7 +387,22 @@ function field(labelText, value, onInput, type = 'text', placeholder = '') {
   return { label, input };
 }
 
+function configurePhoneInput(input, onDigits = () => {}) {
+  const normalize = value => String(value || '').replace(/\D/g, '').slice(-10);
+  input.maxLength = 10;
+  input.inputMode = 'numeric';
+  input.autocomplete = 'tel-national';
+  input.value = normalize(input.value);
+  onDigits(input.value);
+  input.addEventListener('input', () => {
+    const digits = input.value.replace(/\D/g, '').slice(0, 10);
+    if (input.value !== digits) input.value = digits;
+    onDigits(digits);
+  });
+}
+
 function showDialog(targetDialog, content, title, helpText, titleId) {
+  targetDialog.classList.remove('cart-dialog', 'checkout-dialog');
   content.replaceChildren();
   const heading = element('div', 'dialog-heading');
   const titleNode = element('h2', 'dialog-title', title);
@@ -473,7 +573,8 @@ function reorderSavedOrder(order, status) {
     availableLines.push({
       itemId: resolved.item.id,
       optionId: resolved.option?.id || '',
-      quantity: line.quantity
+      quantity: line.quantity,
+      note: typeof line.note === 'string' ? line.note : ''
     });
   }
 
@@ -483,15 +584,26 @@ function reorderSavedOrder(order, status) {
   }
   if (cart.size && !window.confirm(text('reorderReplaceCart'))) return;
 
+  const affectedItems = new Set(
+    [...cart.values(), ...availableLines]
+      .map(line => currentMenuItem(line.itemId, true))
+      .filter(Boolean)
+  );
   cart.clear();
   for (const line of availableLines) {
-    cart.set(cartKey(line.itemId, line.optionId), line);
+    cart.set(cartKey(line.itemId, line.optionId, line.note), line);
     if (line.optionId) selectedOptions.set(line.itemId, line.optionId);
   }
   reorderDialog.close();
-  renderMenu();
-  openCartDialog();
-  if (skipped) dialogContent.append(element('p', 'dialog-status', text('reorderSkipped')));
+  const refreshedOptionItems = new Set();
+  for (const line of availableLines) {
+    const item = currentMenuItem(line.itemId, true);
+    if (!item?.options?.length) continue;
+    updateVariationProduct(item);
+    refreshedOptionItems.add(item.id);
+  }
+  refreshCartUI([...affectedItems].filter(item => !refreshedOptionItems.has(item.id)));
+  openCartDialog(null, skipped ? text('reorderSkipped') : '');
 }
 
 async function renderRecentOrders(container, status, clearButton) {
@@ -511,39 +623,42 @@ async function renderRecentOrders(container, status, clearButton) {
       const details = element('div', 'saved-order-details');
       const date = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' })
         .format(new Date(order.createdAt));
-      details.append(element('strong', '', date));
-      const lines = Array.isArray(order.lines) ? order.lines : [];
+      const lines = (Array.isArray(order.lines) ? order.lines : []).filter(line =>
+        line && typeof line.itemId === 'string' && Number.isSafeInteger(line.quantity) && line.quantity > 0
+      );
       const quantity = lines.reduce(
         (total, line) => total + (Number.isSafeInteger(line?.quantity) && line.quantity > 0 ? line.quantity : 0),
         0
       );
-      details.append(element('span', 'saved-order-count', `${quantity} ${quantity === 1 ? text('item') : text('items')}`));
+      const heading = element('div', 'saved-order-heading');
+      heading.append(
+        element('strong', 'saved-order-date', date),
+        element('span', 'saved-order-count', `${quantity} ${quantity === 1 ? text('item') : text('items')}`)
+      );
       const itemList = element('ul', 'saved-order-items');
-      for (const line of lines) {
-        if (!line || typeof line.itemId !== 'string' || !Number.isSafeInteger(line.quantity) || line.quantity < 1) continue;
+      for (const line of lines.slice(0, 3)) {
         const item = currentMenuItem(line.itemId, true);
         const option = item?.options?.find(candidate => candidate.id === line.optionId);
         const itemName = item ? item.name : line.itemName || line.itemId;
         const optionName = option
           ? option.name
           : line.optionName || (line.optionId ? line.optionId : '');
-        itemList.append(element(
+        const savedItem = element(
           'li',
           'saved-order-item',
           `${line.quantity} × ${itemName}${optionName ? ` · ${optionName}` : ''}`
-        ));
+        );
+        if (typeof line.note === 'string' && line.note) {
+          savedItem.append(element('small', 'saved-order-note', `${text('noteForChef')}: ${line.note}`));
+        }
+        itemList.append(savedItem);
       }
-      details.append(itemList);
-      card.setAttribute('role', 'button');
-      card.tabIndex = 0;
-      card.setAttribute('aria-label', `${text('viewOrder')}: ${date}`);
-      card.addEventListener('click', () => openOrderPreview(order));
-      card.addEventListener('keydown', event => {
-        if (event.key !== 'Enter' && event.key !== ' ') return;
-        event.preventDefault();
-        openOrderPreview(order);
-      });
-      card.append(details, element('span', 'saved-order-open', text('viewOrder')));
+      if (lines.length > 3) {
+        itemList.append(element('li', 'saved-order-more', `+ ${lines.length - 3} ${text('moreItems')}`));
+      }
+      details.append(heading, itemList);
+      const review = button(text('viewOrder'), 'button button-outline saved-order-open', () => openOrderPreview(order));
+      card.append(details, review);
       container.append(card);
     }
   } catch (error) {
@@ -592,6 +707,9 @@ function openOrderPreview(order) {
     details.append(element('strong', 'order-preview-item-name', itemName));
     if (optionName) details.append(element('span', 'order-preview-option', optionName));
     details.append(element('span', 'order-preview-quantity', `${line.quantity} ${line.quantity === 1 ? text('item') : text('items')}`));
+    if (typeof line.note === 'string' && line.note) {
+      details.append(element('span', 'order-preview-note', `${text('noteForChef')}: ${line.note}`));
+    }
     if (!resolved) details.append(element('span', 'order-preview-unavailable', text('itemUnavailable')));
 
     const rawPrice = option?.price ?? item?.price;
@@ -656,7 +774,10 @@ async function openReorderDialog() {
   historyHeading.append(clearOrders);
   orderHistory.append(historyHeading, orderList);
   reorderDialogContent.append(orderHistory, status);
-  if (!reorderDialog.open) reorderDialog.showModal();
+  if (!reorderDialog.open) {
+    lockDialogBackground();
+    reorderDialog.showModal();
+  }
   if (localDatabaseUnavailable) {
     orderList.append(element('p', 'empty-state', text('localDataUnavailable')));
   } else {
@@ -678,9 +799,8 @@ async function openProfileDialog() {
   name.input.required = true;
   name.input.autocomplete = 'name';
   const phone = field(text('phone'), localProfile?.phone || '', () => {}, 'tel', text('yourPhone'));
+  configurePhoneInput(phone.input);
   phone.input.required = true;
-  phone.input.inputMode = 'tel';
-  phone.input.autocomplete = 'tel';
   const address = element('label', 'field', text('address'));
   const addressInput = document.createElement('textarea');
   addressInput.value = localProfile?.address || '';
@@ -718,7 +838,7 @@ async function openProfileDialog() {
       status.textContent = text('profileNameRequired');
       return;
     }
-    if (phoneDigits.length < 10) {
+    if (phoneDigits.length !== 10) {
       status.textContent = text('profilePhoneInvalid');
       return;
     }
@@ -726,7 +846,7 @@ async function openProfileDialog() {
     try {
       const savedProfile = {
         name: name.input.value.trim(),
-        phone: phone.input.value.trim(),
+        phone: phone.input.value.replace(/\D/g, ''),
         address: addressInput.value.trim()
       };
       await writeLocalProfile(savedProfile);
@@ -743,7 +863,10 @@ async function openProfileDialog() {
     }
   });
   profileDialogContent.append(form);
-  if (!profileDialog.open) profileDialog.showModal();
+  if (!profileDialog.open) {
+    lockDialogBackground();
+    profileDialog.showModal();
+  }
   name.input.focus();
 }
 
@@ -849,6 +972,18 @@ function renderMenu() {
 function renderProduct(category, item, imagePriority) {
   const card = element('article', 'product-card');
   card.dataset.itemId = item.id;
+  card.tabIndex = 0;
+  card.setAttribute('role', 'group');
+  card.setAttribute('aria-label', `${text('viewDetails')}: ${item.name}`);
+  card.addEventListener('click', event => {
+    if (event.target instanceof Element && event.target.closest('button, input, textarea, select, .custom-dropdown')) return;
+    openItemDialog(category, item, card);
+  });
+  card.addEventListener('keydown', event => {
+    if (event.target !== card || (event.key !== 'Enter' && event.key !== ' ')) return;
+    event.preventDefault();
+    openItemDialog(category, item, card);
+  });
   const name = item.name;
   const description = item.description || '';
   const selectedOption = item.options?.find(entry => entry.id === selectedOptions.get(item.id));
@@ -901,12 +1036,209 @@ function renderProduct(category, item, imagePriority) {
     card.append(element('div', 'variation-price', selectedOption ? `₹${selectedOption.price}` : ''));
     card.append(renderQuantity(item, selectedOption || null));
   } else {
-    if (item.price !== '' && item.price != null) card.append(renderQuantity(item, null));
-    card.append(item.price !== '' && item.price != null
-      ? element('div', 'product-price', `₹${item.price}`)
-      : element('span', 'new-label', 'New'));
+    if (item.price !== '' && item.price != null) {
+      card.append(element('div', 'product-price', `₹${item.price}`));
+      card.append(renderQuantity(item, null));
+    } else {
+      card.append(element('span', 'new-label', 'New'));
+    }
   }
   return card;
+}
+
+function openItemDialog(category, item, sourceCard) {
+  const sourceBounds = sourceCard?.getBoundingClientRect();
+  const options = item.options || [];
+  const savedOption = options.find(option => option.id === selectedOptions.get(item.id));
+  let selectedOption = savedOption || options[0] || null;
+  if (selectedOption) {
+    selectedOptions.set(item.id, selectedOption.id);
+    if (!savedOption) updateVariationProduct(item);
+  }
+
+  itemDialogContent.replaceChildren();
+  const hero = element('section', 'item-dialog-hero');
+  const photo = element('div', 'item-dialog-photo');
+  const fallback = element('span', 'item-dialog-fallback', category.emoji || '🍽️');
+  fallback.setAttribute('aria-hidden', 'true');
+  photo.append(fallback);
+
+  const setPhoto = option => {
+    photo.querySelectorAll('img').forEach(image => image.remove());
+    fallback.hidden = false;
+    const imagePath = menuImagePath(item, option);
+    if (!imagePath) return;
+    const image = document.createElement('img');
+    image.alt = option ? `${item.name} - ${option.name}` : item.name;
+    image.decoding = 'async';
+    image.addEventListener('load', () => { fallback.hidden = true; }, { once: true });
+    image.addEventListener('error', () => image.remove(), { once: true });
+    image.src = imageSource(imagePath);
+    photo.append(image);
+  };
+  setPhoto(selectedOption);
+
+  const header = element('header', 'item-dialog-header');
+  const close = button('', 'item-dialog-back', closeItemDialog);
+  close.setAttribute('aria-label', text('closeItemDetails'));
+  const backIcon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  backIcon.setAttribute('viewBox', '0 0 24 24');
+  backIcon.setAttribute('width', '24');
+  backIcon.setAttribute('height', '24');
+  backIcon.setAttribute('aria-hidden', 'true');
+  const backPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  backPath.setAttribute('d', 'M15 18 9 12 15 6');
+  backPath.setAttribute('fill', 'none');
+  backPath.setAttribute('stroke', 'currentColor');
+  backPath.setAttribute('stroke-width', '2.5');
+  backPath.setAttribute('stroke-linecap', 'round');
+  backPath.setAttribute('stroke-linejoin', 'round');
+  backIcon.append(backPath);
+  close.append(backIcon);
+  header.append(close);
+  const variants = element('div', 'item-dialog-variants');
+  if (options.length) {
+    variants.setAttribute('role', 'group');
+    variants.setAttribute('aria-label', text('chooseOption'));
+    const sizeLabels = { small: 'S', medium: 'M', large: 'L', regular: 'R' };
+    for (const option of options) {
+      const shortName = sizeLabels[option.name.trim().toLowerCase()]
+        || option.name.trim().slice(0, 2).toUpperCase();
+      const variant = button(shortName, 'item-variant-button', () => {
+        selectedOption = option;
+        selectedOptions.set(item.id, option.id);
+        variants.querySelectorAll('.item-variant-button').forEach(node => {
+          node.setAttribute('aria-pressed', String(node === variant));
+        });
+        updatePrice();
+        updateAddState();
+        setPhoto(option);
+        updateVariationProduct(item);
+      });
+      variant.setAttribute('aria-label', `${option.name} · ₹${option.price}`);
+      variant.title = option.name;
+      variant.setAttribute('aria-pressed', String(option.id === selectedOption?.id));
+      variants.append(variant);
+    }
+  }
+  hero.append(photo, header);
+  if (options.length) hero.append(variants);
+
+  const body = element('div', 'item-dialog-body');
+  const title = element('h2', 'item-dialog-title', item.name);
+  title.id = 'item-dialog-title';
+  const variantSummary = element('p', 'item-dialog-variant-summary');
+  const price = element('span', 'item-dialog-cta-price');
+  const updatePrice = () => {
+    const value = selectedOption?.price ?? item.price;
+    price.textContent = value !== '' && value != null ? `₹${value}` : text('priceUnavailable');
+    variantSummary.textContent = selectedOption
+      ? `${selectedOption.name}${item.size ? ` · ${item.size}` : ` · ₹${selectedOption.price}`}`
+      : item.size || '';
+    variantSummary.hidden = !variantSummary.textContent;
+  };
+
+  const details = element('section', 'item-dialog-details');
+  details.append(element('h3', 'item-dialog-section-title', text('details').toLocaleUpperCase()));
+  details.append(element('p', 'item-dialog-description', item.description || category.name));
+
+  const noteLabel = element('label', 'item-dialog-note-label', text('noteForChef'));
+  const noteInput = document.createElement('textarea');
+  noteInput.className = 'item-dialog-note';
+  noteInput.maxLength = 300;
+  noteInput.placeholder = text('notePlaceholder');
+  noteLabel.append(noteInput);
+
+  const quantityControl = element('div', 'item-dialog-quantity');
+  quantityControl.setAttribute('role', 'group');
+  quantityControl.setAttribute('aria-label', text('quantity'));
+  const quantityValue = element('span', 'item-dialog-quantity-value', '1');
+  quantityValue.setAttribute('aria-live', 'polite');
+  const decrease = button('−', 'item-dialog-quantity-button', () => changeQuantity(-1));
+  decrease.setAttribute('aria-label', text('decreaseItemQuantity'));
+  const increase = button('+', 'item-dialog-quantity-button', () => changeQuantity(1));
+  increase.setAttribute('aria-label', text('increaseItemQuantity'));
+  quantityControl.append(decrease, quantityValue, increase);
+  decrease.disabled = true;
+  increase.disabled = true;
+
+  const actions = element('div', 'item-dialog-actions');
+  let hasValidPrice = false;
+  const add = button('', 'item-dialog-add', () => {
+    if (add.disabled) return;
+    const key = currentCartKey();
+    const current = cart.get(key);
+    cart.set(key, {
+      itemId: item.id,
+      optionId: selectedOption?.id || '',
+      quantity: (current?.quantity || 0) + 1,
+      note: noteInput.value.trim()
+    });
+    refreshCartUI([item]);
+    updateOrderControl();
+  });
+  add.append(element('span', 'item-dialog-add-label', text('addToOrder')), price);
+  add.setAttribute('aria-hidden', 'false');
+  actions.append(add, quantityControl);
+
+  function currentCartKey() {
+    return cartKey(item.id, selectedOption?.id || '', noteInput.value.trim());
+  }
+
+  function updateOrderControl() {
+    const currentQuantity = cart.get(currentCartKey())?.quantity || 0;
+    const isAdded = currentQuantity > 0;
+    quantityValue.textContent = String(currentQuantity || 1);
+    actions.classList.toggle('is-added', isAdded);
+    quantityControl.setAttribute('aria-hidden', String(!isAdded));
+    decrease.disabled = !isAdded;
+    increase.disabled = !isAdded;
+    add.setAttribute('aria-hidden', String(isAdded));
+    add.tabIndex = isAdded ? -1 : 0;
+    add.disabled = !hasValidPrice || isAdded;
+  }
+
+  function changeQuantity(change) {
+    const key = currentCartKey();
+    const current = cart.get(key);
+    if (!current) return;
+    const nextQuantity = current.quantity + change;
+    if (nextQuantity < 1) cart.delete(key);
+    else cart.set(key, { ...current, quantity: nextQuantity });
+    refreshCartUI([item]);
+    updateOrderControl();
+  }
+
+  noteInput.addEventListener('input', updateOrderControl);
+
+  function updateAddState() {
+    const value = selectedOption?.price ?? item.price;
+    hasValidPrice = value !== '' && value != null && Number.isFinite(Number(value));
+    updateOrderControl();
+  }
+
+  updatePrice();
+  updateAddState();
+  body.append(title, variantSummary);
+  body.append(details, noteLabel);
+  itemDialogContent.append(hero, body, actions);
+  itemDialog.classList.add('is-preparing');
+  lockItemDialogBackground();
+  itemDialog.showModal();
+  const dialogBounds = itemDialog.getBoundingClientRect();
+  const startScaleX = sourceBounds?.width > 0 ? sourceBounds.width / dialogBounds.width : 0.92;
+  const startScaleY = sourceBounds?.height > 0 ? sourceBounds.height / dialogBounds.height : 0.92;
+  const startX = sourceBounds
+    ? sourceBounds.left - dialogBounds.left
+    : dialogBounds.width * (1 - startScaleX) / 2;
+  const startY = sourceBounds
+    ? sourceBounds.top - dialogBounds.top
+    : dialogBounds.height * (1 - startScaleY) / 2;
+  itemDialog.style.setProperty('--item-dialog-start-x', `${startX}px`);
+  itemDialog.style.setProperty('--item-dialog-start-y', `${startY}px`);
+  itemDialog.style.setProperty('--item-dialog-start-scale-x', String(startScaleX));
+  itemDialog.style.setProperty('--item-dialog-start-scale-y', String(startScaleY));
+  itemDialog.classList.remove('is-preparing');
 }
 
 function renderOptionPicker(item) {
@@ -938,9 +1270,24 @@ function updateVariationProduct(item) {
   const selectedOption = item.options.find(option => option.id === selectedOptions.get(item.id));
   card.querySelector('.variation-picker').replaceWith(renderOptionPicker(item));
   card.querySelector('.variation-price').textContent = selectedOption ? `₹${selectedOption.price}` : '';
-  card.querySelector('.quantity-control, .add-button')
-    .replaceWith(renderQuantity(item, selectedOption || null));
+  updateProductCartControl(item, card);
   updateProductPhoto(card.querySelector('.product-photo'), item, selectedOption);
+}
+
+function updateProductCartControl(item, card) {
+  const productCard = card || [...menuRoot.querySelectorAll('.product-card')]
+    .find(candidate => candidate.dataset.itemId === item.id);
+  const control = productCard?.querySelector('.quantity-control, .add-button');
+  if (!control) return;
+  const selectedOption = item.options?.find(option => option.id === selectedOptions.get(item.id));
+  control.replaceWith(renderQuantity(item, selectedOption || null));
+}
+
+function refreshCartUI(items) {
+  renderCart();
+  for (const item of items) {
+    if (item) updateProductCartControl(item);
+  }
 }
 
 function updateProductPhoto(photo, item, selectedOption) {
@@ -1159,18 +1506,20 @@ function renderDietaryFilter() {
   }));
 }
 
-function cartKey(itemId, optionId) {
-  return `${itemId}:${optionId || 'base'}`;
+function cartKey(itemId, optionId, note = '') {
+  return JSON.stringify([itemId, optionId || '', note.trim()]);
 }
 
 function renderQuantity(item, option) {
-  const key = cartKey(item.id, option?.id);
-  const quantity = cart.get(key)?.quantity || 0;
+  const optionId = option?.id || '';
+  const matchingEntries = [...cart].filter(([, entry]) =>
+    entry.itemId === item.id && entry.optionId === optionId
+  );
+  const quantity = matchingEntries.reduce((total, [, entry]) => total + entry.quantity, 0);
   if (!quantity) {
     const add = button(text('add'), 'add-button', () => {
       if (item.options?.length && !option) return;
-      cart.set(key, { itemId: item.id, optionId: option?.id || '', quantity: 1 });
-      renderMenu();
+      adjustItemQuantity(item, option, 1);
     });
     add.disabled = Boolean(item.options?.length && !option);
     return add;
@@ -1178,20 +1527,42 @@ function renderQuantity(item, option) {
 
   const control = element('div', 'quantity-control');
   control.append(
-    button('−', 'quantity-button', () => changeQuantity(key, -1)),
+    button('−', 'quantity-button', () => adjustItemQuantity(item, option, -1)),
     element('span', 'quantity-value', String(quantity)),
-    button('+', 'quantity-button', () => changeQuantity(key, 1))
+    button('+', 'quantity-button', () => adjustItemQuantity(item, option, 1))
   );
   return control;
+}
+
+function adjustItemQuantity(item, option, amount) {
+  const optionId = option?.id || '';
+  const matchingEntries = [...cart].filter(([, entry]) =>
+    entry.itemId === item.id && entry.optionId === optionId
+  );
+  if (amount > 0) {
+    const key = cartKey(item.id, optionId);
+    const current = cart.get(key);
+    cart.set(key, {
+      itemId: item.id,
+      optionId,
+      quantity: (current?.quantity || 0) + 1,
+      note: ''
+    });
+  } else if (matchingEntries.length) {
+    changeQuantity(matchingEntries[matchingEntries.length - 1][0], -1);
+    return;
+  }
+  refreshCartUI([item]);
 }
 
 function changeQuantity(key, amount) {
   const entry = cart.get(key);
   if (!entry) return;
+  const item = getItemById(entry.itemId);
   const next = entry.quantity + amount;
   if (next > 0) cart.set(key, { ...entry, quantity: next });
   else cart.delete(key);
-  renderMenu();
+  refreshCartUI(item ? [item] : []);
 }
 
 function getItemById(id) {
@@ -1202,15 +1573,9 @@ function getItemById(id) {
   return null;
 }
 
-function renderCart() {
-  const bar = $('#cart-bar');
-  const rail = $('#categories');
-  const railWasAtBottom = rail.scrollTop + rail.clientHeight >= rail.scrollHeight - 2;
-  const summary = $('#cart-summary');
-  summary.replaceChildren();
+function getCartTotals() {
   let count = 0;
   let total = 0;
-
   for (const entry of cart.values()) {
     const item = getItemById(entry.itemId);
     if (!item) continue;
@@ -1218,7 +1583,16 @@ function renderCart() {
     count += entry.quantity;
     total += entry.quantity * (Number(option?.price ?? item.price) || 0);
   }
+  return { count, total };
+}
 
+function renderCart() {
+  const bar = $('#cart-bar');
+  const rail = $('#categories');
+  const railWasAtBottom = rail.scrollTop + rail.clientHeight >= rail.scrollHeight - 2;
+  const summary = $('#cart-summary');
+  summary.replaceChildren();
+  const { count, total } = getCartTotals();
   const hasItems = count > 0;
   bar.classList.toggle('is-visible', hasItems);
   document.body.classList.toggle('has-cart', hasItems);
@@ -1230,11 +1604,11 @@ function renderCart() {
   summary.append(element('small', '', text('ready')));
 }
 
-function openCartDialog() {
+function openCartDialog(focusTarget = null, statusMessage = '') {
   showDialog(dialog, dialogContent, text('yourCart'), text('cartHelp'), 'dialog-title');
+  dialog.classList.add('cart-dialog');
   const rows = element('div', 'cart-items');
-  let total = 0;
-  let count = 0;
+  const { count, total } = getCartTotals();
 
   for (const [key, entry] of cart) {
     const item = getItemById(entry.itemId);
@@ -1242,48 +1616,83 @@ function openCartDialog() {
     const option = item.options?.find(candidate => candidate.id === entry.optionId);
     const price = Number(option?.price ?? item.price) || 0;
     const row = element('section', 'cart-line');
+    row.dataset.cartKey = key;
     const details = element('div', 'cart-line-details');
-    details.append(element('strong', 'cart-line-name', item.name));
+    const heading = element('div', 'cart-line-heading');
+    heading.append(
+      element('strong', 'cart-line-name', item.name),
+      element('strong', 'cart-line-total', `₹${price * entry.quantity}`)
+    );
+    details.append(heading);
     if (option) details.append(element('span', 'cart-line-option', option.name));
-    details.append(element('span', 'cart-line-price', `₹${price} × ${entry.quantity} = ₹${price * entry.quantity}`));
+    if (entry.note) details.append(element('span', 'cart-line-note', `${text('noteForChef')}: ${entry.note}`));
+    details.append(element('span', 'cart-line-price', `₹${price} ${text('each')}`));
 
     const controls = element('div', 'cart-line-controls');
     const quantity = element('div', 'quantity-control');
+    const decrease = button('−', 'quantity-button', () => updateCartLine(key, -1));
+    decrease.setAttribute('aria-label', `${text('decreaseItemQuantity')} ${item.name}`);
+    decrease.dataset.cartAction = 'decrease';
+    const increase = button('+', 'quantity-button', () => updateCartLine(key, 1));
+    increase.setAttribute('aria-label', `${text('increaseItemQuantity')} ${item.name}`);
+    increase.dataset.cartAction = 'increase';
     quantity.append(
-      button('−', 'quantity-button', () => updateCartLine(key, -1)),
+      decrease,
       element('span', 'quantity-value', String(entry.quantity)),
-      button('+', 'quantity-button', () => updateCartLine(key, 1))
+      increase
     );
-    controls.append(quantity, button(text('remove'), 'button button-outline cart-remove', () => {
-      cart.delete(key);
-      renderMenu();
-      openCartDialog();
-    }));
+    const remove = button(text('remove'), 'button button-outline cart-remove', () => removeCartLine(key));
+    remove.setAttribute('aria-label', `${text('remove')} ${item.name}`);
+    controls.append(quantity, remove);
     row.append(details, controls);
     rows.append(row);
-    count += entry.quantity;
-    total += price * entry.quantity;
   }
 
   if (!count) rows.append(element('p', 'empty-state', text('cartEmpty')));
   const subtotal = element('div', 'cart-subtotal');
   subtotal.append(element('span', '', `${text('subtotal')} · ${count} ${count === 1 ? text('item') : text('items')}`));
   subtotal.append(element('strong', '', `₹${total}`));
+  dialogContent.append(rows, subtotal);
+  if (statusMessage) {
+    const status = element('p', 'dialog-status', statusMessage);
+    status.setAttribute('role', 'status');
+    dialogContent.append(status);
+  }
   const actions = element('div', 'dialog-actions');
-  actions.append(button(text('continueShopping'), 'button button-outline', () => dialog.close()));
+  actions.append(button(text('continueShopping'), 'button button-outline cart-dialog-continue', () => dialog.close()));
   const checkout = button(text('placeOrder'), 'button button-primary', () => {
     dialog.close();
     openOrderDialog();
   });
+  checkout.classList.add('cart-dialog-checkout');
   checkout.disabled = !count;
   actions.append(checkout);
-  dialogContent.append(rows, subtotal, actions);
-  if (!dialog.open) dialog.showModal();
+  dialogContent.append(actions);
+  if (!dialog.open) {
+    lockDialogBackground();
+    dialog.showModal();
+  }
+  if (focusTarget) {
+    const row = [...rows.querySelectorAll('.cart-line')].find(candidate => candidate.dataset.cartKey === focusTarget.key);
+    const target = row?.querySelector(`[data-cart-action="${focusTarget.action}"]`)
+      || rows.querySelector('.cart-line [data-cart-action="increase"]')
+      || dialogContent.querySelector('.cart-dialog-continue');
+    target?.focus({ preventScroll: true });
+  }
 }
 
 function updateCartLine(key, amount) {
   changeQuantity(key, amount);
-  openCartDialog();
+  openCartDialog({ key, action: amount > 0 ? 'increase' : 'decrease' });
+}
+
+function removeCartLine(key) {
+  const entry = cart.get(key);
+  if (!entry) return;
+  const item = getItemById(entry.itemId);
+  cart.delete(key);
+  refreshCartUI(item ? [item] : []);
+  openCartDialog({ key, action: 'remove' });
 }
 
 function orderMessage(details) {
@@ -1294,22 +1703,31 @@ function orderMessage(details) {
     const option = item.options?.find(candidate => candidate.id === entry.optionId);
     const optionText = option ? ` (${option.name})` : '';
     const price = option?.price ?? item.price;
-    lines.push(`${entry.quantity} × ${item.name}${optionText} · ₹${price}`);
+    lines.push(`${entry.quantity} × ${item.name}${optionText} · ₹${price}${entry.note ? `\n   ${text('chefNoteLabel')}: ${entry.note}` : ''}`);
   }
-  const greeting = 'Hello';
   const orderDetails = [
     `${text('orderType')}: ${text(details.orderType)}`,
     `${text('customerName')}: ${details.name || '-'}`,
     `${text('phoneLabel')}: ${details.phone}`
   ];
   if (details.orderType === 'delivery') orderDetails.push(`${text('addressLabel')}: ${details.address}`);
-  return `${greeting} ${menuData.title}! ${text('orderIntro')}\n\n${lines.join('\n')}\n\n${orderDetails.join('\n')}`;
+  return `Hello ${menuData.title}! ${text('orderIntro')}\n\n${lines.join('\n')}\n\n${orderDetails.join('\n')}`;
 }
 
 function openOrderDialog() {
   showDialog(dialog, dialogContent, text('orderTitle'), text('orderHelp'), 'dialog-title');
+  dialog.classList.add('checkout-dialog');
   const form = document.createElement('form');
   form.className = 'order-form';
+  form.id = 'order-details-form';
+  const { count, total } = getCartTotals();
+  const summary = element('div', 'checkout-summary');
+  summary.setAttribute('role', 'group');
+  summary.setAttribute('aria-label', text('orderSummary'));
+  summary.append(
+    element('span', '', `${count} ${count === 1 ? text('item') : text('items')}`),
+    element('strong', '', `${text('subtotal')} · ₹${total}`)
+  );
   const details = {
     name: localProfile?.name || '',
     phone: localProfile?.phone || '',
@@ -1318,9 +1736,8 @@ function openOrderDialog() {
   };
   const name = field(text('nameOptional'), details.name, value => { details.name = value; }, 'text', text('yourName'));
   const phone = field(text('phone'), details.phone, value => { details.phone = value; }, 'tel', text('yourPhone'));
+  configurePhoneInput(phone.input, digits => { details.phone = digits; });
   phone.input.required = true;
-  phone.input.inputMode = 'tel';
-  phone.input.autocomplete = 'tel';
   const address = element('label', 'field', text('address'));
   const addressInput = document.createElement('textarea');
   addressInput.value = details.address;
@@ -1351,16 +1768,18 @@ function openOrderDialog() {
   updateOrderType('delivery');
   const status = element('p', 'dialog-status');
   status.setAttribute('role', 'alert');
-  const actions = element('div', 'dialog-actions');
+  const actions = element('div', 'dialog-actions order-dialog-actions');
   actions.append(button(text('cancel'), 'button button-outline', () => dialog.close()));
   const submit = element('button', 'button button-primary', text('continueWhatsApp'));
   submit.type = 'submit';
+  submit.setAttribute('form', form.id);
   actions.append(submit);
-  form.append(orderTypeControl, name.label, phone.label, address, status, actions);
+  form.append(summary, orderTypeControl, name.label, phone.label, address, status);
   form.addEventListener('submit', event => {
     event.preventDefault();
-    const phoneDigits = details.phone.replace(/\D/g, '');
-    if (phoneDigits.length < 10 || (details.orderType === 'delivery' && !details.address.trim())) {
+    const phoneDigits = phone.input.value.replace(/\D/g, '');
+    details.phone = phoneDigits;
+    if (phoneDigits.length !== 10 || (details.orderType === 'delivery' && !details.address.trim())) {
       status.textContent = details.orderType === 'delivery' ? text('invalidDeliveryDetails') : text('invalidPhone');
       return;
     }
@@ -1370,13 +1789,14 @@ function openOrderDialog() {
       return;
     }
     submit.disabled = true;
-    const lines = Array.from(cart.values(), ({ itemId, optionId, quantity }) => {
+    const lines = Array.from(cart.values(), ({ itemId, optionId, quantity, note }) => {
       const item = currentMenuItem(itemId, true);
       const option = item?.options?.find(candidate => candidate.id === optionId);
       return {
         itemId,
         optionId,
         quantity,
+        note,
         itemName: item?.name || itemId,
         optionName: option?.name || '',
         itemImage: item?.image || '',
@@ -1388,9 +1808,11 @@ function openOrderDialog() {
     });
     window.location.assign(`https://wa.me/${shopNumber}?text=${encodeURIComponent(orderMessage(details))}`);
   });
-  dialogContent.append(form);
-  dialog.showModal();
-  name.input.focus();
+  dialogContent.append(form, actions);
+  if (!dialog.open) {
+    lockDialogBackground();
+    dialog.showModal();
+  }
 }
 
 async function start() {
@@ -1424,7 +1846,7 @@ async function start() {
     renderMenu();
     searchInput.focus();
   });
-  $('#view-cart').addEventListener('click', openCartDialog);
+  $('#view-cart').addEventListener('click', () => openCartDialog());
   $('#open-order').addEventListener('click', openOrderDialog);
   $('#reorder-button').addEventListener('click', openReorderDialog);
   $('#profile-button').addEventListener('click', openProfileDialog);
