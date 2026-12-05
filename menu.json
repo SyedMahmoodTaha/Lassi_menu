@@ -477,13 +477,6 @@
           "dietary": "veg"
         },
         {
-          "id": "extra-roti",
-          "name": "Extra Roti",
-          "price": 10,
-          "description": "",
-          "dietary": "veg"
-        },
-        {
           "id": "extra-sauce",
           "name": "Extra Sauce",
           "price": 30,
@@ -685,6 +678,13 @@
           "name": "Plate Shawarma",
           "price": 130,
           "image": "pictures/Shawarma.webp",
+          "description": "",
+          "dietary": "veg"
+        },
+        {
+          "id": "extra-roti",
+          "name": "Extra Roti",
+          "price": 10,
           "description": "",
           "dietary": "veg"
         },
@@ -1132,13 +1132,6 @@
           "dietary": "veg"
         },
         {
-          "id": "ice-5",
-          "name": "Ice 5",
-          "price": 5,
-          "description": "",
-          "dietary": "veg"
-        },
-        {
           "id": "ice-10",
           "name": "Ice 10",
           "price": 10,
@@ -1181,20 +1174,6 @@
           "dietary": "veg"
         },
         {
-          "id": "ice-40",
-          "name": "Ice 40",
-          "price": 40,
-          "description": "",
-          "dietary": "veg"
-        },
-        {
-          "id": "ice-45",
-          "name": "Ice 45",
-          "price": 45,
-          "description": "",
-          "dietary": "veg"
-        },
-        {
           "id": "ice-50",
           "name": "Ice 50",
           "price": 50,
@@ -1210,8 +1189,15 @@
         },
         {
           "id": "cone-ice",
-          "name": "Cone Ice",
+          "name": "Cone Ice 10",
           "price": 10,
+          "description": "",
+          "dietary": "veg"
+        },
+        {
+          "id": "cone-ice",
+          "name": "Cone Ice 20",
+          "price": 20,
           "description": "",
           "dietary": "veg"
         },
@@ -1230,220 +1216,10 @@
           "dietary": "veg"
         },
         {
-          "id": "cone-ice-50",
-          "name": "Cone Ice 50",
-          "price": 50,
-          "description": "",
-          "dietary": "veg"
-        },
-        {
-          "id": "ice-family-pack",
-          "name": "Ice Family Pack",
-          "price": 115,
-          "description": "",
-          "dietary": "veg"
-        },
-        {
-          "id": "family-pack-125",
-          "name": "Family Pack 125",
-          "price": 125,
-          "description": "",
-          "dietary": "veg"
-        },
-        {
-          "id": "ice-fp",
-          "name": "Ice Fp",
-          "price": 135,
-          "description": "",
-          "dietary": "veg"
-        },
-        {
-          "id": "ice-pf-150",
-          "name": "Ice Pf 150",
-          "price": 150,
-          "description": "",
-          "dietary": "veg"
-        },
-        {
-          "id": "ice-fp-160",
-          "name": "Ice Fp 160",
-          "price": 160,
-          "description": "",
-          "dietary": "veg"
-        },
-        {
-          "id": "ifp-190",
-          "name": "Ifp 190",
-          "price": 190,
-          "description": "",
-          "dietary": "veg"
-        },
-        {
-          "id": "amul-fp",
-          "name": "Amul Fp",
-          "price": 340,
-          "description": "",
-          "dietary": "veg"
-        },
-        {
-          "id": "ice-100",
-          "name": "Ice 100",
-          "price": 100,
-          "description": "",
-          "dietary": "veg"
-        },
-        {
-          "id": "amul-fp1",
-          "name": "Amul Fp1",
-          "price": 210,
-          "description": "",
-          "dietary": "veg"
-        },
-        {
-          "id": "family-pack-2-ltr-340",
-          "name": "Family Pack 2 Ltr 340",
-          "price": 340,
-          "description": "",
-          "dietary": "veg"
-        },
-        {
-          "id": "fp-vanila",
-          "name": "Fp Vanila",
-          "price": 199,
-          "description": "",
-          "dietary": "veg"
-        },
-        {
-          "id": "fp-butterscotch",
-          "name": "Fp Butterscotch",
-          "price": 225,
-          "description": "",
-          "dietary": "veg"
-        },
-        {
-          "id": "amul-fp-ice-130",
-          "name": "Amul Fp Ice  130",
-          "price": 130,
-          "description": "",
-          "dietary": "veg"
-        },
-        {
-          "id": "amul-fp-115",
-          "name": "Amul Fp 115",
-          "price": 115,
-          "description": "",
-          "dietary": "veg"
-        },
-        {
-          "id": "amulfp-120",
-          "name": "Amulfp 120",
-          "price": 120,
-          "description": "",
-          "dietary": "veg"
-        },
-        {
-          "id": "amul-fp-300",
-          "name": "Amul Fp 300",
-          "price": 300,
-          "description": "",
-          "dietary": "veg"
-        },
-        {
-          "id": "ice-55",
-          "name": "Ice 55",
-          "price": 55,
-          "description": "",
-          "dietary": "veg"
-        },
-        {
-          "id": "amultub-210",
-          "name": "Amultub 210",
-          "price": 210,
-          "description": "",
-          "dietary": "veg"
-        },
-        {
-          "id": "fp200",
-          "name": "Fp200",
-          "price": 200,
-          "description": "",
-          "dietary": "veg"
-        },
-        {
-          "id": "fp310",
-          "name": "Fp310",
-          "price": 310,
-          "description": "",
-          "dietary": "veg"
-        },
-        {
-          "id": "tub230",
-          "name": "Tub230",
-          "price": 230,
-          "description": "",
-          "dietary": "veg"
-        },
-        {
-          "id": "fp145",
-          "name": "Fp145",
-          "price": 145,
-          "description": "",
-          "dietary": "veg"
-        },
-        {
-          "id": "tub270",
-          "name": "Tub270",
-          "price": 270,
-          "description": "",
-          "dietary": "veg"
-        },
-        {
-          "id": "tub210",
-          "name": "Tub210",
-          "price": 210,
-          "description": "",
-          "dietary": "veg"
-        },
-        {
-          "id": "fp-105",
-          "name": "Fp 105",
-          "price": 105,
-          "description": "",
-          "dietary": "veg"
-        },
-        {
-          "id": "fp-180",
-          "name": "Fp 180",
-          "price": 180,
-          "description": "",
-          "dietary": "veg"
-        },
-        {
-          "id": "fp-135rs",
-          "name": "Fp 135rs",
-          "price": 135,
-          "description": "",
-          "dietary": "veg"
-        },
-        {
-          "id": "fp-170rs",
-          "name": "Fp 170rs",
-          "price": 170,
-          "description": "",
-          "dietary": "veg"
-        },
-        {
-          "id": "fp-225",
-          "name": "Fp 225",
-          "price": 225,
-          "description": "",
-          "dietary": "veg"
-        },
-        {
-          "id": "ice-125",
-          "name": "Ice 125",
-          "price": 125,
-          "description": "",
+          "id" "cone-ice-45",
+          "name":"Dark Chocolate Cone",
+          "price": 45,
+          "description":"",
           "dietary": "veg"
         }
       ]
