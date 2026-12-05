@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lassi-shop-app-v40';
+const CACHE_NAME = 'lassi-shop-app-v41';
 const APP_SHELL = [
   './Logo.png',
   './index.html',
@@ -36,7 +36,12 @@ self.addEventListener('fetch', event => {
 
   event.respondWith((async () => {
     try {
-      const response = await fetch(request);
+      const requestUrl = new URL(request.url);
+      const menuUrl = new URL('./menu.json', self.registration.scope);
+      const networkRequest = requestUrl.pathname === menuUrl.pathname
+        ? new Request(request, { cache: 'no-store' })
+        : request;
+      const response = await fetch(networkRequest);
       if (response.ok) {
         const cache = await caches.open(CACHE_NAME);
         await cache.put(request, response.clone());

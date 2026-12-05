@@ -42,7 +42,7 @@ Customers can continue ordering as guests or save a name, phone number, and addr
 - Set `whatsapp` in `menu.json` to the shop's international phone number using digits only, including the country code.
 - Publish the repository root with GitHub Pages; the app is served from the repository URL.
 - Use the browser's own **Install app** option on Android/desktop, or Safari's **Share → Add to Home Screen** on iPhone. Installation is not available from a `file://` URL.
-- When the app is resumed, it checks for service-worker updates and reloads once if a new worker takes control.
+- Menu changes are fetched from the network when the app opens and when it returns to the foreground or reconnects, so reinstalling is not needed to see updated prices. When the app is resumed, it also checks for service-worker updates and reloads once if a new worker takes control.
 - A theme button switches between light and dark mode. The selection is saved in the browser.
 - An in-page install suggestion appears each time the site opens in a browser unless it is already running as an installed app. Tapping **Install app** opens an **Install app / Cancel** confirmation. Choosing **Install app** starts the browser's native installation prompt when supported. Browsers that do not expose a native prompt show platform-specific steps instead. Browsers decide when their native prompt is available, so it cannot be forced on page load. On Brave, use the browser menu's **Install app** or **Add to Home screen** option when available; on iPhone, open the page in Safari and use **Share → Add to Home Screen**.
 

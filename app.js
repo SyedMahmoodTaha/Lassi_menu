@@ -1170,7 +1170,8 @@ function renderQuantity(item, option) {
     const add = button(text('add'), 'add-button', () => {
       if (item.options?.length && !option) return;
       cart.set(key, { itemId: item.id, optionId: option?.id || '', quantity: 1 });
-      renderMenu();
+      updateProductQuantity(item.id);
+      renderCart();
     });
     add.disabled = Boolean(item.options?.length && !option);
     return add;
@@ -1185,13 +1186,25 @@ function renderQuantity(item, option) {
   return control;
 }
 
+function updateProductQuantity(itemId) {
+  const card = [...menuRoot.querySelectorAll('.product-card')]
+    .find(productCard => productCard.dataset.itemId === itemId);
+  const item = getItemById(itemId);
+  const quantityControl = card?.querySelector('.quantity-control, .add-button');
+  if (!card || !item || !quantityControl) return;
+
+  const selectedOption = item.options?.find(option => option.id === selectedOptions.get(item.id));
+  quantityControl.replaceWith(renderQuantity(item, selectedOption || null));
+}
+
 function changeQuantity(key, amount) {
   const entry = cart.get(key);
   if (!entry) return;
   const next = entry.quantity + amount;
   if (next > 0) cart.set(key, { ...entry, quantity: next });
   else cart.delete(key);
-  renderMenu();
+  updateProductQuantity(entry.itemId);
+  renderCart();
 }
 
 function getItemById(id) {
@@ -1395,7 +1408,7 @@ function openOrderDialog() {
 
 async function start() {
   try {
-    const menuResponse = await fetch('./menu.json');
+    const menuResponse = await fetch('./menu.json', { cache: 'no-store' });
     if (!menuResponse.ok) throw new Error(`Could not load menu.json (${menuResponse.status}).`);
     menuData = await menuResponse.json();
   } catch (error) {
@@ -1445,6 +1458,25 @@ async function start() {
   renderCategories();
   renderMenu();
 
+  let menuRefreshInProgress = false;
+  const refreshMenu = async () => {
+    if (!navigator.onLine || menuRefreshInProgress) return;
+    menuRefreshInProgress = true;
+    try {
+      const response = await fetch('./menu.json', { cache: 'no-store' });
+      if (!response.ok) throw new Error(`Could not refresh menu.json (${response.status}).`);
+      const latestMenu = await response.json();
+      if (JSON.stringify(latestMenu) === JSON.stringify(menuData)) return;
+      menuData = latestMenu;
+      renderCategories();
+      renderMenu();
+    } catch (error) {
+      console.error('Menu refresh failed:', error);
+    } finally {
+      menuRefreshInProgress = false;
+    }
+  };
+
   if ('serviceWorker' in navigator && window.isSecureContext && location.protocol !== 'file:') {
     let firstControllerChange = !navigator.serviceWorker.controller;
     let updateCheckInProgress = false;
@@ -1464,11 +1496,21 @@ async function start() {
             .catch(error => console.error('Menu service worker update check failed:', error))
             .finally(() => { updateCheckInProgress = false; });
         };
-        document.addEventListener('visibilitychange', checkForUpdates);
-        window.addEventListener('pageshow', event => {
-          if (event.persisted) checkForUpdates();
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState !== 'visible') return;
+          refreshMenu();
+          checkForUpdates();
         });
-        window.addEventListener('online', checkForUpdates);
+        window.addEventListener('pageshow', event => {
+          if (event.persisted) {
+            refreshMenu();
+            checkForUpdates();
+          }
+        });
+        window.addEventListener('online', () => {
+          refreshMenu();
+          checkForUpdates();
+        });
       })
       .catch(error => console.error('Menu service worker registration failed:', error));
   }
