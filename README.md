@@ -1,6 +1,6 @@
 # Lassi Shop menu app
 
-This is a static, mobile-first English menu for GitHub Pages. It keeps the category rail and two-column product layout, sends orders to the shop's WhatsApp number, and can be installed from the browser when served over HTTPS.
+This is a static, mobile-first English menu for GitHub Pages. It uses a responsive product grid alongside the category rail, sends orders to the shop's WhatsApp number, and can be installed from the browser when served over HTTPS.
 
 ## Menu items and variations
 
@@ -33,9 +33,11 @@ For faster loading, existing menu photos are resized and served as WebP files fr
 
 For example, upload `pictures/mango-lassi.jpg` and add `"image": "pictures/mango-lassi.jpg"` to the Mango Lassi object in `menu.json`. For a variation, add `"image": "pictures/strawberry-scoop.jpg"` to that option object. Use the exact spelling and capitalization of each filename. Until a photo is uploaded, its category emoji remains visible.
 
+Selecting a product card opens its details, photo, configured variations, and an optional note for the kitchen. The full-width Add to order button morphs into quantity controls after the first add; the dialog keeps the page behind it locked until it closes. The dialog expands from the selected card and shrinks back to it using only transform and opacity, while deferred offscreen card rendering reduces work on phones. The note is included with the item in the cart, WhatsApp order, and saved reorder history. Cart lines show clear unit and line prices with aligned quantity and remove controls. Checkout includes the item count and subtotal; the WhatsApp message keeps its original format and labels kitchen notes separately as “Chef note.”
+
 ## Optional local profile and Reorder
 
-Customers can continue ordering as guests or save a name, phone number, and address in an optional profile. Profile details and Reorder history open on separate screens. Selecting a saved order opens a preview with item photos, variations, quantities, and current prices before it is added to the cart. Up to 10 recent order attempts and any saved profile are stored in the browser's IndexedDB on that device only; there is no sign-in, cloud backup, or cross-device sync. History displays item names, variations, and quantities for guest and profile orders. When continuing to WhatsApp, the app starts saving the order attempt while redirecting; the browser may interrupt that save, and the app cannot confirm whether a message was sent or an order was completed. Reorder uses current menu items and prices, skipping items or options that are no longer available. Customers can clear order history from the app; deleting a profile also clears its saved order history. Clearing browser/site data or removing the app may erase this local data.
+Customers can continue ordering as guests or save a name, phone number, and address in an optional profile. Phone fields accept up to 10 numeric digits and require a complete 10-digit number when saved or ordered. The cart, checkout, profile, and Reorder screens prevent the page behind them from scrolling and restore its previous position when closed. Profile details and Reorder history open on separate screens. Recent-order cards show compact summaries; reviewing one opens a preview with item photos, variations, quantities, and current prices. Reordering replaces the current cart only after confirmation. Up to 10 recent order attempts and any saved profile are stored in the browser's IndexedDB on that device only; there is no sign-in, cloud backup, or cross-device sync. History displays item names, variations, and quantities for guest and profile orders. When continuing to WhatsApp, the app starts saving the order attempt while redirecting; the browser may interrupt that save, and the app cannot confirm whether a message was sent or an order was completed. Reorder uses current menu items and prices, skipping items or options that are no longer available. Customers can clear order history from the app; deleting a profile also clears its saved order history. Clearing browser/site data or removing the app may erase this local data.
 
 ## Configure and publish
 
