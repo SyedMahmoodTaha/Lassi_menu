@@ -285,6 +285,14 @@
           "dietary": "non-veg"
         },
         {
+          "id": "extra-cheese",
+          "name": "Extra Cheese",
+          "price": 50,
+          "image" : "pictures/Extra_Cheese_50.jpeg",
+          "description": "Extra Cheese For Pizza",
+          "dietary": "veg"
+        },
+        {
           "id": "garlic-cheese-bread",
           "image": "pictures/Garlic_Bread_170.webp",
           "name": "Garlic Cheese Bread",
@@ -415,12 +423,13 @@
           "id": "chesse-shots",
           "name": "Chesse Shots",
           "price": 90,
+          "image":"pictures/CHeese_Shots_90.jpeg",
           "description": "Crispy, cheesy bites, perfect for a quick snack.",
           "dietary": "veg"
         },
         {
           "id": "chicken-loaded",
-          "image": "pictures/Chicken_Loaded_170.webp",
+          "image": "pictures/Chicken_Loaded_Fries_170.jpeg",
           "name": "Chicken Loaded",
           "price": 170,
           "description": "Delicious chicken prepared in two exciting flavors: classic or spicy Peri Peri.",
@@ -430,7 +439,7 @@
           "id": "chicken-loaded-no-fries",
           "name": "Chicken Loaded No Fries",
           "price": 190,
-          "image": "pictures/Chicken_Loaded_170.webp",
+          "image": "pictures/Chicken_Loaded_No_Fries_190.jpeg",
           "description": "",
           "dietary": "non-veg"
         },
@@ -438,7 +447,7 @@
           "id": "peri-peri-chicken-loaded",
           "name": "Peri Peri Chicken Loaded",
           "price": 190,
-          "image": "pictures/Chicken_Loaded_170.webp",
+          "image": "pictures/Peri_Chicken_Loaded_190.jpeg",
           "description": "Delicious chicken prepared in two exciting flavors: classic or spicy Peri Peri.",
           "dietary": "non-veg"
         },
@@ -447,16 +456,18 @@
           "name": "Chicken Popcorn",
           "price": null,
           "description": "",
-          "image": "pictures/Popcorn.webp",
+          "image": "pictures/Chicken_Popcorn_150.jpeg",
           "options": [
             {
               "id": "chicken-popcorn-small",
               "name": "Small",
+              "image":"pictures/Chicken_Popcorn_150.jpeg",
               "price": 150
             },
             {
               "id": "chicken-popcorn-large",
               "name": "Large",
+              "image":"pictures/Chicken_Popcorn_Large_290.jpeg",
               "price": 290
             }
           ],
@@ -466,20 +477,7 @@
           "id": "extra-mayonnaise",
           "name": "Extra Mayonnaise",
           "price": 30,
-          "description": "",
-          "dietary": "veg"
-        },
-        {
-          "id": "extra-cheese",
-          "name": "Extra Cheese",
-          "price": 50,
-          "description": "",
-          "dietary": "veg"
-        },
-        {
-          "id": "extra-sauce",
-          "name": "Extra Sauce",
-          "price": 30,
+          "image":"pictures/Mayo_30.jpeg",
           "description": "",
           "dietary": "veg"
         }
