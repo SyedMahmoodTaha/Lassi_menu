@@ -58,12 +58,6 @@ body {
   line-height: 1.4;
 }
 
-html.item-dialog-open,
-body.item-dialog-open {
-  overflow: hidden;
-  overscroll-behavior: none;
-}
-
 html.dialog-open,
 body.dialog-open {
   overflow: hidden;
@@ -77,12 +71,7 @@ body.dialog-open {
   width: 100%;
 }
 
-body.item-dialog-open {
-  position: fixed;
-  inset-inline: 0;
-  top: var(--item-dialog-scroll-top);
-  width: 100%;
-}
+
 
 :root[data-theme="dark"] body {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23ef6a79' stroke-opacity='.055' stroke-width='2'%3E%3Cpath d='M18 22c8-12 21-7 19 2-1 6-9 7-14 3m55 42c8-12 21-7 19 2-1 6-9 7-14 3M43 69l4-9 4 9 9 1-7 6 2 9-8-5-8 5 2-9-7-6zM70 18c5-6 12 1 7 6l-7 7-7-7c-5-5 2-12 7-6z'/%3E%3C/g%3E%3C/svg%3E");
@@ -599,73 +588,40 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 }
 
 .dialog-page { width: min(580px, calc(100% - 24px)); }
-.item-dialog {
-  --item-dialog-start-x: 0px;
-  --item-dialog-start-y: 0px;
-  --item-dialog-start-scale-x: .92;
-  --item-dialog-start-scale-y: .92;
+.item-page {
   --popup-accent: var(--red);
   --popup-cream: var(--paper);
   --popup-cream-deep: var(--red-soft);
   --popup-ink: var(--ink);
   --popup-muted: var(--muted);
   --popup-line: var(--line);
-  width: min(90vw, 560px);
-  height: min(90vh, 850px);
-  height: min(90dvh, 850px);
-  max-width: 90vw;
-  max-height: 90vh;
-  max-height: 90dvh;
-  border: 1px solid var(--popup-line);
-  border-radius: 22px;
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   background: var(--popup-cream);
   color: var(--popup-ink);
-  overflow: hidden;
-  box-shadow: 0 10px 28px rgba(111, 19, 30, .2);
-  transform-origin: top left;
 }
-.item-dialog.is-preparing {
-  animation: none !important;
-  opacity: 1;
-  transform: none;
-}
-.item-dialog[open] {
-  animation: item-dialog-expand-in 180ms cubic-bezier(.22, .61, .36, 1) both;
-}
-@keyframes item-dialog-expand-in {
-  from {
-    opacity: .35;
-    transform:
-      translate(var(--item-dialog-start-x), var(--item-dialog-start-y))
-      scale(var(--item-dialog-start-scale-x), var(--item-dialog-start-scale-y));
-  }
-  to { opacity: 1; transform: translate(0, 0) scale(1, 1); }
-}
-.item-dialog.is-closing {
-  animation: item-dialog-expand-out 145ms cubic-bezier(.4, 0, 1, 1) both;
-  pointer-events: none;
-}
-@keyframes item-dialog-expand-out {
-  from { opacity: 1; transform: translate(0, 0) scale(1, 1); }
-  to {
-    opacity: .35;
-    transform:
-      translate(var(--item-dialog-start-x), var(--item-dialog-start-y))
-      scale(var(--item-dialog-start-scale-x), var(--item-dialog-start-scale-y));
-  }
-}
-.item-dialog-content {
+.item-page[hidden] { display: none; }
+body.item-page-open { overflow: hidden; overscroll-behavior: none; }
+body.item-page-open .topbar,
+body.item-page-open .install-prompt,
+body.item-page-open .page-layout,
+body.item-page-open .cart-bar { display: none !important; }
+.item-page-content {
   display: grid;
-  width: 100%;
-  height: 100%;
-  min-height: 0;
-  grid-template-rows: minmax(210px, 36%) minmax(0, 1fr) auto;
+  width: min(100%, 980px);
+  min-height: 100dvh;
+  grid-template-rows: minmax(260px, 42dvh) minmax(0, 1fr) auto;
+  margin-inline: auto;
   padding: 0;
 }
 .item-dialog-hero {
   position: relative;
   z-index: 3;
-  min-height: 0;
+  min-height: 260px;
   overflow: visible;
   background: var(--popup-accent);
 }
@@ -696,7 +652,7 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
   position: absolute;
   z-index: 4;
   top: 24px;
-  right: -13%;
+  right: 0;
   display: grid;
   width: min(82%, 34vh, 322px);
   width: min(82%, 34dvh, 322px);
@@ -770,11 +726,10 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
   position: relative;
   z-index: 2;
   display: flex;
-  min-height: 0;
+  min-height: 220px;
   flex-direction: column;
   gap: 9px;
-  overflow-y: auto;
-  padding: 40px 22px 10px;
+  padding: 40px 22px 28px;
   border-top-left-radius: 60px;
   background: var(--popup-cream);
 }
@@ -821,12 +776,13 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 }
 .item-dialog-note:focus { outline: 3px solid var(--popup-cream-deep); border-color: var(--popup-muted); }
 .item-dialog-actions {
-  position: relative;
+  position: sticky;
+  bottom: 0;
   z-index: 2;
   display: grid;
   width: 100%;
   grid-template-columns: minmax(0, 1fr);
-  padding: 0 22px 20px;
+  padding: 0 22px max(20px, env(safe-area-inset-bottom));
   border-bottom-right-radius: 22px;
   border-bottom-left-radius: 22px;
   background: var(--popup-cream);
@@ -943,10 +899,7 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 .item-dialog-note::placeholder { color: #887e74; opacity: 1; }
 .order-preview-note { grid-column: 2; color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
 .dialog::backdrop { background: rgba(36,12,16,.55); }
-.dialog.item-dialog::backdrop { background: rgba(42, 9, 17, .68); backdrop-filter: none; }
 @media (prefers-reduced-motion: reduce) {
-  .item-dialog[open],
-  .item-dialog.is-closing { animation-duration: .01ms; }
   .item-dialog-add,
   .item-dialog-quantity,
   .item-dialog-quantity-button,
@@ -1073,20 +1026,8 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 }
 
 @media (max-width: 600px) {
-  .item-dialog {
-    position: fixed;
-    inset: 5vh auto auto 5vw;
-    inset: 5dvh auto auto 5vw;
-    width: 90vw;
-    height: 90vh;
-    height: 90dvh;
-    max-width: 90vw;
-    max-height: 90vh;
-    max-height: 90dvh;
-    margin: 0;
-    border-radius: 22px;
-  }
-  .item-dialog-content { grid-template-rows: minmax(200px, 36%) minmax(0, 1fr) auto; }
+  .item-page-content { grid-template-rows: minmax(200px, 36dvh) minmax(220px, 1fr) auto; }
+  .item-dialog-hero { min-height: 200px; }
   .item-dialog-header { top: 15px; left: 15px; }
   .item-dialog-back { width: 44px; height: 44px; flex-basis: 44px; }
   .item-dialog-body { gap: 8px; padding: 40px 20px 10px; }
@@ -1115,8 +1056,9 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 }
 
 @media (max-width: 600px) and (max-height: 720px) {
-  .item-dialog-content { grid-template-rows: minmax(190px, 35%) minmax(0, 1fr) auto; }
-  .item-dialog-photo { top: 0; right: -8%; width: min(70%, 32vh); width: min(70%, 32dvh); }
+  .item-page-content { grid-template-rows: minmax(190px, 35dvh) minmax(220px, 1fr) auto; }
+  .item-dialog-hero { min-height: 190px; }
+  .item-dialog-photo { top: 0; right: 0; width: min(70%, 32vh); width: min(70%, 32dvh); }
   .item-dialog-variants { top: 49%; left: 10px; gap: 3px; padding: 5px; }
   .item-variant-button { width: 40px; height: 40px; flex-basis: 40px; }
   .item-dialog-body { gap: 7px; padding: 31px 18px 8px; }
@@ -1128,8 +1070,9 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 }
 
 @media (max-width: 600px) and (max-height: 600px) {
-  .item-dialog-content { grid-template-rows: minmax(150px, 32%) minmax(0, 1fr) auto; }
-  .item-dialog-photo { right: -7%; width: min(62%, 30vh); width: min(62%, 30dvh); }
+  .item-page-content { grid-template-rows: minmax(150px, 32dvh) minmax(220px, 1fr) auto; }
+  .item-dialog-hero { min-height: 150px; }
+  .item-dialog-photo { right: 0; width: min(62%, 30vh); width: min(62%, 30dvh); }
   .item-dialog-variants { top: 47%; left: 9px; gap: 2px; padding: 4px; }
   .item-variant-button { width: 38px; height: 38px; flex-basis: 38px; }
   .item-dialog-body { gap: 6px; padding: 14px 16px 8px; }
@@ -1141,8 +1084,8 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 }
 
 @media (min-width: 601px) and (max-height: 600px) {
-  .item-dialog { width: min(90vw, 820px); max-width: min(90vw, 820px); }
-  .item-dialog-content { grid-template-rows: minmax(130px, 32%) minmax(0, 1fr) auto; }
+  .item-page-content { grid-template-rows: minmax(130px, 32dvh) minmax(220px, 1fr) auto; }
+  .item-dialog-hero { min-height: 130px; }
   .item-dialog-photo { top: 0; right: 14px; width: min(52%, 32vh); width: min(52%, 32dvh); }
   .item-dialog-variants {
     top: 18px;

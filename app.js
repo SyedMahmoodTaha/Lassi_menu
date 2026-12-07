@@ -5,14 +5,14 @@ const profileDialog = $('#profile-dialog');
 const profileDialogContent = $('#profile-dialog-content');
 const reorderDialog = $('#reorder-dialog');
 const reorderDialogContent = $('#reorder-dialog-content');
-const itemDialog = $('#item-dialog');
-const itemDialogContent = $('#item-dialog-content');
+const itemPage = $('#item-page');
+const itemPageContent = $('#item-page-content');
 const menuRoot = $('#menu');
 const cart = new Map();
 const selectedOptions = new Map();
 const preloadingMenuImages = new Map();
-let itemDialogScrollY = 0;
-let itemDialogCloseTimer;
+let itemPageScrollY = 0;
+let itemPageSourceCard = null;
 let dialogScrollY = 0;
 
 function lockDialogBackground() {
@@ -32,52 +32,17 @@ function unlockDialogBackground() {
   window.scrollTo(0, dialogScrollY);
 }
 
-function lockItemDialogBackground() {
-  if (document.body.classList.contains('item-dialog-open')) return;
-  itemDialogScrollY = window.scrollY;
-  document.body.style.setProperty('--item-dialog-scroll-top', `-${itemDialogScrollY}px`);
-  document.documentElement.classList.add('item-dialog-open');
-  document.body.classList.add('item-dialog-open');
+function closeItemPage() {
+  if (itemPage.hidden) return;
+  itemPage.hidden = true;
+  document.body.classList.remove('item-page-open');
+  window.scrollTo(0, itemPageScrollY);
+  itemPageSourceCard?.focus({ preventScroll: true });
+  itemPageSourceCard = null;
 }
 
-function unlockItemDialogBackground() {
-  if (!document.body.classList.contains('item-dialog-open')) return;
-  clearTimeout(itemDialogCloseTimer);
-  itemDialogCloseTimer = null;
-  itemDialog.classList.remove('is-closing');
-  itemDialog.classList.remove('is-preparing');
-  document.body.classList.remove('item-dialog-open');
-  document.documentElement.classList.remove('item-dialog-open');
-  document.body.style.removeProperty('--item-dialog-scroll-top');
-  itemDialog.style.removeProperty('--item-dialog-start-x');
-  itemDialog.style.removeProperty('--item-dialog-start-y');
-  itemDialog.style.removeProperty('--item-dialog-start-scale-x');
-  itemDialog.style.removeProperty('--item-dialog-start-scale-y');
-  window.scrollTo(0, itemDialogScrollY);
-}
-
-function closeItemDialog() {
-  if (!itemDialog.open || itemDialog.classList.contains('is-closing')) return;
-  itemDialog.classList.add('is-closing');
-
-  const finishClose = () => {
-    itemDialog.removeEventListener('animationend', onAnimationEnd);
-    clearTimeout(itemDialogCloseTimer);
-    itemDialogCloseTimer = null;
-    itemDialog.classList.remove('is-closing');
-    if (itemDialog.open) itemDialog.close();
-  };
-  const onAnimationEnd = event => {
-    if (event.target === itemDialog && event.animationName === 'item-dialog-expand-out') finishClose();
-  };
-  itemDialog.addEventListener('animationend', onAnimationEnd);
-  itemDialogCloseTimer = window.setTimeout(finishClose, 220);
-}
-
-itemDialog.addEventListener('close', unlockItemDialogBackground);
-itemDialog.addEventListener('cancel', event => {
-  event.preventDefault();
-  closeItemDialog();
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !itemPage.hidden) closeItemPage();
 });
 [dialog, profileDialog, reorderDialog].forEach(targetDialog => {
   targetDialog.addEventListener('close', unlockDialogBackground);
@@ -978,12 +943,12 @@ function renderProduct(category, item, imagePriority) {
   card.setAttribute('aria-label', `${text('viewDetails')}: ${item.name}`);
   card.addEventListener('click', event => {
     if (event.target instanceof Element && event.target.closest('button, input, textarea, select, .custom-dropdown')) return;
-    openItemDialog(category, item, card);
+    openItemPage(category, item, card);
   });
   card.addEventListener('keydown', event => {
     if (event.target !== card || (event.key !== 'Enter' && event.key !== ' ')) return;
     event.preventDefault();
-    openItemDialog(category, item, card);
+    openItemPage(category, item, card);
   });
   const name = item.name;
   const description = item.description || '';
@@ -1047,8 +1012,9 @@ function renderProduct(category, item, imagePriority) {
   return card;
 }
 
-function openItemDialog(category, item, sourceCard) {
-  const sourceBounds = sourceCard?.getBoundingClientRect();
+function openItemPage(category, item, sourceCard) {
+  itemPageScrollY = window.scrollY;
+  itemPageSourceCard = sourceCard;
   const options = item.options || [];
   const savedOption = options.find(option => option.id === selectedOptions.get(item.id));
   let selectedOption = savedOption || options[0] || null;
@@ -1057,7 +1023,7 @@ function openItemDialog(category, item, sourceCard) {
     if (!savedOption) updateVariationProduct(item);
   }
 
-  itemDialogContent.replaceChildren();
+  itemPageContent.replaceChildren();
   const hero = element('section', 'item-dialog-hero');
   const photo = element('div', 'item-dialog-photo');
   const fallback = element('span', 'item-dialog-fallback', category.emoji || '🍽️');
@@ -1080,7 +1046,7 @@ function openItemDialog(category, item, sourceCard) {
   setPhoto(selectedOption);
 
   const header = element('header', 'item-dialog-header');
-  const close = button('', 'item-dialog-back', closeItemDialog);
+  const close = button('', 'item-dialog-back', closeItemPage);
   close.setAttribute('aria-label', text('closeItemDetails'));
   const backIcon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   backIcon.setAttribute('viewBox', '0 0 24 24');
@@ -1222,24 +1188,11 @@ function openItemDialog(category, item, sourceCard) {
   updateAddState();
   body.append(title, variantSummary);
   body.append(details, noteLabel);
-  itemDialogContent.append(hero, body, actions);
-  itemDialog.classList.add('is-preparing');
-  lockItemDialogBackground();
-  itemDialog.showModal();
-  const dialogBounds = itemDialog.getBoundingClientRect();
-  const startScaleX = sourceBounds?.width > 0 ? sourceBounds.width / dialogBounds.width : 0.92;
-  const startScaleY = sourceBounds?.height > 0 ? sourceBounds.height / dialogBounds.height : 0.92;
-  const startX = sourceBounds
-    ? sourceBounds.left - dialogBounds.left
-    : dialogBounds.width * (1 - startScaleX) / 2;
-  const startY = sourceBounds
-    ? sourceBounds.top - dialogBounds.top
-    : dialogBounds.height * (1 - startScaleY) / 2;
-  itemDialog.style.setProperty('--item-dialog-start-x', `${startX}px`);
-  itemDialog.style.setProperty('--item-dialog-start-y', `${startY}px`);
-  itemDialog.style.setProperty('--item-dialog-start-scale-x', String(startScaleX));
-  itemDialog.style.setProperty('--item-dialog-start-scale-y', String(startScaleY));
-  itemDialog.classList.remove('is-preparing');
+  itemPageContent.append(hero, body, actions);
+  document.body.classList.add('item-page-open');
+  itemPage.hidden = false;
+  itemPage.scrollTop = 0;
+  close.focus({ preventScroll: true });
 }
 
 function renderOptionPicker(item) {
