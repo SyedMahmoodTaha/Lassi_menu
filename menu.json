@@ -14,7 +14,7 @@
           "name": "Chicken Burger Buy 1 Get 1",
           "price": 190,
           "image":"pictures/Chicken_Burger_1.jpeg",
-          "description": "",
+          "description": "A buy-one-get-one offer on chicken burgers.",
           "dietary": "non-veg"
         },
         {
@@ -22,7 +22,7 @@
           "name": "Veg Cheese Burger 1+1",
           "price": 140,
           "image":"pictures/Veg_burger_1.jpeg",
-          "description": "",
+          "description": "Two veg cheese burgers in this 1+1 offer.",
           "dietary": "veg"
         }
       ]
@@ -37,28 +37,28 @@
           "id": "chicken-sandwich-1-1",
           "name": "Chicken Sandwich 1+1",
           "price": 140,
-          "description": "",
+          "description": "Two chicken sandwiches in this 1+1 offer.",
           "dietary": "non-veg"
         },
         {
           "id": "paneer-sandwich-1-1",
           "name": "Paneer Sandwich 1+1",
           "price": 140,
-          "description": "",
+          "description": "Two paneer sandwiches in this 1+1 offer.",
           "dietary": "veg"
         },
         {
           "id": "corn-sandwich-1-1",
           "name": "Corn Sandwich 1+1",
           "price": 120,
-          "description": "",
+          "description": "Two corn sandwiches in this 1+1 offer.",
           "dietary": "veg"
         },
         {
           "id": "veg-cheese-sandwich-1-1",
           "name": "Veg Cheese Sandwich 1+1",
           "price": 120,
-          "description": "",
+          "description": "Two veg cheese sandwiches in this 1+1 offer.",
           "dietary": "veg"
         }
       ]
@@ -88,7 +88,7 @@
           "id": "3-veg-burger-1-fries-3-cd-s",
           "name": "3 Veg Burger + 1 Fries+ 3 Cold Drink(small)",
           "price": 390,
-          "description": "",
+          "description": "A combo with three veg burgers, fries, and three small cold drinks.",
           "image":"pictures/3Veg_Burger_Combo_390.webp",
           "dietary": "veg"
         },
@@ -97,7 +97,7 @@
           "name": "3chkn Burger+1fries+3cd(small)",
           "price": 470,
           "image":"pictures/3_Chicken_Burger_Combo_470.webp",
-          "description": "",
+          "description": "A combo with three chicken burgers, fries, and three small cold drinks.",
           "dietary": "non-veg"
         },
         {
@@ -105,7 +105,7 @@
           "name": "1 Veg Burger+ 1 Fries+ 1 Veg Sandwich + Cold Drink(small)",
           "price": 270,
           "image":"pictures/Veg_Burger_Sandwich_Combo_270.webp",
-          "description": "",
+          "description": "A combo with a veg burger, fries, a veg sandwich, and a small cold drink.",
           "dietary": "veg"
         },
         {
@@ -113,7 +113,7 @@
           "name": "1chkn Burger + 1ckn Sandwich + 1fries + 1cd(s)",
           "price": 300,
           "image": "pictures/Chicken_Burger_Chicken_Sandwich_Combo_470.webp",
-          "description": "",
+          "description": "A combo with a chicken burger, chicken sandwich, fries, and a small cold drink.",
           "dietary": "non-veg"
         },
         {
@@ -121,7 +121,7 @@
           "name": "1 Margherita(small) + 1 Fries + 1 Cold Drink(s)",
           "price": 220,
           "image":"pictures/Margarita_Combo_220.webp",
-          "description": "",
+          "description": "A small Margherita pizza combo with fries and a small cold drink.",
           "dietary": "veg"
         },
         {
@@ -129,7 +129,7 @@
           "name": "1 Veg Pizza(small) + 1 Fries + 1 Cold Drink(small)",
           "price": 230,
           "image":"pictures/Veg_Pizza_Combo_230.webp",
-          "description": "",
+          "description": "A small veg pizza combo with fries and a small cold drink.",
           "dietary": "veg"
         },
         {
@@ -200,7 +200,7 @@
           "name": "Corn Chesse Pizza",
           "price": null,
           "image":"pictures/Corn_Cheese_Pizza_250.webp",
-          "description": "",
+          "description": "Corn and cheese pizza, available in small or large.",
           "options": [
             {
               "id": "corn-chesse-pizza-small",
@@ -221,7 +221,7 @@
           "name": "Paneer Cheese Pizza",
           "price": null,
           "image":"pictures/Panner_Cheese_Pizza_250.webp",
-          "description": "",
+          "description": "Paneer and cheese pizza, available in small or large.",
           "options": [
             {
               "id": "paneer-cheese-pizza-small",
@@ -243,7 +243,7 @@
           "name": "Crispy Chicken Pizza",
           "price": null,
           "image": "pictures/Crispy_Chicken_Cheese_Pizza_410.webp",
-          "description": "",
+          "description": "Crispy chicken pizza, available in small or large.",
           "options": [
             {
               "id": "crispy-chicken-pizza-small",
@@ -432,7 +432,7 @@
           "image": "pictures/Chicken_Loaded_Fries_170.jpeg",
           "name": "Chicken Loaded",
           "price": 170,
-          "description": "Delicious chicken prepared in two exciting flavors: classic or spicy Peri Peri.",
+          "description": "Fries topped with chicken and sauce.",
           "dietary": "non-veg"
         },
         {
@@ -440,7 +440,7 @@
           "name": "Chicken Loaded No Fries",
           "price": 190,
           "image": "pictures/Chicken_Loaded_No_Fries_190.jpeg",
-          "description": "",
+          "description": "Chicken Loaded served without fries.",
           "dietary": "non-veg"
         },
         {
@@ -455,7 +455,7 @@
           "id": "chicken-popcorn",
           "name": "Chicken Popcorn",
           "price": null,
-          "description": "",
+          "description": "Chicken popcorn, available in small or large portions.",
           "image": "pictures/Chicken_Popcorn_150.jpeg",
           "options": [
             {
@@ -478,7 +478,7 @@
           "name": "Extra Mayonnaise",
           "price": 30,
           "image":"pictures/Mayo_30.jpeg",
-          "description": "",
+          "description": "A side of extra mayonnaise.",
           "dietary": "veg"
         }
       ]
@@ -492,7 +492,7 @@
           "id": "chicken-lolipop",
           "name": "Chicken Lolipop",
           "price": null,
-          "description": "",
+          "description": "Chicken lollipop, available in 4- or 6-piece portions.",
           "options": [
             {
               "id": "chicken-lolipop-4-pieces",
@@ -512,7 +512,7 @@
           "id": "chicken-wings",
           "name": "Chicken Wings",
           "price": null,
-          "description": "",
+          "description": "Chicken wings, available in 4- or 6-piece portions.",
           "options": [
             {
               "id": "chicken-wings-4-pieces",
@@ -532,7 +532,7 @@
           "id": "crispy-chicken-broast",
           "name": "Crispy Chicken Broast",
           "price": null,
-          "description": "",
+          "description": "Crispy chicken broast, available in 5- or 10-piece portions.",
           "options": [
             {
               "id": "crispy-chicken-broast-5-pieces",
@@ -560,7 +560,7 @@
           "name": "Extra Mayonnaise",
           "price": 30,
           "image":"pictures/Mayo_30.jpeg",
-          "description": "",
+          "description": "A side of extra mayonnaise.",
           "dietary": "veg"
         }
       ]
@@ -604,14 +604,14 @@
           "image": "pictures/Veg_2+1_Burger_260.webp",
           "name": "Veg Burger 2+1",
           "price": 260,
-          "description": "",
+          "description": "A 2+1 offer on veg burgers.",
           "dietary": "veg"
         },
         {
           "id": "chicken-burger-2-1",
           "name": "Chicken Burger 2+1",
           "price": 370,
-          "description": "",
+          "description": "A 2+1 offer on chicken burgers.",
           "image": "pictures/Chicken_2+1_Burger_370.webp",
           "dietary": "non-veg"
         },
@@ -619,7 +619,7 @@
           "id": "veg-burger",
           "name": "Veg Burger",
           "price": 90,
-          "description": "",
+          "description": "A classic veg burger.",
           "dietary": "veg"
         }
       ]
@@ -676,7 +676,7 @@
           "name": "Shawarma Roll",
           "price": 90,
           "image": "pictures/Shawarma.webp",
-          "description": "",
+          "description": "Shawarma served as a roll.",
           "dietary": "veg"
         },
         {
@@ -684,70 +684,70 @@
           "name": "Plate Shawarma",
           "price": 130,
           "image": "pictures/Shawarma.webp",
-          "description": "",
+          "description": "Shawarma served as a plate.",
           "dietary": "veg"
         },
         {
           "id": "extra-roti",
           "name": "Extra Roti",
           "price": 10,
-          "description": "",
+          "description": "Add an extra roti to your meal.",
           "dietary": "veg"
         },
         {
           "id": "paneer-paradise-roll",
           "name": "Paneer Paradise Roll",
           "price": 100,
-          "description": "",
+          "description": "Paneer Paradise filling served in a roll.",
           "dietary": "veg"
         },
         {
           "id": "chicken-tikka-roll",
           "name": "Chicken Tikka Roll",
           "price": 100,
-          "description": "",
+          "description": "Chicken tikka served in a roll.",
           "dietary": "non-veg"
         },
         {
           "id": "crispy-chicken-roll",
           "name": "Crispy Chicken Roll",
           "price": 100,
-          "description": "",
+          "description": "Crispy chicken served in a roll.",
           "dietary": "non-veg"
         },
         {
           "id": "only-chicken-shawerma",
           "name": "Only Chicken Shawerma",
           "price": 110,
-          "description": "",
+          "description": "Chicken shawarma served without a roll.",
           "dietary": "non-veg"
         },
         {
           "id": "only-chicken-roll",
           "name": "Only Chicken Roll",
           "price": 110,
-          "description": "",
+          "description": "A chicken roll with chicken filling.",
           "dietary": "non-veg"
         },
         {
           "id": "shawarma-offer",
           "name": "Shawarma Offer",
           "price": 150,
-          "description": "",
+          "description": "A special shawarma offer. Check with the shop for included items.",
           "dietary": "non-veg"
         },
         {
           "id": "khabus",
           "name": "Khabus",
           "price": 10,
-          "description": "",
+          "description": "Khabus bread, available as an extra.",
           "dietary": "veg"
         },
         {
           "id": "only-chicken-plate-shawarma",
           "name": "Only Chicken Plate Shawarma",
           "price": 170,
-          "description": "",
+          "description": "Chicken shawarma served on a plate without a roll.",
           "dietary": "non-veg"
         }
       ]
@@ -970,7 +970,7 @@
           "image": "pictures/Grape_Pulpy_60.webp",
           "name": "Grape Pulpy",
           "price": 60,
-          "description": "",
+          "description": "A pulpy grape drink.",
           "dietary": "veg"
         },
         {
@@ -978,7 +978,7 @@
           "name": "Pulpy Grape 2+1",
           "price": 130,
           "image": "pictures/Grape_Pulpy_60.webp",
-          "description": "",
+          "description": "A 2+1 offer on pulpy grape drinks.",
           "dietary": "veg"
         },
         {
@@ -986,7 +986,7 @@
           "image": "pictures/Grape_Pulpy_60.webp",
           "name": "Grape Pulpy1",
           "price": 60,
-          "description": "",
+          "description": "A pulpy grape drink.",
           "dietary": "veg"
         },
         {
@@ -994,14 +994,14 @@
           "name": "Grape Pulpy Buy 2 Get 1",
           "price": 130,
           "image": "pictures/Grape_Pulpy_60.webp",
-          "description": "",
+          "description": "Buy two pulpy grape drinks and get one extra.",
           "dietary": "veg"
         },
         {
           "id": "grape-pulpy-full-pack",
           "name": "Grape Pulpy Full Pack",
           "price": 290,
-          "description": "",
+          "description": "A full pack of pulpy grape drink.",
           "dietary": "veg"
         }
       ]
@@ -1141,91 +1141,91 @@
           "id": "ice-10",
           "name": "Ice 10",
           "price": 10,
-          "description": "",
+          "description": "An ice cream serving priced at ₹10.",
           "dietary": "veg"
         },
         {
           "id": "ice-15",
           "name": "Ice 15",
           "price": 15,
-          "description": "",
+          "description": "An ice cream serving priced at ₹15.",
           "dietary": "veg"
         },
         {
           "id": "ice-20",
           "name": "Ice 20",
           "price": 20,
-          "description": "",
+          "description": "An ice cream serving priced at ₹20.",
           "dietary": "veg"
         },
         {
           "id": "ice-25",
           "name": "Ice 25",
           "price": 25,
-          "description": "",
+          "description": "An ice cream serving priced at ₹25.",
           "dietary": "veg"
         },
         {
           "id": "ice-30",
           "name": "Ice 30",
           "price": 30,
-          "description": "",
+          "description": "An ice cream serving priced at ₹30.",
           "dietary": "veg"
         },
         {
           "id": "ice-35",
           "name": "Ice 35",
           "price": 35,
-          "description": "",
+          "description": "An ice cream serving priced at ₹35.",
           "dietary": "veg"
         },
         {
           "id": "ice-50",
           "name": "Ice 50",
           "price": 50,
-          "description": "",
+          "description": "An ice cream serving priced at ₹50.",
           "dietary": "veg"
         },
         {
           "id": "ice-60",
           "name": "Ice 60",
           "price": 60,
-          "description": "",
+          "description": "An ice cream serving priced at ₹60.",
           "dietary": "veg"
         },
         {
           "id": "cone-ice",
           "name": "Cone Ice 10",
           "price": 10,
-          "description": "",
+          "description": "An ice cream cone priced at ₹10.",
           "dietary": "veg"
         },
         {
           "id": "cone-ice",
           "name": "Cone Ice 20",
           "price": 20,
-          "description" : "",
+          "description" : "An ice cream cone priced at ₹20.",
           "dietary": "veg"
         },
         {
           "id": "cone-ice-30",
           "name": "Cone Ice 30",
           "price": 30,
-          "description": "",
+          "description": "An ice cream cone priced at ₹30.",
           "dietary": "veg"
         },
         {
           "id": "cone-ice-35",
           "name": "Cone Ice 35",
           "price": 35,
-          "description": "",
+          "description": "An ice cream cone priced at ₹35.",
           "dietary": "veg"
         },
         {
           "id":"cone-ice-45",
           "name":"Dark Chocolate Cone",
           "price": 45,
-          "description":"",
+          "description":"Dark chocolate ice cream served in a cone.",
           "dietary": "veg"
         }
       ]
@@ -1905,14 +1905,14 @@
           "id": "green-pista",
           "name": "Green Pista",
           "price": 70,
-          "description": "",
+          "description": "A green pista-flavoured drink.",
           "dietary": "veg"
         },
         {
           "id": "master-shake",
           "name": "Master Shake",
           "price": null,
-          "description": "",
+          "description": "Choose chocolate, butterscotch, mango, strawberry, or vanilla.",
           "image": "pictures/Maste_Shake.webp",
           "options": [
             {
@@ -1948,7 +1948,7 @@
           "image": "pictures/Anjeer_shake_130.webp",
           "name": "Anjeer Shake",
           "price": 130,
-          "description": "",
+          "description": "A shake with anjeer (fig) flavour.",
           "dietary": "veg"
         },
         {
@@ -1956,7 +1956,7 @@
           "image": "pictures/KitKat_Shake_100.webp",
           "name": "Kit Kat Shake",
           "price": 100,
-          "description": "",
+          "description": "A shake with Kit Kat flavour.",
           "dietary": "veg"
         }
       ]
@@ -1991,7 +1991,7 @@
           "id": "mango-kulfi",
           "name": "Mango Kulfi",
           "price": 50,
-          "description": "",
+          "description": "Mango-flavoured kulfi.",
           "dietary": "veg"
         }
       ]
@@ -2061,7 +2061,7 @@
           "id": "pepsi",
           "name": "Pepsi",
           "price": null,
-          "description": "",
+          "description": "Pepsi soft drink, available in several sizes.",
           "options": [
             {
               "id": "pepsi-small",
@@ -2090,7 +2090,7 @@
           "id": "coca-cola",
           "name": "Coca Cola",
           "price": null,
-          "description": "",
+          "description": "Coca-Cola soft drink, available in several sizes.",
           "options": [
             {
               "id": "coca-cola-small",
@@ -2141,7 +2141,7 @@
           "id": "thumsup",
           "name": "Thumsup",
           "price": null,
-          "description": "",
+          "description": "Thums Up soft drink, available in several sizes.",
           "options": [
             {
               "id": "thumsup-small",
@@ -2165,21 +2165,21 @@
           "id": "maaza-10",
           "name": "Maaza 10",
           "price": 10,
-          "description": "",
+          "description": "Maaza mango drink.",
           "dietary": "veg"
         },
         {
           "id": "monster",
           "name": "Monster",
           "price": 125,
-          "description": "",
+          "description": "Monster energy drink.",
           "dietary": "veg"
         },
         {
           "id": "mountain-dew",
           "name": "Mountain Dew",
           "price": null,
-          "description": "",
+          "description": "Mountain Dew soft drink, available in small or large.",
           "options": [
             {
               "id": "mountain-dew-small",
@@ -2198,35 +2198,35 @@
           "id": "7-up",
           "name": "7 Up",
           "price": 20,
-          "description": "",
+          "description": "7 Up lemon-lime soft drink.",
           "dietary": "veg"
         },
         {
           "id": "sting",
           "name": "Sting",
           "price": 20,
-          "description": "",
+          "description": "Sting energy drink.",
           "dietary": "veg"
         },
         {
           "id": "limca",
           "name": "Limca",
           "price": 20,
-          "description": "",
+          "description": "Limca lemon-lime soft drink.",
           "dietary": "veg"
         },
         {
           "id": "redbull",
           "name": "Redbull",
           "price": 125,
-          "description": "",
+          "description": "Red Bull energy drink.",
           "dietary": "veg"
         },
         {
           "id": "mango-slice",
           "name": "Mango Slice",
           "price": null,
-          "description": "",
+          "description": "Slice mango drink, available in small or regular.",
           "options": [
             {
               "id": "mango-slice-small",
@@ -2245,56 +2245,56 @@
           "id": "sprite",
           "name": "Sprite",
           "price": 20,
-          "description": "",
+          "description": "Sprite lemon-lime soft drink.",
           "dietary": "veg"
         },
         {
           "id": "sprite-1-ltr",
           "name": "Sprite 1 Ltr",
           "price": 50,
-          "description": "",
+          "description": "A 1-litre Sprite bottle.",
           "dietary": "veg"
         },
         {
           "id": "pepsi-tin",
           "name": "Pepsi Tin",
           "price": 70,
-          "description": "",
+          "description": "Pepsi in a can.",
           "dietary": "veg"
         },
         {
           "id": "energy-drink-60rs",
           "name": "Energy Drink 60rs",
           "price": 60,
-          "description": "",
+          "description": "An energy drink priced at ₹60.",
           "dietary": "veg"
         },
         {
           "id": "slice-70",
           "name": "Slice 70",
           "price": 70,
-          "description": "",
+          "description": "Slice mango drink priced at ₹70.",
           "dietary": "veg"
         },
         {
           "id": "slice-95",
           "name": "Slice 95",
           "price": 95,
-          "description": "",
+          "description": "Slice mango drink priced at ₹95.",
           "dietary": "veg"
         },
         {
           "id": "sting-30",
           "name": "Sting 30",
           "price": 30,
-          "description": "",
+          "description": "Sting energy drink priced at ₹30.",
           "dietary": "veg"
         },
         {
           "id": "orange-pulpy",
           "name": "Orange Pulpy",
           "price": 25,
-          "description": "",
+          "description": "A pulpy orange drink.",
           "dietary": "veg"
         }
       ]

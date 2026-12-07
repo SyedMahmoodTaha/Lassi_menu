@@ -1067,11 +1067,8 @@ function openItemPage(category, item, sourceCard) {
   if (options.length) {
     variants.setAttribute('role', 'group');
     variants.setAttribute('aria-label', text('chooseOption'));
-    const sizeLabels = { small: 'S', medium: 'M', large: 'L', regular: 'R' };
     for (const option of options) {
-      const shortName = sizeLabels[option.name.trim().toLowerCase()]
-        || option.name.trim().slice(0, 2).toUpperCase();
-      const variant = button(shortName, 'item-variant-button', () => {
+      const variant = button(`${option.name} · ₹${option.price}`, 'item-variant-button', () => {
         selectedOption = option;
         selectedOptions.set(item.id, option.id);
         variants.querySelectorAll('.item-variant-button').forEach(node => {
@@ -1089,18 +1086,28 @@ function openItemPage(category, item, sourceCard) {
     }
   }
   hero.append(photo, header);
-  if (options.length) hero.append(variants);
 
   const body = element('div', 'item-dialog-body');
+  const meta = element('div', 'item-dialog-meta');
+  meta.append(element('span', 'item-dialog-category', `${category.emoji || '🍽️'} ${category.name}`));
+  if (item.dietary === 'veg' || item.dietary === 'non-veg') {
+    const dietary = element('span', 'item-dialog-dietary');
+    const markerClass = item.dietary === 'veg' ? 'dietary-marker--veg' : 'dietary-marker--non-veg';
+    const marker = element('span', `dietary-marker ${markerClass}`);
+    marker.setAttribute('aria-hidden', 'true');
+    dietary.append(marker, document.createTextNode(item.dietary === 'veg' ? text('veg') : text('nonVeg')));
+    meta.append(dietary);
+  }
   const title = element('h2', 'item-dialog-title', item.name);
   title.id = 'item-dialog-title';
   const variantSummary = element('p', 'item-dialog-variant-summary');
   const price = element('span', 'item-dialog-cta-price');
   const updatePrice = () => {
     const value = selectedOption?.price ?? item.price;
-    price.textContent = value !== '' && value != null ? `₹${value}` : text('priceUnavailable');
+    const hasPrice = value !== '' && value != null && Number.isFinite(Number(value));
+    price.textContent = hasPrice ? `₹${value}` : text('priceUnavailable');
     variantSummary.textContent = selectedOption
-      ? `${selectedOption.name}${item.size ? ` · ${item.size}` : ` · ₹${selectedOption.price}`}`
+      ? `${selectedOption.name}${item.size ? ` · ${item.size}` : ''}`
       : item.size || '';
     variantSummary.hidden = !variantSummary.textContent;
   };
@@ -1186,7 +1193,8 @@ function openItemPage(category, item, sourceCard) {
 
   updatePrice();
   updateAddState();
-  body.append(title, variantSummary);
+  body.append(meta, title, variantSummary);
+  if (options.length) body.append(variants);
   body.append(details, noteLabel);
   itemPageContent.append(hero, body, actions);
   document.body.classList.add('item-page-open');

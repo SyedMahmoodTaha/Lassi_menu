@@ -1,6 +1,6 @@
 # Lassi Shop menu app
 
-This is a static, mobile-first English menu for GitHub Pages. It uses a responsive product grid alongside the category rail, sends orders to the shop's WhatsApp number, and can be installed from the browser when served over HTTPS.
+This is a static, mobile-first English menu for GitHub Pages, with optional Firebase Hosting deployment. It uses a responsive product grid alongside the category rail, sends orders to the shop's WhatsApp number, and can be installed from the browser when served over HTTPS.
 
 ## Menu items and variations
 
@@ -43,6 +43,7 @@ Customers can continue ordering as guests or save a name, phone number, and addr
 
 - Set `whatsapp` in `menu.json` to the shop's international phone number using digits only, including the country code.
 - Publish the repository root with GitHub Pages; the app is served from the repository URL.
+- To also publish at a Firebase `web.app` URL with automatic GitHub deployments, follow [Firebase Hosting setup](./Firebase%20Hosting%20Setup.pdf). The repository includes `firebase.json`; connect the Firebase project and GitHub repository once, then pushes to the selected production branch deploy the site.
 - Use the browser's own **Install app** option on Android/desktop, or Safari's **Share → Add to Home Screen** on iPhone. Installation is not available from a `file://` URL.
 - Menu changes are fetched from the network when the app opens and when it returns to the foreground or reconnects, so reinstalling is not needed to see updated prices. When the app is resumed, it also checks for service-worker updates and reloads once if a new worker takes control.
 - A theme button switches between light and dark mode. The selection is saved in the browser.
