@@ -587,7 +587,6 @@
       "items": [
         {
           "id": "veg-chesse-burger",
-          "image": "pictures/Veg_Cheese_Burger_100.webp",
           "name": "Veg Chesse Burger",
           "image":"pictures/Veg_Cheese_Burger_100.jpeg",
           "price": 100,
