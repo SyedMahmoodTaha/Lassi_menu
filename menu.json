@@ -492,6 +492,7 @@
           "id": "chicken-lolipop",
           "name": "Chicken Lolipop",
           "price": null,
+          "image":"pictures/Chicken_Lollipop_4_190.jpeg",
           "description": "Chicken lollipop, available in 4- or 6-piece portions.",
           "options": [
             {
