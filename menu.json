@@ -589,6 +589,7 @@
           "id": "veg-chesse-burger",
           "image": "pictures/Veg_Cheese_Burger_100.webp",
           "name": "Veg Chesse Burger",
+          "image":"pictures/Veg_Cheese_Burger_100.jpeg",
           "price": 100,
           "description": "A delicious vegetarian cheese burger.",
           "dietary": "veg"
@@ -597,6 +598,7 @@
           "id": "veg-burger",
           "name": "Veg Burger(Without Cheese)",
           "price": 90,
+          "image":"pictures/Veg_burger_90.jpeg",
           "description": "A classic veg burger Without Cheese.",
           "dietary": "veg"
         },
@@ -604,6 +606,7 @@
           "id": "chicken-cheese-burger",
           "name": "Chicken Cheese Burger",
           "price": 140,
+          "image":"pictures/Chicken_Cheese_Burger_140.jpeg",
           "description": "A savory chicken cheese burger.",
           "dietary": "non-veg"
         },
@@ -611,6 +614,7 @@
           "id": "veg-chesse-burger-jumbo",
           "name": "Veg Chesse Burger Jumbo",
           "price": 140,
+          "image":"pictures/Veg_Burger_Jumbo_140.jpeg",
           "description": "A larger vegetarian cheese burger.",
           "dietary": "veg"
         },
@@ -618,6 +622,7 @@
           "id": "chicken-cheese-burger-jumbo",
           "name": "Chicken Cheese Burger Jumbo",
           "price": 200,
+          "image":"pictures/Chicken_Burger_Jumbo_200.jpeg",
           "description": "A larger savory chicken cheese burger.",
           "dietary": "non-veg"
         },
