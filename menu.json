@@ -492,17 +492,19 @@
           "id": "chicken-lolipop",
           "name": "Chicken Lolipop",
           "price": null,
-          "image":"pictures/Chicken_Lollipop_4_190.jpeg",
+          "image":"pictures/Chicken_Lollipop_6_250.jpeg",
           "description": "Chicken lollipop, available in 4- or 6-piece portions.",
           "options": [
             {
               "id": "chicken-lolipop-4-pieces",
               "name": "4 Pieces",
+              "image":"pictures/Chicken_Lollipop_4_190.jpeg",
               "price": 190
             },
             {
               "id": "chicken-lolipop-6-pieces",
               "name": "6 Pieces",
+              "image":"pictures/Chicken_Lollipop_6_250.jpeg",
               "price": 250
             }
           ],
@@ -512,20 +514,22 @@
           "id": "chicken-wings",
           "name": "Chicken Wings",
           "price": null,
+          "image":"pictures/Chicken_Wings_6_210.jpeg",
           "description": "Chicken wings, available in 4- or 6-piece portions.",
           "options": [
             {
               "id": "chicken-wings-4-pieces",
               "name": "4 Pieces",
+              "image":"pictures/Chicken_Wings_4_170.jpeg",
               "price": 170
             },
             {
               "id": "chicken-wings-6-pieces",
               "name": "6 Pieces",
+              "image":"pictures/Chicken_Wings_6_210.jpeg",
               "price": 210
             }
           ],
-          "image": "pictures/Chicken_Wings_4_6.webp",
           "dietary": "non-veg"
         },
         {
