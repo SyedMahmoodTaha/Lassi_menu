@@ -536,16 +536,19 @@
           "id": "crispy-chicken-broast",
           "name": "Crispy Chicken Broast",
           "price": null,
+          "image":"pictures/Chicken_Broast_530.jpeg",
           "description": "Crispy chicken broast, available in 5- or 10-piece portions.",
           "options": [
             {
               "id": "crispy-chicken-broast-5-pieces",
               "name": "5 Pieces",
+              "image":"pictures/Chicken_Broast_290.jpeg",
               "price": 290
             },
             {
               "id": "crispy-chicken-broast-10-pieces",
               "name": "10 Pieces",
+              "image":"pictures/Chicken_Broast_530.jpeg",
               "price": 530
             }
           ],
@@ -556,13 +559,14 @@
           "name": "Crispy Fried Strips",
           "price": 170,
           "description": "Fried Strips",
-          "image": "pictures/Strips_4pc_170.webp",
+          "image": "pictures/Strips_170.jpeg",
           "dietary": "non-veg"
         },
         {
           "id":"chicken-leg-piece-2",
           "name":"Chicken Leg Piece",
           "price": 170,
+          "image":"pictures/Leg_2_170.jpeg",
           "description":"2 Pieces Of Juicy Leg Pieces",
           "dietary":"non-veg"
         },
