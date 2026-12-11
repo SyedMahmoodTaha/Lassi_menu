@@ -31,7 +31,7 @@
       "id": "todays-offers-Sandwich",
       "name": "Today's Offers",
       "emoji": "🔥",
-      "visible": true,
+      "visible": false,
       "items": [
       {
           "id": "chicken-sandwich-1-1",
