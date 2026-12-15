@@ -37,6 +37,11 @@ function unlockDialogBackground() {
 
 function closeItemPage() {
   if (itemPage.hidden) return;
+  itemPage.querySelectorAll('video').forEach(video => {
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+  });
   itemPage.hidden = true;
   document.body.classList.remove('item-page-open');
   window.scrollTo(0, itemPageScrollY);
@@ -209,6 +214,10 @@ function scoreMenuItem(category, item, queryTokens) {
 
 function menuImagePath(item, option, line = {}) {
   return option?.image || line.optionImage || item?.image || line.itemImage || '';
+}
+
+function menuVideoPath(item, option) {
+  return option?.video || item?.video || '';
 }
 
 function imageSource(imagePath) {
@@ -1050,17 +1059,55 @@ function openItemPage(category, item, sourceCard) {
   photo.append(fallback);
 
   const setPhoto = option => {
-    photo.querySelectorAll('img').forEach(image => image.remove());
+    photo.querySelectorAll('video').forEach(video => {
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+    });
+    photo.replaceChildren(fallback);
     fallback.hidden = false;
     const imagePath = menuImagePath(item, option);
-    if (!imagePath) return;
-    const image = document.createElement('img');
-    image.alt = option ? `${item.name} - ${option.name}` : item.name;
-    image.decoding = 'async';
-    image.addEventListener('load', () => { fallback.hidden = true; }, { once: true });
-    image.addEventListener('error', () => image.remove(), { once: true });
-    image.src = imageSource(imagePath);
-    photo.append(image);
+    let image = null;
+    if (imagePath) {
+      image = document.createElement('img');
+      image.alt = option ? `${item.name} - ${option.name}` : item.name;
+      image.decoding = 'async';
+      image.addEventListener('load', () => {
+        if (!photo.contains(image)) return;
+        fallback.hidden = true;
+      }, { once: true });
+      image.addEventListener('error', () => {
+        if (!photo.contains(image)) return;
+        image.remove();
+      }, { once: true });
+      image.src = imageSource(imagePath);
+      photo.append(image);
+    }
+
+    const videoPath = menuVideoPath(item, option);
+    if (!videoPath) return;
+    const video = document.createElement('video');
+    video.setAttribute('aria-label', option ? `${item.name} - ${option.name}` : item.name);
+    video.autoplay = true;
+    video.controls = true;
+    video.loop = true;
+    video.muted = true;
+    video.playsInline = true;
+    video.preload = 'metadata';
+    video.hidden = true;
+    if (imagePath) video.poster = imageSource(imagePath);
+    video.addEventListener('loadeddata', () => {
+      if (!photo.contains(video)) return;
+      video.hidden = false;
+      if (image) image.hidden = true;
+      fallback.hidden = true;
+    }, { once: true });
+    video.addEventListener('error', () => {
+      if (!photo.contains(video)) return;
+      video.remove();
+    }, { once: true });
+    video.src = imageSource(videoPath);
+    photo.append(video);
   };
   setPhoto(selectedOption);
 

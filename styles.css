@@ -655,13 +655,19 @@ body.item-page-open .cart-bar { display: none !important; }
   place-items: center;
   background: var(--popup-accent);
 }
-.item-dialog-photo img {
+.item-dialog-photo img,
+.item-dialog-photo video {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+}
+.item-dialog-photo img {
   padding: 14px;
   object-fit: contain;
+}
+.item-dialog-photo video {
+  object-fit: cover;
 }
 .item-dialog-fallback {
   display: grid;
