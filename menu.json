@@ -74,6 +74,7 @@
           "price": 160,
           "image": "pictures/Veg_Burger_Combo.webp",
           "description": "Combo: veg cheese burger, fries, and cold drink.",
+          "video": "Videos(Menu)/Demo.mp4",
           "dietary": "veg"
         },
         {
@@ -82,6 +83,7 @@
           "price": 190,
           "image": "pictures/Chicken_Burger_combo_190.webp",
           "description": "Combo: chicken cheese burger, fries, and cold drink.",
+          "video": "Videos(Menu)/Demo.mp4",
           "dietary": "non-veg"
         },
         {

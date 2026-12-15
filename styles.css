@@ -569,6 +569,7 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
   flex-direction: column;
   overflow: hidden;
 }
+.dialog:not([open]) { display: none; }
 .checkout-dialog .dialog-content {
   display: grid;
   height: 100%;
@@ -668,6 +669,41 @@ body.item-page-open .cart-bar { display: none !important; }
 }
 .item-dialog-photo video {
   object-fit: cover;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.item-dialog-photo video:focus-visible { outline: 3px solid var(--popup-muted); outline-offset: -3px; }
+.item-video-playback-indicator {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  width: 72px;
+  height: 72px;
+  place-items: center;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 55%);
+  color: #fff;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(.7);
+}
+.item-video-playback-indicator.is-visible {
+  animation: item-video-playback-feedback 700ms ease-out both;
+}
+.item-video-playback-indicator svg { width: 30px; height: 30px; fill: currentColor; }
+.item-video-play-icon,
+.item-video-pause-icon { display: none; }
+.item-video-playback-indicator[data-state="play"] .item-video-play-icon,
+.item-video-playback-indicator[data-state="pause"] .item-video-pause-icon { display: block; }
+@keyframes item-video-playback-feedback {
+  15%, 65% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.12); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .item-video-playback-indicator.is-visible { animation-duration: 1ms; }
 }
 .item-dialog-fallback {
   display: grid;

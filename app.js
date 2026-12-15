@@ -106,6 +106,7 @@ const copy = {
     reorderSkipped: 'Some items or options are no longer available and were skipped.',
     reorderNoneAvailable: 'None of the saved items are available now.',
     viewDetails: 'View item details', details: 'Details',
+    playVideo: 'Play video', pauseVideo: 'Pause video',
     closeItemDetails: 'Close item details',
     quantity: 'Quantity',
     decreaseItemQuantity: 'Decrease quantity',
@@ -1087,27 +1088,93 @@ function openItemPage(category, item, sourceCard) {
     const videoPath = menuVideoPath(item, option);
     if (!videoPath) return;
     const video = document.createElement('video');
-    video.setAttribute('aria-label', option ? `${item.name} - ${option.name}` : item.name);
+    const videoLabel = option ? `${item.name} - ${option.name}` : item.name;
+    const playbackIndicator = element('span', 'item-video-playback-indicator');
+    playbackIndicator.setAttribute('aria-hidden', 'true');
+    const createPlaybackIcon = (className, shape) => {
+      const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      icon.setAttribute('class', className);
+      icon.setAttribute('viewBox', '0 0 24 24');
+      icon.setAttribute('focusable', 'false');
+      icon.append(shape);
+      return icon;
+    };
+    const playShape = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    playShape.setAttribute('d', 'M8 5v14l11-7z');
+    const pauseShape = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    pauseShape.setAttribute('d', 'M7 5h4v14H7zM15 5h4v14h-4z');
+    playbackIndicator.append(
+      createPlaybackIcon('item-video-play-icon', playShape),
+      createPlaybackIcon('item-video-pause-icon', pauseShape)
+    );
+    playbackIndicator.addEventListener('animationend', () => playbackIndicator.classList.remove('is-visible'));
+    video.setAttribute('role', 'button');
+    video.tabIndex = 0;
+    video.setAttribute('aria-pressed', 'true');
+    video.setAttribute('aria-label', `${text('pauseVideo')}: ${videoLabel}`);
     video.autoplay = true;
-    video.controls = true;
+    video.controls = false;
     video.loop = true;
     video.muted = true;
     video.playsInline = true;
     video.preload = 'metadata';
     video.hidden = true;
     if (imagePath) video.poster = imageSource(imagePath);
+    const updateVideoControlLabel = () => {
+      const isPlaying = !video.paused && !video.ended;
+      video.setAttribute('aria-pressed', String(isPlaying));
+      video.setAttribute('aria-label', `${text(isPlaying ? 'pauseVideo' : 'playVideo')}: ${videoLabel}`);
+    };
+    const showPlaybackIndicator = state => {
+      playbackIndicator.dataset.state = state;
+      playbackIndicator.classList.remove('is-visible');
+      void playbackIndicator.offsetWidth;
+      playbackIndicator.classList.add('is-visible');
+    };
+    const toggleVideoPlayback = () => {
+      if (video.paused || video.ended) {
+        showPlaybackIndicator('play');
+        video.play()?.catch(error => {
+          if (error.name !== 'NotAllowedError' && error.name !== 'AbortError') {
+            console.error('Unable to play item video.', error);
+          }
+        });
+      } else {
+        video.pause();
+        showPlaybackIndicator('pause');
+      }
+    };
+    video.addEventListener('click', event => {
+      event.preventDefault();
+      toggleVideoPlayback();
+    });
+    video.addEventListener('keydown', event => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      event.preventDefault();
+      toggleVideoPlayback();
+    });
+    video.addEventListener('contextmenu', event => event.preventDefault());
+    video.addEventListener('play', updateVideoControlLabel);
+    video.addEventListener('pause', updateVideoControlLabel);
+    video.addEventListener('ended', updateVideoControlLabel);
     video.addEventListener('loadeddata', () => {
       if (!photo.contains(video)) return;
       video.hidden = false;
       if (image) image.hidden = true;
       fallback.hidden = true;
+      video.play()?.catch(error => {
+        if (error.name !== 'NotAllowedError' && error.name !== 'AbortError') {
+          console.error('Unable to play item video.', error);
+        }
+      });
+      updateVideoControlLabel();
     }, { once: true });
     video.addEventListener('error', () => {
       if (!photo.contains(video)) return;
       video.remove();
     }, { once: true });
     video.src = imageSource(videoPath);
-    photo.append(video);
+    photo.append(video, playbackIndicator);
   };
   setPhoto(selectedOption);
 
