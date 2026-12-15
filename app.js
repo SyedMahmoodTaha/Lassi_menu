@@ -2032,7 +2032,7 @@ async function start() {
       }
       window.location.reload();
     });
-    navigator.serviceWorker.register('./sw.js')
+    navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
       .then(registration => {
         const checkForUpdates = () => {
           if (!navigator.onLine || document.visibilityState !== 'visible' || updateCheckInProgress) return;
@@ -2056,6 +2056,8 @@ async function start() {
           refreshMenu();
           checkForUpdates();
         });
+        checkForUpdates();
+        window.setInterval(checkForUpdates, 5 * 60 * 1000);
       })
       .catch(error => console.error('Menu service worker registration failed:', error));
   }
