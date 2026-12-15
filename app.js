@@ -13,6 +13,9 @@ const selectedOptions = new Map();
 const preloadingMenuImages = new Map();
 let itemPageScrollY = 0;
 let itemPageSourceCard = null;
+let itemPageHistoryEntry = null;
+let itemPageHistorySequence = 0;
+let itemPageClosePending = false;
 let dialogScrollY = 0;
 
 function lockDialogBackground() {
@@ -39,10 +42,25 @@ function closeItemPage() {
   window.scrollTo(0, itemPageScrollY);
   itemPageSourceCard?.focus({ preventScroll: true });
   itemPageSourceCard = null;
+  itemPageHistoryEntry = null;
+  itemPageClosePending = false;
+}
+
+function requestItemPageClose() {
+  if (itemPage.hidden || itemPageClosePending) return;
+  if (itemPageHistoryEntry !== null && history.state?.lassiShopItemPage === itemPageHistoryEntry) {
+    itemPageClosePending = true;
+    history.back();
+    return;
+  }
+  closeItemPage();
 }
 
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && !itemPage.hidden) closeItemPage();
+  if (event.key === 'Escape' && !itemPage.hidden) requestItemPageClose();
+});
+window.addEventListener('popstate', () => {
+  if (!itemPage.hidden) closeItemPage();
 });
 [dialog, profileDialog, reorderDialog].forEach(targetDialog => {
   targetDialog.addEventListener('close', unlockDialogBackground);
@@ -1013,6 +1031,7 @@ function renderProduct(category, item, imagePriority) {
 }
 
 function openItemPage(category, item, sourceCard) {
+  if (!itemPage.hidden) return;
   itemPageScrollY = window.scrollY;
   itemPageSourceCard = sourceCard;
   const options = item.options || [];
@@ -1046,7 +1065,7 @@ function openItemPage(category, item, sourceCard) {
   setPhoto(selectedOption);
 
   const header = element('header', 'item-dialog-header');
-  const close = button('', 'item-dialog-back', closeItemPage);
+  const close = button('', 'item-dialog-back', requestItemPageClose);
   close.setAttribute('aria-label', text('closeItemDetails'));
   const backIcon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   backIcon.setAttribute('viewBox', '0 0 24 24');
@@ -1197,6 +1216,14 @@ function openItemPage(category, item, sourceCard) {
   if (options.length) body.append(variants);
   body.append(details, noteLabel);
   itemPageContent.append(hero, body, actions);
+  itemPageHistoryEntry = ++itemPageHistorySequence;
+  const currentHistoryState = history.state;
+  history.pushState({
+    ...(currentHistoryState && typeof currentHistoryState === 'object' && !Array.isArray(currentHistoryState)
+      ? currentHistoryState
+      : {}),
+    lassiShopItemPage: itemPageHistoryEntry
+  }, '', location.href);
   document.body.classList.add('item-page-open');
   itemPage.hidden = false;
   itemPage.scrollTop = 0;
