@@ -1060,6 +1060,8 @@ function openItemPage(category, item, sourceCard) {
   photo.append(fallback);
 
   const setPhoto = option => {
+    itemPageContent.classList.remove('has-video');
+    hero.style.removeProperty('--item-video-aspect-ratio');
     photo.querySelectorAll('video').forEach(video => {
       video.pause();
       video.removeAttribute('src');
@@ -1120,6 +1122,11 @@ function openItemPage(category, item, sourceCard) {
     video.preload = 'metadata';
     video.hidden = true;
     if (imagePath) video.poster = imageSource(imagePath);
+    video.addEventListener('loadedmetadata', () => {
+      if (!photo.contains(video) || !video.videoWidth || !video.videoHeight) return;
+      hero.style.setProperty('--item-video-aspect-ratio', `${video.videoWidth} / ${video.videoHeight}`);
+      itemPageContent.classList.add('has-video');
+    }, { once: true });
     const updateVideoControlLabel = () => {
       const isPlaying = !video.paused && !video.ended;
       video.setAttribute('aria-pressed', String(isPlaying));
@@ -1172,6 +1179,8 @@ function openItemPage(category, item, sourceCard) {
     video.addEventListener('error', () => {
       if (!photo.contains(video)) return;
       video.remove();
+      itemPageContent.classList.remove('has-video');
+      hero.style.removeProperty('--item-video-aspect-ratio');
     }, { once: true });
     video.src = imageSource(videoPath);
     photo.append(video, playbackIndicator);
@@ -1218,7 +1227,7 @@ function openItemPage(category, item, sourceCard) {
       variants.append(variant);
     }
   }
-  hero.append(photo, header);
+  hero.append(photo);
 
   const body = element('div', 'item-dialog-body');
   const meta = element('div', 'item-dialog-meta');
@@ -1329,7 +1338,7 @@ function openItemPage(category, item, sourceCard) {
   body.append(meta, title, variantSummary);
   if (options.length) body.append(variants);
   body.append(details, noteLabel);
-  itemPageContent.append(hero, body, actions);
+  itemPageContent.append(header, hero, body, actions);
   itemPageHistoryEntry = ++itemPageHistorySequence;
   const currentHistoryState = history.state;
   history.pushState({
