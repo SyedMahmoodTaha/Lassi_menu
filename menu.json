@@ -242,6 +242,31 @@
           "dietary": "veg"
         },
         {
+          "id": "chicken-pizza",
+          "name": "Chicken Pizza",
+          "price": null,
+          "image": "pictures/Chicken_Cheese_Pizza_350.webp",
+          "description": "chicken,cheese,olive",
+          "options": [
+            {
+              "id": "chicken-pizza-small",
+              "name": "Small",
+              "price": 190,
+              "image": "pictures/Chicken_Cheese_Pizza_190.webp",
+              "description": "Chicken, Cheese, Onion, Tomato, Olive"
+            },
+            {
+              "id": "chicken-pizza-large",
+              "name": "Large",
+              "price": 350,
+              "video":"Videos(Menu)/Chicken_Cheese_Pizza_AD_350.mp4",
+              "image":"pictures/Chicken_Cheese_Pizza_350.webp",
+              "description": "chicken,cheese,veg"
+            }
+          ],
+          "dietary": "non-veg"
+        },
+        {
           "id": "crispy-chicken-pizza",
           "name": "Crispy Chicken Pizza",
           "price": null,
@@ -259,32 +284,6 @@
               "name": "large",
               "image": "pictures/Crispy_Chicken_Cheese_Pizza_410.webp",
               "price": 410
-            }
-          ],
-          "dietary": "non-veg"
-        },
-        {
-          "id": "chicken-pizza",
-          "name": "Chicken Pizza",
-          "price": null,
-          "image": "pictures/Chicken_Cheese_Pizza_350.webp",
-          "description": "chicken,cheese,olive",
-          "options": [
-            {
-              "id": "chicken-pizza-small",
-              "name": "Small",
-              "price": 190,
-              "image": "pictures/Chicken_Cheese_Pizza_190.webp",
-              "video":"Videos(Menu)/Chicken_Cheese_Pizza_AD_350.mp4",
-              "description": "Chicken, Cheese, Onion, Tomato, Olive"
-            },
-            {
-              "id": "chicken-pizza-large",
-              "name": "Large",
-              "price": 350,
-              "video":"Videos(Menu)/Chicken_Cheese_Pizza_AD_350.mp4",
-              "image":"pictures/Chicken_Cheese_Pizza_350.webp",
-              "description": "chicken,cheese,veg"
             }
           ],
           "dietary": "non-veg"
