@@ -74,7 +74,7 @@
           "price": 160,
           "image": "pictures/Veg_Burger_Combo.webp",
           "description": "Combo: veg cheese burger, fries, and cold drink.",
-          "video": "Videos(Menu)/Demo.mp4",
+          "video": "Videos(Menu)/test.gif",
           "dietary": "veg"
         },
         {
@@ -82,8 +82,8 @@
           "name": "Chicken Cheese Burger + Fries + Cold Drink(small)",
           "price": 190,
           "image": "pictures/Chicken_Burger_combo_190.webp",
+          "video":"Videos(Menu)/Chicken_Burger_Combo_AD_190.mp4",
           "description": "Combo: chicken cheese burger, fries, and cold drink.",
-          "video": "Videos(Menu)/Demo.mp4",
           "dietary": "non-veg"
         },
         {
@@ -161,6 +161,7 @@
               "name": "small",
               "price": 150,
               "image":"pictures/Margarita_Cheese_Pizza_150.webp",
+              "video":"Videos(Menu)/Margarita_AD_150.mp4",
               "description": "Classic delight with tangy tomato sauce and gooey mozzarella cheese."
             },
             {
@@ -168,6 +169,7 @@
               "name": "large",
               "price": 250,
               "image":"pictures/Margarita_Cheese_Pizza_250.webp",
+              "video":"Videos(Menu)/Margarita_350_AD.mp4",
               "description": "Classic delight with tangy tomato sauce and gooey mozzarella cheese."
             }
           ],
@@ -208,11 +210,13 @@
               "id": "corn-chesse-pizza-small",
               "name": "small",
               "image": "pictures/Corn_Cheese_Pizza_160.webp",
+              "video":"Videos(Menu)/Corn_AD_160.mp4",
               "price": 160
             },
             {
               "id": "corn-chesse-pizza-large",
               "name": "large",
+              "video":"Videos(Menu)/Corn_AD_260.mp4",
               "price": 250
             }
           ],
