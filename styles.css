@@ -668,7 +668,7 @@ body.item-page-open .cart-bar { display: none !important; }
   object-fit: contain;
 }
 .item-dialog-photo video {
-  object-fit: cover;
+  object-fit: contain;
   cursor: pointer;
   user-select: none;
   -webkit-user-select: none;

@@ -229,12 +229,13 @@
               "id": "paneer-cheese-pizza-small",
               "name": "small",
               "image":"pictures/Paneer_Cheese_Pizza_190.webp",
+              "video":"Videos(Menu)/Paneer_Pizza_AD_190.mp4",
               "price": 190
             },
             {
               "id": "paneer-cheese-pizza-large",
               "name": "large",
-              "image":"pictures/Panner_Cheese_Pizza_250.webp",
+              "video":"Videos(Menu)/Paneer_Pizza_AD_350.mp4",
               "price": 350
             }
           ],
@@ -274,12 +275,14 @@
               "name": "Small",
               "price": 190,
               "image": "pictures/Chicken_Cheese_Pizza_190.webp",
+              "video":"Videos(Menu)/Chicken_Cheese_Pizza_AD_350.mp4",
               "description": "Chicken, Cheese, Onion, Tomato, Olive"
             },
             {
               "id": "chicken-pizza-large",
               "name": "Large",
               "price": 350,
+              "video":"Videos(Menu)/Chicken_Cheese_Pizza_AD_350.mp4",
               "image":"pictures/Chicken_Cheese_Pizza_350.webp",
               "description": "chicken,cheese,veg"
             }
