@@ -29,7 +29,7 @@ For a printable step-by-step guide, see [Adding Menu Items and Photos](<./Lassi 
 
 To add a default photo, add its relative path in the item's `image` property. To change the photo when a variation is selected, add an `image` property to that option instead. Upload each image file to `pictures/` and commit the files and menu changes. A variation without its own `image` uses the item's default photo.
 
-For faster loading, existing menu photos are resized and served as WebP files from `pictures/`. Use similarly resized WebP images for new menu photos where possible.
+For faster loading, menu photos are resized to at most 640x640 pixels and compressed in `pictures/`. Use similarly sized WebP images for new menu photos where possible.
 
 For example, upload `pictures/mango-lassi.jpg` and add `"image": "pictures/mango-lassi.jpg"` to the Mango Lassi object in `menu.json`. For a variation, add `"image": "pictures/strawberry-scoop.jpg"` to that option object. Use the exact spelling and capitalization of each filename. Until a photo is uploaded, its category emoji remains visible.
 
@@ -48,6 +48,7 @@ Customers can continue ordering as guests or save a name, phone number, and addr
 - To also publish at a Firebase `web.app` URL with automatic GitHub deployments, follow [Firebase Hosting setup](./Firebase%20Hosting%20Setup.pdf). The repository includes `firebase.json`; connect the Firebase project and GitHub repository once, then pushes to the selected production branch deploy the site.
 - Use the browser's own **Install app** option on Android/desktop, or Safari's **Share → Add to Home Screen** on iPhone. Installation is not available from a `file://` URL.
 - Menu changes are fetched from the network when the app opens and when it returns to the foreground or reconnects, so reinstalling is not needed to see updated prices. Service-worker updates are checked at launch, every five minutes while the app is visible, and when it resumes or reconnects; the page reloads when a new worker takes control.
+- Service-worker updates download a fresh app shell, activate immediately, remove the previous app-shell cache, and reload open clients. The image cache removes images no longer used by the menu, keeps only one cached version per image path, and is capped at 128 entries. Video and byte-range requests bypass the service-worker cache so MP4 streaming works correctly.
 - Product images are cached after they load. On later visits, a cached image is shown immediately while the app checks for a newer copy in the background. On a first visit, the category placeholder remains visible until the image downloads.
 - A theme button switches between light and dark mode. The selection is saved in the browser.
 - The December seasonal theme is isolated in `december-theme.css` and `december-theme.js` and activates automatically during December without changing the saved light/dark preference. It adds animated snow, disabled for reduced-motion preferences. To remove it, delete those two files and their stylesheet/script tags in `index.html`.
