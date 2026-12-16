@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lassi-shop-app-v75';
+const CACHE_NAME = 'lassi-shop-app-v76';
 const IMAGE_CACHE_NAME = 'lassi-shop-images-v1';
 const MAX_IMAGE_CACHE_ENTRIES = 128;
 const APP_SHELL = [

@@ -1089,6 +1089,8 @@ function openItemPage(category, item, sourceCard) {
 
     const videoPath = menuVideoPath(item, option);
     if (!videoPath) return;
+    hero.style.setProperty('--item-video-aspect-ratio', '16 / 9');
+    itemPageContent.classList.add('has-video');
     const video = document.createElement('video');
     const videoLabel = option ? `${item.name} - ${option.name}` : item.name;
     const playbackIndicator = element('span', 'item-video-playback-indicator');
@@ -1119,7 +1121,7 @@ function openItemPage(category, item, sourceCard) {
     video.loop = true;
     video.muted = true;
     video.playsInline = true;
-    video.preload = 'metadata';
+    video.preload = 'auto';
     video.hidden = true;
     if (imagePath) video.poster = imageSource(imagePath);
     video.addEventListener('loadedmetadata', () => {

@@ -628,12 +628,29 @@ body.item-page-open .cart-bar { display: none !important; }
   padding: 0;
 }
 .item-page-content.has-video {
+  position: relative;
   height: auto;
-  grid-template-rows: auto auto auto auto;
+  grid-template-rows: auto auto auto;
 }
 .item-page-content.has-video .item-dialog-hero {
   min-height: 0;
   aspect-ratio: var(--item-video-aspect-ratio);
+}
+.item-page-content.has-video .item-dialog-header {
+  position: absolute;
+  inset: max(8px, env(safe-area-inset-top)) 0 auto;
+  z-index: 4;
+  min-height: 0;
+  padding: 0 12px;
+  background: transparent;
+  pointer-events: none;
+}
+.item-page-content.has-video .item-dialog-back {
+  border-color: rgb(255 255 255 / 55%);
+  background: rgb(0 0 0 / 45%);
+  color: #fff;
+  backdrop-filter: blur(8px);
+  pointer-events: auto;
 }
 .item-dialog-hero {
   position: relative;
