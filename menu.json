@@ -627,22 +627,6 @@
           "dietary": "non-veg"
         },
         {
-          "id": "veg-chesse-burger-jumbo",
-          "name": "Veg Chesse Burger Jumbo",
-          "price": 140,
-          "image":"pictures/Veg_Burger_Jumbo_140.jpeg",
-          "description": "A larger vegetarian cheese burger.",
-          "dietary": "veg"
-        },
-        {
-          "id": "chicken-cheese-burger-jumbo",
-          "name": "Chicken Cheese Burger Jumbo",
-          "price": 200,
-          "image":"pictures/Chicken_Burger_Jumbo_200.jpeg",
-          "description": "A larger savory chicken cheese burger.",
-          "dietary": "non-veg"
-        },
-        {
           "id": "veg-burger-2-1",
           "image": "pictures/Veg_2+1_Burger_260.webp",
           "name": "Veg Burger 2+1",
@@ -669,6 +653,7 @@
           "id": "plain-veg-sandwich",
           "name": "Plain Veg Sandwich",
           "price": 90,
+          "image" : "pictures/Plain_Veg_Sandwich_90.png",
           "description": "A simple vegetarian sandwich, a classic and light meal option.",
           "dietary": "veg"
         },
@@ -676,6 +661,7 @@
           "id": "veg-chesse-sandwich",
           "name": "Veg Chesse Sandwich",
           "price": 100,
+          "image" : "pictures/Veg_Cheese_Sandwich_100.png",
           "description": "A delicious vegetarian sandwich filled with cheese and mixed vegetables.",
           "dietary": "veg"
         },
@@ -683,6 +669,7 @@
           "id": "corn-chesse-sandwich",
           "name": "Corn Chesse Sandwich",
           "price": 100,
+          "image" : "pictures/Corn_Sandwich_100.png",
           "description": "A delightful sandwich combining the sweetness of corn with savory cheese.",
           "dietary": "veg"
         },
@@ -690,6 +677,7 @@
           "id": "paneer-cheese-sandwich",
           "name": "Paneer Cheese Sandwich",
           "price": 120,
+          "image" : "pictures/Paneer_Sandwich_120.png",
           "description": "A rich and flavorful sandwich featuring Indian paneer cheese.",
           "dietary": "veg"
         },
@@ -697,6 +685,7 @@
           "id": "chicken-cheese-sandwich",
           "name": "Chicken Cheese Sandwich",
           "price": 120,
+          "image" : "pictures/Chicken_Sandwich_120.png",
           "description": "A savory sandwich packed with flavorful chicken and melted cheese.",
           "dietary": "non-veg"
         }
