@@ -346,7 +346,75 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 .menu-main { min-width: 0; padding: 10px 12px 110px; }
 .tagline { margin: 3px 0 10px; color: var(--muted); font-size: 14px; }
 .category-title { margin: 10px 0; color: var(--ink); font: 800 24px Georgia, serif; }
+#combo-offers { scroll-margin-top: 170px; }
 .product-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px 10px; margin-bottom: 22px; }
+
+.seasonal-offer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+  margin: 14px 0 20px;
+  padding: clamp(16px, 3vw, 26px);
+  overflow: hidden;
+  border: 1px solid #d5b45e;
+  border-radius: 20px;
+  background: linear-gradient(125deg, #164b38, #216747 62%, #8f2635);
+  color: #fffaf0;
+  box-shadow: 0 8px 22px rgba(29, 72, 48, .2);
+}
+.seasonal-offer-content { min-width: 0; }
+.seasonal-offer-label {
+  margin: 0 0 6px;
+  color: #f4d98c;
+  font-size: 12px;
+  font-weight: 850;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.seasonal-offer-title { margin: 0; font: 800 clamp(22px, 4vw, 32px) Georgia, serif; }
+.seasonal-offer-message { margin: 8px 0 16px; color: #f5eee0; font-size: 14px; }
+.seasonal-offer-countdown { display: flex; flex-wrap: wrap; gap: 8px; }
+.seasonal-offer-countdown-part {
+  display: grid;
+  min-width: 54px;
+  gap: 1px;
+  justify-items: center;
+  padding: 7px 9px;
+  border: 1px solid rgba(255, 250, 240, .27);
+  border-radius: 10px;
+  background: rgba(13, 36, 27, .32);
+}
+.seasonal-offer-countdown-value { font-size: 20px; font-variant-numeric: tabular-nums; line-height: 1; }
+.seasonal-offer-countdown-part small { color: #f5eee0; font-size: 10px; }
+.seasonal-offer-order { margin-top: 16px; }
+.seasonal-offer-order[hidden] { display: none; }
+.seasonal-offer-image {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  aspect-ratio: 16 / 9;
+  place-items: center;
+  overflow: hidden;
+  border: 1px dashed rgba(255, 250, 240, .6);
+  border-radius: 14px;
+  background: rgba(13, 36, 27, .24);
+  text-align: center;
+}
+.seasonal-offer-image img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.seasonal-offer-image-placeholder { display: grid; gap: 5px; justify-items: center; padding: 12px; color: #f5eee0; font-size: 12px; }
+.seasonal-offer-image-icon { color: #f4d98c; font-size: 34px; line-height: 1; }
+.seasonal-offer-image .seasonal-offer-teaser,
+.seasonal-offer-image .seasonal-offer-reveal-image { display: none; }
+.seasonal-offer.has-teaser .seasonal-offer-image-placeholder,
+.seasonal-offer.has-image .seasonal-offer-image-placeholder { display: none; }
+.seasonal-offer.has-teaser .seasonal-offer-teaser { display: block; }
+.seasonal-offer.has-image .seasonal-offer-teaser { display: none; }
+.seasonal-offer.has-image .seasonal-offer-reveal-image { display: block; }
+@media (max-width: 600px) {
+  .seasonal-offer { grid-template-columns: minmax(0, 1fr); }
+  .seasonal-offer-image { grid-row: 1; }
+}
 
 .product-card {
   display: flex;
@@ -1021,6 +1089,8 @@ body.item-page-open .cart-bar { display: none !important; }
 .order-type-control { display: grid; gap: 6px; }
 .order-type-label { color: var(--muted); font-size: 13px; font-weight: 700; }
 .order-type-toggle { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 14px; background: var(--tile); }
+.delivery-charge-note { margin: -3px 0 0; color: var(--muted); font-size: 12px; line-height: 1.4; }
+.delivery-charge-note[hidden] { display: none; }
 .order-type-button { min-height: 40px; padding: 7px 12px; border: 0; border-radius: 10px; background: transparent; color: var(--muted); cursor: pointer; font-weight: 750; transition: background-color .15s ease, color .15s ease, box-shadow .15s ease; }
 .order-type-button[aria-pressed="true"] { background: var(--red); color: white; box-shadow: 0 2px 7px rgba(111,19,30,.16); }
 .order-type-button:focus-visible { outline: 3px solid #f29aa4; outline-offset: 2px; }

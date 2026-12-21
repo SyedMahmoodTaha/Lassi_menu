@@ -11,6 +11,7 @@ const menuRoot = $('#menu');
 const cart = new Map();
 const selectedOptions = new Map();
 const preloadingMenuImages = new Map();
+let seasonalOfferCountdownInterval = null;
 let itemPageScrollY = 0;
 let itemPageSourceCard = null;
 let itemPageHistoryEntry = null;
@@ -70,6 +71,11 @@ window.addEventListener('popstate', () => {
 [dialog, profileDialog, reorderDialog].forEach(targetDialog => {
   targetDialog.addEventListener('close', unlockDialogBackground);
 });
+profileDialog.addEventListener('close', () => {
+  if (!profileOnboardingOpen) return;
+  profileOnboardingOpen = false;
+  completeProfileOnboarding();
+});
 
 const copy = {
     all: 'All', search: 'Search the menu', clearSearch: 'Clear search', categories: 'Menu categories',
@@ -87,6 +93,8 @@ const copy = {
     installGenericFallback: 'Automatic installation is not available here. Look for Install app or Add to Home screen in your browser menu.',
     noResults: 'No menu items match the selected filters.', searchHint: 'Try a shorter search or check the spelling.', add: 'Add',
     profile: 'Profile', createLocalProfile: 'Create local profile', editLocalProfile: 'Edit local profile',
+    signUp: 'Sign up', signUpHelp: 'Save your details on this device for faster checkout. No account or password is needed.',
+    skipSignUp: 'Skip for now',
     saveProfile: 'Save profile', deleteProfile: 'Delete local profile',
     confirmDeleteProfile: 'Delete your profile and saved order history from this device? This cannot be undone.',
     profileSaved: 'Profile saved on this device.', profileNameRequired: 'Enter your name.',
@@ -130,7 +138,8 @@ const copy = {
     invalidDeliveryDetails: 'Enter a valid 10-digit phone number and delivery address.',
     missingShopPhone: 'The shop WhatsApp number is missing or invalid in menu.json.',
     orderSummary: 'Order summary', orderIntro: 'I’d like to order:',
-    customerName: 'Name', phoneLabel: 'Phone', addressLabel: 'Address'
+    customerName: 'Name', phoneLabel: 'Phone', addressLabel: 'Address',
+    deliveryChargeNote: 'Delivery orders should be around ₹200; delivery charges extra.'
 };
 let menuData;
 let selectedCategory = 'all';
@@ -140,11 +149,30 @@ let searchDebounce;
 let localDatabasePromise;
 let localProfile = null;
 let localDatabaseUnavailable = false;
+let profileOnboardingOpen = false;
 let deferredInstallPrompt = null;
 let installPromptDismissed = false;
 const LOCAL_DATABASE_NAME = 'lassi-shop-local';
 const LOCAL_DATABASE_VERSION = 1;
 const MAX_RECENT_ORDERS = 10;
+const PROFILE_ONBOARDING_KEY = 'lassi-shop-profile-onboarding-complete';
+
+function isProfileOnboardingComplete() {
+  try {
+    return localStorage.getItem(PROFILE_ONBOARDING_KEY) === 'true';
+  } catch (error) {
+    console.warn('Profile sign-up preference could not be read:', error);
+    return false;
+  }
+}
+
+function completeProfileOnboarding() {
+  try {
+    localStorage.setItem(PROFILE_ONBOARDING_KEY, 'true');
+  } catch (error) {
+    console.warn('Profile sign-up preference could not be saved:', error);
+  }
+}
 
 function text(key) {
   return copy[key];
@@ -779,12 +807,13 @@ async function openReorderDialog() {
   }
 }
 
-async function openProfileDialog() {
+async function openProfileDialog({ isOnboarding = false } = {}) {
+  profileOnboardingOpen = isOnboarding;
   showDialog(
     profileDialog,
     profileDialogContent,
-    localProfile ? text('editLocalProfile') : text('createLocalProfile'),
-    '',
+    isOnboarding ? text('signUp') : (localProfile ? text('editLocalProfile') : text('createLocalProfile')),
+    isOnboarding ? text('signUpHelp') : '',
     'profile-dialog-title'
   );
   const form = document.createElement('form');
@@ -806,6 +835,13 @@ async function openProfileDialog() {
   status.setAttribute('role', 'alert');
   if (localDatabaseUnavailable) status.textContent = text('localDataUnavailable');
   const actions = element('div', 'dialog-actions');
+  if (isOnboarding) {
+    actions.append(button(text('skipSignUp'), 'button button-outline', () => {
+      completeProfileOnboarding();
+      profileOnboardingOpen = false;
+      profileDialog.close();
+    }));
+  }
   if (localProfile) {
     actions.append(button(text('deleteProfile'), 'button button-outline', async () => {
       if (!window.confirm(text('confirmDeleteProfile'))) return;
@@ -849,6 +885,11 @@ async function openProfileDialog() {
       renderProfileButton();
       $('#profile-dialog-title').textContent = text('editLocalProfile');
       status.textContent = text('profileSaved');
+      if (isOnboarding) {
+        completeProfileOnboarding();
+        profileOnboardingOpen = false;
+        profileDialog.close();
+      }
     } catch (error) {
       console.error('Local profile could not be saved:', error);
       status.textContent = text('localDataUnavailable');
@@ -908,6 +949,117 @@ function renderCategories() {
   requestAnimationFrame(updateCategoryRailHint);
 }
 
+function renderSeasonalOffer(offer) {
+  if (!offer || offer.enabled !== true) return null;
+  const revealAt = Date.parse(offer.revealAt);
+  if (!Number.isFinite(revealAt)) {
+    console.error('Seasonal offer has an invalid revealAt date in menu.json.');
+    return null;
+  }
+
+  const banner = element('article', 'seasonal-offer');
+  banner.dataset.revealAt = String(revealAt);
+  const content = element('div', 'seasonal-offer-content');
+  const label = element('p', 'seasonal-offer-label', '🎄 Christmas Special');
+  const title = element('h2', 'seasonal-offer-title', offer.title || 'Special Offer');
+  const message = element('p', 'seasonal-offer-message', offer.message || '');
+  const countdown = element('div', 'seasonal-offer-countdown');
+  countdown.setAttribute('role', 'timer');
+  countdown.setAttribute('aria-label', 'Time until the offer is revealed');
+  const orderButton = button('Order Now', 'button button-primary seasonal-offer-order', () => {
+    const comboHeading = menuRoot.querySelector('#combo-offers');
+    if (!comboHeading) {
+      console.error('Combo Offers section is unavailable.');
+      return;
+    }
+    comboHeading.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  orderButton.hidden = true;
+
+  for (const [unit, labelText] of [['days', 'Days'], ['hours', 'Hours'], ['minutes', 'Minutes'], ['seconds', 'Seconds']]) {
+    const part = element('span', 'seasonal-offer-countdown-part');
+    const value = element('strong', 'seasonal-offer-countdown-value', '00');
+    value.dataset.unit = unit;
+    part.append(value, element('small', '', labelText));
+    countdown.append(part);
+  }
+
+  content.append(label, title, message, countdown, orderButton);
+  const imageHolder = element('div', 'seasonal-offer-image');
+  const imagePlaceholder = element('div', 'seasonal-offer-image-placeholder');
+  imagePlaceholder.append(
+    element('span', 'seasonal-offer-image-icon', '❄'),
+    element('span', 'seasonal-offer-image-message', 'Your Christmas offer photo will appear here')
+  );
+  imagePlaceholder.querySelector('.seasonal-offer-image-icon').setAttribute('aria-hidden', 'true');
+  const teaser = document.createElement('img');
+  teaser.className = 'seasonal-offer-teaser';
+  teaser.alt = '';
+  teaser.setAttribute('aria-hidden', 'true');
+  teaser.addEventListener('load', () => banner.classList.add('has-teaser'), { once: true });
+  teaser.addEventListener('error', () => {
+    console.error('Seasonal offer background image could not be loaded:', offer.backgroundImage);
+    imagePlaceholder.querySelector('.seasonal-offer-image-message').textContent = 'Christmas banner image unavailable';
+  }, { once: true });
+  if (typeof offer.backgroundImage === 'string' && offer.backgroundImage.trim()) {
+    teaser.src = imageSource(offer.backgroundImage.trim());
+  }
+  const image = document.createElement('img');
+  image.className = 'seasonal-offer-reveal-image';
+  image.alt = offer.imageAlt || offer.title || 'Seasonal offer';
+  image.addEventListener('load', () => banner.classList.add('has-image'), { once: true });
+  image.addEventListener('error', () => {
+    console.error('Seasonal offer image could not be loaded:', offer.image);
+    imagePlaceholder.querySelector('.seasonal-offer-image-message').textContent = 'Offer photo coming soon';
+  }, { once: true });
+  if (typeof offer.image === 'string' && offer.image.trim()) {
+    image.dataset.src = imageSource(offer.image.trim());
+  }
+  imageHolder.append(teaser, imagePlaceholder, image);
+  banner.append(content, imageHolder);
+  return banner;
+}
+
+function updateSeasonalOfferCountdown() {
+  const banner = menuRoot.querySelector('.seasonal-offer');
+  if (!banner) {
+    if (seasonalOfferCountdownInterval) {
+      window.clearInterval(seasonalOfferCountdownInterval);
+      seasonalOfferCountdownInterval = null;
+    }
+    return;
+  }
+
+  const remaining = Number(banner.dataset.revealAt) - Date.now();
+  if (remaining <= 0) {
+    if (!banner.dataset.revealed) {
+      banner.dataset.revealed = 'true';
+      banner.classList.add('is-revealed');
+      banner.querySelector('.seasonal-offer-countdown').textContent = 'The offer is here!';
+      banner.querySelector('.seasonal-offer-order').hidden = false;
+      banner.querySelector('.seasonal-offer-image-message').textContent = 'Offer photo coming soon';
+      const image = banner.querySelector('.seasonal-offer-reveal-image');
+      if (image.dataset.src) image.src = image.dataset.src;
+    }
+    if (seasonalOfferCountdownInterval) {
+      window.clearInterval(seasonalOfferCountdownInterval);
+      seasonalOfferCountdownInterval = null;
+    }
+    return;
+  }
+
+  const seconds = Math.floor(remaining / 1000);
+  const values = {
+    days: Math.floor(seconds / 86400),
+    hours: Math.floor((seconds % 86400) / 3600),
+    minutes: Math.floor((seconds % 3600) / 60),
+    seconds: seconds % 60
+  };
+  for (const value of banner.querySelectorAll('.seasonal-offer-countdown-value')) {
+    value.textContent = String(values[value.dataset.unit]).padStart(2, '0');
+  }
+}
+
 function renderMenu() {
   menuRoot.replaceChildren();
   $('#shop-title').textContent = menuData.title;
@@ -944,7 +1096,13 @@ function renderMenu() {
 
   let eagerImageCount = 0;
   for (const { category, items } of categoryResults) {
-    menuRoot.append(element('h2', 'category-title', category.name));
+    if (category.id === 'combo-offers' && !queryTokens.length) {
+      const seasonalOffer = renderSeasonalOffer(menuData.seasonalOffer);
+      if (seasonalOffer) menuRoot.append(seasonalOffer);
+    }
+    const categoryTitle = element('h2', 'category-title', category.name);
+    categoryTitle.id = category.id;
+    menuRoot.append(categoryTitle);
     const grid = element('div', 'product-grid');
     for (const { item } of items) {
       const selectedOption = item.options?.find(option => option.id === selectedOptions.get(item.id));
@@ -959,6 +1117,10 @@ function renderMenu() {
     const emptyState = element('p', 'empty-state', text('noResults'));
     if (queryTokens.length) emptyState.append(element('small', 'empty-state-hint', text('searchHint')));
     menuRoot.append(emptyState);
+  }
+  updateSeasonalOfferCountdown();
+  if (menuRoot.querySelector('.seasonal-offer') && !seasonalOfferCountdownInterval) {
+    seasonalOfferCountdownInterval = window.setInterval(updateSeasonalOfferCountdown, 1000);
   }
   renderCart();
 }
@@ -1886,6 +2048,7 @@ function openOrderDialog() {
   const orderTypeButtons = element('div', 'order-type-toggle');
   orderTypeButtons.setAttribute('role', 'group');
   orderTypeButtons.setAttribute('aria-label', text('orderType'));
+  const deliveryNote = element('p', 'delivery-charge-note', text('deliveryChargeNote'));
   const updateOrderType = orderType => {
     details.orderType = orderType;
     const isTakeaway = orderType === 'takeaway';
@@ -1895,6 +2058,7 @@ function openOrderDialog() {
     name.label.firstChild.textContent = isTakeaway ? text('name') : text('nameOptional');
     address.hidden = isTakeaway;
     addressInput.required = !isTakeaway;
+    deliveryNote.hidden = isTakeaway;
   };
   const deliveryButton = button(text('delivery'), 'order-type-button', () => updateOrderType('delivery'));
   const takeawayButton = button(text('takeaway'), 'order-type-button', () => updateOrderType('takeaway'));
@@ -1909,7 +2073,7 @@ function openOrderDialog() {
   submit.type = 'submit';
   submit.setAttribute('form', form.id);
   actions.append(submit);
-  form.append(summary, orderTypeControl, name.label, phone.label, address, status);
+  form.append(summary, orderTypeControl, deliveryNote, name.label, phone.label, address, status);
   form.addEventListener('submit', event => {
     event.preventDefault();
     const phoneDigits = phone.input.value.replace(/\D/g, '');
@@ -1987,7 +2151,7 @@ async function start() {
   $('#view-cart').addEventListener('click', () => openCartDialog());
   $('#open-order').addEventListener('click', openOrderDialog);
   $('#reorder-button').addEventListener('click', openReorderDialog);
-  $('#profile-button').addEventListener('click', openProfileDialog);
+  $('#profile-button').addEventListener('click', () => openProfileDialog());
   $('#theme-button').addEventListener('click', () => {
     applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
   });
@@ -2004,6 +2168,9 @@ async function start() {
   renderDietaryFilter();
   renderCategories();
   renderMenu();
+  const showFirstVisitSignUp = !isProfileOnboardingComplete() && !localProfile;
+  if (localProfile && !isProfileOnboardingComplete()) completeProfileOnboarding();
+  if (showFirstVisitSignUp) await openProfileDialog({ isOnboarding: true });
 
   let menuRefreshInProgress = false;
   const refreshMenu = async () => {

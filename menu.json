@@ -2,6 +2,15 @@
   "title": "Lassi Shop",
   "tagline": "Fresh, fast & tasty",
   "whatsapp": "919611648843",
+  "seasonalOffer": {
+    "enabled": true,
+    "title": "Christmas Special Offer",
+    "message": "A festive surprise is on its way. Check back when the countdown ends!",
+    "revealAt": "2026-12-25T12:00:00+05:30",
+    "backgroundImage": "pictures/christmas-gift-coming-soon.png",
+    "image": "pictures/christmas-special.webp",
+    "imageAlt": "Christmas special offer"
+  },
   "categories": [
     {
       "id": "todays-offers-Burger",
