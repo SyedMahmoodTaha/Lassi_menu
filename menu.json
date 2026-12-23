@@ -47,7 +47,7 @@
           "name": "Chicken Sandwich 1+1",
           "price": 140,
           "description": "Two chicken sandwiches in this 1+1 offer.",
-          "image" : "Offer_sand.jpeg",
+          "image" : "pictures/Offer_sand.jpeg",
           "dietary": "non-veg"
         },
         {
@@ -55,7 +55,7 @@
           "name": "Paneer Sandwich 1+1",
           "price": 140,
           "description": "Two paneer sandwiches in this 1+1 offer.",
-          "image" : "Offer_sand.jpeg",
+          "image" : "pictures/Offer_sand.jpeg",
           "dietary": "veg"
         },
         {
@@ -63,7 +63,7 @@
           "name": "Corn Sandwich 1+1",
           "price": 120,
           "description": "Two corn sandwiches in this 1+1 offer.",
-          "image" : "Offer_sand.jpeg",
+          "image" : "pictures/Offer_sand.jpeg",
           "dietary": "veg"
         },
         {
@@ -71,7 +71,7 @@
           "name": "Veg Cheese Sandwich 1+1",
           "price": 120,
           "description": "Two veg cheese sandwiches in this 1+1 offer.",
-          "image" : "Offer_sand.jpeg",
+          "image" : "pictures/Offer_sand.jpeg",
           "dietary": "veg"
         }
       ]
