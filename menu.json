@@ -3,10 +3,11 @@
   "tagline": "Fresh, fast & tasty",
   "whatsapp": "919611648843",
   "seasonalOffer": {
+    "itemId": "christmas-tikka-roll-combo",
     "enabled": true,
     "title": "Christmas Special Offer",
     "message": "Our Christmas surprise, for 25 December only!",
-    "revealAt": "2026-12-25T12:00:00+05:30",
+    "revealAt": "2026-12-25T17:00:00+05:30",
     "backgroundImage": "pictures/christmas-gift-coming-soon.png",
     "image": "pictures/Special_Offer_220.png",
     "imageAlt": "Christmas special offer"
@@ -81,6 +82,16 @@
       "name": "Combo Offers",
       "emoji": "🍱",
       "items": [
+        {
+          "id": "christmas-tikka-roll-combo",
+          "name": "Christmas Combo: Tikka Roll + Fries + Blue Lime Mojito",
+          "price": 220,
+          "image": "pictures/Special_Offer_220.png",
+          "description": "One day only. Chicken tikka roll, small fries and blue lime mojito.",
+          "availableFrom": "2026-12-25T17:00:00+05:30",
+          "availableUntil": "2026-12-26T00:00:00+05:30",
+          "dietary": "non-veg"
+        },
         {
           "id": "veg-cheese-burger-fries-cold",
           "name": "Veg Cheese Burger + Fries + Cold Drink",

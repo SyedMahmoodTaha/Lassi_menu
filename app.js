@@ -967,6 +967,13 @@ function renderSeasonalOffer(offer) {
   countdown.setAttribute('role', 'timer');
   countdown.setAttribute('aria-label', 'Time until the offer is revealed');
   const orderButton = button('Order Now', 'button button-primary seasonal-offer-order', () => {
+    const offerItem = offer.itemId ? getItemById(offer.itemId) : null;
+    if (offerItem && isItemAvailable(offerItem)) {
+      const inCart = [...cart.values()].some(entry => entry.itemId === offerItem.id);
+      if (!inCart) adjustItemQuantity(offerItem, null, 1);
+      openCartDialog();
+      return;
+    }
     const comboHeading = menuRoot.querySelector('#combo-offers');
     if (!comboHeading) {
       console.error('Combo Offers section is unavailable.');
@@ -1016,6 +1023,7 @@ function renderSeasonalOffer(offer) {
     image.dataset.src = imageSource(offer.image.trim());
   }
   imageHolder.append(teaser, imagePlaceholder, image);
+  image.addEventListener('click', () => orderButton.click());
   banner.append(content, imageHolder);
   return banner;
 }
@@ -1040,6 +1048,13 @@ function updateSeasonalOfferCountdown() {
       banner.querySelector('.seasonal-offer-image-message').textContent = 'Offer photo coming soon';
       const image = banner.querySelector('.seasonal-offer-reveal-image');
       if (image.dataset.src) image.src = image.dataset.src;
+      // Countdown ended while the page was open: redraw so the combo appears.
+      if (seasonalOfferCountdownInterval) {
+        window.clearInterval(seasonalOfferCountdownInterval);
+        seasonalOfferCountdownInterval = null;
+        renderMenu();
+        return;
+      }
     }
     if (seasonalOfferCountdownInterval) {
       window.clearInterval(seasonalOfferCountdownInterval);
@@ -1058,6 +1073,14 @@ function updateSeasonalOfferCountdown() {
   for (const value of banner.querySelectorAll('.seasonal-offer-countdown-value')) {
     value.textContent = String(values[value.dataset.unit]).padStart(2, '0');
   }
+}
+
+// Items with availableFrom / availableUntil in menu.json show only between those times.
+function isItemAvailable(item) {
+  const now = Date.now();
+  if (item.availableFrom && now < Date.parse(item.availableFrom)) return false;
+  if (item.availableUntil && now >= Date.parse(item.availableUntil)) return false;
+  return true;
 }
 
 function renderMenu() {
@@ -1082,6 +1105,7 @@ function renderMenu() {
       item,
       score: queryTokens.length ? scoreMenuItem(category, item, queryTokens) : 0
     })).filter(result => {
+      if (!isItemAvailable(result.item)) return false;
       if (selectedDietary !== 'all' && result.item.dietary !== selectedDietary) return false;
       return result.score >= 0;
     });

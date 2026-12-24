@@ -1249,3 +1249,10 @@ body.item-page-open .cart-bar { display: none !important; }
   .reorder-button { font-size: 20px; }
   .dietary-picker .custom-dropdown-trigger { padding-inline: 7px; font-size: 12px; }
 }
+
+/* After the countdown, the photo becomes the whole banner. */
+.seasonal-offer.is-revealed.has-image { position: relative; display: block; padding: 0; border: 0; background: none; }
+.seasonal-offer.is-revealed.has-image .seasonal-offer-image { border: 0; border-radius: 20px; cursor: pointer; }
+.seasonal-offer.is-revealed.has-image .seasonal-offer-content { position: absolute; right: 3%; bottom: 5%; z-index: 1; }
+.seasonal-offer.is-revealed.has-image .seasonal-offer-content > :not(.seasonal-offer-order) { display: none; }
+.seasonal-offer.is-revealed.has-image .seasonal-offer-order { margin: 0; }
