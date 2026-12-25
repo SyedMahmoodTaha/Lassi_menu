@@ -14,6 +14,62 @@
   },
   "categories": [
     {
+      "id":"today-offer-all",
+      "name":"Today's Offers",
+      "emoji":"🔥",
+      "visible":false,
+      "items":[
+        {
+          "id": "chicken-burger-buy-1-get-1",
+          "name": "Chicken Burger Buy 1 Get 1",
+          "price": 190,
+          "image":"pictures/Chicken_Burger_1.jpeg",
+          "description": "A buy-one-get-one offer on chicken burgers.",
+          "dietary": "non-veg"
+        },
+        {
+          "id": "veg-cheese-burger-1+1",
+          "name": "Veg Cheese Burger 1+1",
+          "price": 140,
+          "image":"pictures/Veg_burger_1.jpeg",
+          "description": "Two veg cheese burgers in this 1+1 offer.",
+          "dietary": "veg"
+        },
+        {
+          "id": "chicken-sandwich-1-1",
+          "name": "Chicken Sandwich 1+1",
+          "price": 140,
+          "description": "Two chicken sandwiches in this 1+1 offer.",
+          "image" : "pictures/Offer_sand.jpeg",
+          "dietary": "non-veg"
+        },
+        {
+          "id": "paneer-sandwich-1-1",
+          "name": "Paneer Sandwich 1+1",
+          "price": 140,
+          "description": "Two paneer sandwiches in this 1+1 offer.",
+          "image" : "pictures/Offer_sand.jpeg",
+          "dietary": "veg"
+        },
+        {
+          "id": "corn-sandwich-1-1",
+          "name": "Corn Sandwich 1+1",
+          "price": 120,
+          "description": "Two corn sandwiches in this 1+1 offer.",
+          "image" : "pictures/Offer_sand.jpeg",
+          "dietary": "veg"
+        },
+        {
+          "id": "veg-cheese-sandwich-1-1",
+          "name": "Veg Cheese Sandwich 1+1",
+          "price": 120,
+          "description": "Two veg cheese sandwiches in this 1+1 offer.",
+          "image" : "pictures/Offer_sand.jpeg",
+          "dietary": "veg"
+        }
+      ]
+    },
+    {
       "id": "todays-offers-Burger",
       "name": "Today's Offers",
       "emoji": "🔥",
