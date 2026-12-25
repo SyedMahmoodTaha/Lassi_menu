@@ -258,16 +258,17 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 .install-prompt-button { white-space: nowrap; }
 .offer-alerts {
   display: flex;
-  max-width: 1200px;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin: 10px auto 0;
-  padding: 9px 14px;
+  padding: 12px;
   border: 1px solid var(--line);
   border-radius: 14px;
-  background: var(--surface);
+  background: var(--tile);
 }
+.offer-alerts[hidden] { display: none; }
+.offer-alerts-home { width: min(1200px, calc(100% - 20px)); margin: 10px auto 0; }
+.offer-alerts-profile { margin: 0 18px 18px; }
 .offer-alerts-copy { display: grid; min-width: 0; gap: 2px; }
 .offer-alerts-copy strong { color: var(--ink); font-size: 14px; }
 .offer-alerts-copy p { margin: 0; color: var(--muted); font-size: 12px; }
@@ -362,7 +363,6 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 .category-button[aria-current="true"] .category-emoji { border-color: var(--red); background: var(--red-soft); transform: translateY(-1px) scale(1.03); }
 
 .menu-main { min-width: 0; padding: 10px 12px 110px; }
-.tagline { margin: 3px 0 10px; color: var(--muted); font-size: 14px; }
 .category-title { margin: 10px 0; color: var(--ink); font: 800 24px Georgia, serif; }
 #combo-offers { scroll-margin-top: 170px; }
 .product-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px 10px; margin-bottom: 22px; }
@@ -1158,7 +1158,8 @@ body.item-page-open .cart-bar { display: none !important; }
   .install-prompt { grid-template-columns: minmax(0,1fr) auto; gap: 8px; }
   .install-prompt-copy { grid-column: 1 / -1; }
   .install-prompt-button { justify-self: start; }
-  .offer-alerts { margin: 8px 8px 0; padding: 8px 10px; }
+  .offer-alerts-home { width: calc(100% - 16px); margin: 8px auto 0; padding: 8px 10px; }
+  .offer-alerts-profile { margin: 0 12px 12px; padding: 10px; }
   .offer-alerts-copy strong { font-size: 13px; }
   .offer-alerts-copy p { font-size: 11px; }
   .offer-alerts-button { min-height: 40px; padding-inline: 9px; font-size: 12px; }

@@ -3,6 +3,7 @@ const dialog = $('#dialog');
 const dialogContent = $('#dialog-content');
 const profileDialog = $('#profile-dialog');
 const profileDialogContent = $('#profile-dialog-content');
+const profileOfferAlerts = $('#profile-offer-alerts');
 const reorderDialog = $('#reorder-dialog');
 const reorderDialogContent = $('#reorder-dialog-content');
 const itemPage = $('#item-page');
@@ -809,6 +810,7 @@ async function openReorderDialog() {
 
 async function openProfileDialog({ isOnboarding = false } = {}) {
   profileOnboardingOpen = isOnboarding;
+  profileOfferAlerts.hidden = isOnboarding;
   showDialog(
     profileDialog,
     profileDialogContent,
@@ -1089,8 +1091,6 @@ function renderMenu() {
   $('#shop-tagline').textContent = menuData.tagline || text('tagline');
   document.title = `${menuData.title} — Menu`;
 
-  const tagline = menuData.tagline || text('tagline');
-  if (tagline) menuRoot.append(element('p', 'tagline', tagline));
   const query = normalizeSearchText(searchTerm);
   const queryTokens = query.split(/\s+/).filter(Boolean);
   let matches = 0;

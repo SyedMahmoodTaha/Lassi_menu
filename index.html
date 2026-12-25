@@ -80,10 +80,10 @@
     <button class="install-prompt-dismiss" id="dismiss-install-prompt" type="button" aria-label="Dismiss install suggestion">×</button>
   </aside>
 
-  <aside class="offer-alerts" aria-label="Offer notifications">
+  <aside class="offer-alerts offer-alerts-home" id="home-offer-alerts" aria-label="Offer notifications">
     <div class="offer-alerts-copy">
       <strong>Special offers, straight to you</strong>
-      <p id="offer-alerts-status" role="status" aria-live="polite"></p>
+      <p id="home-offer-alerts-status" role="status" aria-live="polite"></p>
     </div>
     <button class="button button-outline offer-alerts-button" id="get-offer-alerts" type="button">
       Get offer alerts
@@ -106,6 +106,15 @@
   </dialog>
   <dialog class="dialog dialog-page" id="profile-dialog" aria-labelledby="profile-dialog-title">
     <div class="dialog-content" id="profile-dialog-content"></div>
+    <aside class="offer-alerts offer-alerts-profile" id="profile-offer-alerts" aria-label="Offer notification settings" hidden>
+      <div class="offer-alerts-copy">
+        <strong>Offer alerts</strong>
+        <p id="profile-offer-alerts-status" role="status" aria-live="polite"></p>
+      </div>
+      <button class="button button-outline offer-alerts-button" id="toggle-offer-alerts" type="button" aria-pressed="false">
+        Turn on offer alerts
+      </button>
+    </aside>
   </dialog>
   <dialog class="dialog dialog-page" id="reorder-dialog" aria-labelledby="reorder-dialog-title">
     <div class="dialog-content" id="reorder-dialog-content"></div>

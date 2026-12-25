@@ -1,12 +1,31 @@
-const button = document.querySelector('#get-offer-alerts');
-const status = document.querySelector('#offer-alerts-status');
+const homeAlerts = document.querySelector('#home-offer-alerts');
+const homeButton = document.querySelector('#get-offer-alerts');
+const profileButton = document.querySelector('#toggle-offer-alerts');
+const homeStatus = document.querySelector('#home-offer-alerts-status');
+const profileStatus = document.querySelector('#profile-offer-alerts-status');
 const subscribedKey = 'lassi-shop-offer-alerts-subscribed';
+const promptCompletedKey = 'lassi-shop-offer-alerts-prompt-completed';
 const sdkBaseUrl = 'https://www.gstatic.com/firebasejs/10.14.1/';
 let firebaseSdkPromise;
 let messaging;
+let isSubscribed = false;
+let isSupported = false;
 
 function setStatus(message) {
-  status.textContent = message;
+  homeStatus.textContent = message;
+  profileStatus.textContent = message;
+}
+
+function setControlsDisabled(disabled) {
+  homeButton.disabled = disabled;
+  profileButton.disabled = disabled;
+}
+
+function updateSubscriptionUI() {
+  const promptCompleted = localStorage.getItem(promptCompletedKey) === 'true';
+  homeAlerts.hidden = promptCompleted;
+  profileButton.textContent = isSubscribed ? 'Turn off offer alerts' : 'Turn on offer alerts';
+  profileButton.setAttribute('aria-pressed', String(isSubscribed));
 }
 
 function isAppleMobile() {
@@ -39,7 +58,8 @@ function loadFirebaseSdk() {
 async function initializeMessaging() {
   const { appSdk, messagingSdk } = await loadFirebaseSdk();
   if (!await messagingSdk.isSupported()) {
-    button.disabled = true;
+    isSupported = false;
+    setControlsDisabled(true);
     setStatus('Offer alerts are not supported by this browser.');
     return false;
   }
@@ -76,6 +96,7 @@ async function initializeMessaging() {
         setStatus('A new offer arrived, but this browser could not show its notification.');
       });
   });
+  isSupported = true;
   return true;
 }
 
@@ -88,46 +109,76 @@ async function getMessagingToken() {
   });
 }
 
-async function subscribeToOffers() {
+async function turnOnOfferAlerts() {
   if (needsHomeScreenInstall()) {
     setStatus('On iPhone, add this site to your Home Screen, then open it to turn on alerts.');
     return;
   }
   if (Notification.permission === 'denied') {
     setStatus('Notifications are blocked. Allow them in your browser site settings to get alerts.');
-    button.disabled = true;
+    setControlsDisabled(true);
     return;
   }
 
-  button.disabled = true;
+  setControlsDisabled(true);
   try {
     const permission = Notification.permission === 'granted'
       ? 'granted'
       : await Notification.requestPermission();
     if (permission !== 'granted') {
       setStatus('Notifications were not allowed. You can enable them in your browser settings.');
-      button.disabled = false;
+      setControlsDisabled(Notification.permission === 'denied');
       return;
     }
     if (!messaging && !await initializeMessaging()) return;
 
     const token = await getMessagingToken();
     if (!token) throw new Error('Firebase did not return a messaging token.');
+    isSubscribed = true;
     localStorage.setItem(subscribedKey, 'true');
-    setStatus('You’re subscribed to offer alerts.');
-    button.hidden = true;
+    localStorage.setItem(promptCompletedKey, 'true');
+    updateSubscriptionUI();
+    setStatus('Offer alerts are on. Manage them from Profile.');
+    setControlsDisabled(false);
   } catch (error) {
     console.error('Offer alert subscription failed:', error);
     setStatus('Could not turn on offer alerts. Check your connection and try again.');
-    button.disabled = false;
+    setControlsDisabled(false);
   }
 }
 
+async function turnOffOfferAlerts() {
+  setControlsDisabled(true);
+  try {
+    const { messagingSdk } = await loadFirebaseSdk();
+    await messagingSdk.deleteToken(messaging);
+    isSubscribed = false;
+    localStorage.removeItem(subscribedKey);
+    updateSubscriptionUI();
+    setStatus('Offer alerts are off. You can turn them on again from Profile.');
+  } catch (error) {
+    console.error('Offer alert unsubscribe failed:', error);
+    setStatus('Could not turn off offer alerts. Please try again.');
+  } finally {
+    setControlsDisabled(!isSupported || Notification.permission === 'denied');
+  }
+}
+
+async function toggleOfferAlerts() {
+  if (isSubscribed) {
+    await turnOffOfferAlerts();
+    return;
+  }
+  await turnOnOfferAlerts();
+}
+
 async function initializeOfferAlerts() {
-  button.addEventListener('click', () => { void subscribeToOffers(); });
+  homeButton.addEventListener('click', () => { void turnOnOfferAlerts(); });
+  profileButton.addEventListener('click', () => { void toggleOfferAlerts(); });
+  updateSubscriptionUI();
 
   if (!window.isSecureContext) {
-    button.disabled = true;
+    setControlsDisabled(true);
     setStatus('Offer alerts need HTTPS. Open the published site using its secure https:// address.');
     return;
   }
@@ -138,12 +189,12 @@ async function initializeOfferAlerts() {
   if (!('Notification' in window)
     || !('serviceWorker' in navigator)
     || !('PushManager' in window)) {
-    button.disabled = true;
+    setControlsDisabled(true);
     setStatus('Offer alerts are not supported by this browser.');
     return;
   }
   if (Notification.permission === 'denied') {
-    button.disabled = true;
+    setControlsDisabled(true);
     setStatus('Notifications are blocked. Allow them in your browser site settings to get alerts.');
     return;
   }
@@ -154,9 +205,10 @@ async function initializeOfferAlerts() {
     try {
       const token = await getMessagingToken();
       if (token) {
-        setStatus('You’re subscribed to offer alerts.');
-        button.hidden = true;
-        button.disabled = true;
+        isSubscribed = true;
+        localStorage.setItem(promptCompletedKey, 'true');
+        updateSubscriptionUI();
+        setStatus('Offer alerts are on. Manage them from Profile.');
         return;
       }
       localStorage.removeItem(subscribedKey);
