@@ -115,7 +115,7 @@ async function subscribeToOffers() {
     if (!token) throw new Error('Firebase did not return a messaging token.');
     localStorage.setItem(subscribedKey, 'true');
     setStatus('You’re subscribed to offer alerts.');
-    button.textContent = 'Offer alerts are on';
+    button.hidden = true;
   } catch (error) {
     console.error('Offer alert subscription failed:', error);
     setStatus('Could not turn on offer alerts. Check your connection and try again.');
@@ -155,7 +155,7 @@ async function initializeOfferAlerts() {
       const token = await getMessagingToken();
       if (token) {
         setStatus('You’re subscribed to offer alerts.');
-        button.textContent = 'Offer alerts are on';
+        button.hidden = true;
         button.disabled = true;
         return;
       }
