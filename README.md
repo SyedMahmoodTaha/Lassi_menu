@@ -45,6 +45,25 @@ On the first visit, customers see a sign-up screen where they can save a name, p
 
 - Set `whatsapp` in `menu.json` to the shop's international phone number using digits only, including the country code.
 - The `seasonalOffer` settings in `menu.json` control the Christmas banner above Combo Offers. Set `revealAt` to the desired date and time (including a timezone, such as `2026-12-25T00:00:00+05:30`). The `backgroundImage` is the countdown artwork, and the `image` stays hidden until the timer ends. Upload the revealed offer photo to `pictures/christmas-special.webp`, or change the `image` path to match your file. When the countdown ends, **Order Now** scrolls to the Combo Offers menu.
+- Customers can tap **Get offer alerts** to subscribe. Permission is never requested on page load. On iPhone, the site must first be added to the Home Screen and opened as an installed app. Firebase web config and the public VAPID key are in `firebase-config.js`; these are public client settings, not service-account credentials. Do not add a service-account key to the site.
+- For troubleshooting and step-by-step Firebase Console instructions, see [Firebase Push Notifications Guide](./Firebase%20Push%20Notifications%20Guide.pdf).
+- To test a notification, deploy to HTTPS, tap **Get offer alerts** in the browser you want to test, and allow notifications. In that browser's DevTools Console, run:
+
+  ```js
+  const appSdk = await import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js');
+  const messagingSdk = await import('https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging.js');
+  const app = appSdk.getApps().find(candidate => candidate.name === '[DEFAULT]')
+    || appSdk.initializeApp(window.LASSI_FIREBASE_CONFIG);
+  const registration = await navigator.serviceWorker.ready;
+  const token = await messagingSdk.getToken(messagingSdk.getMessaging(app), {
+    vapidKey: self.LASSI_FIREBASE_VAPID_KEY,
+    serviceWorkerRegistration: registration
+  });
+  console.log(token);
+  ```
+
+  In Firebase Console, expand **DevOps & engagement** in the left navigation and open **Messaging** (not **Project settings → Cloud Messaging**). Create a **Notifications** campaign, enter a title and message, and use **Send test message** with that token. Keep the subscribed site open for a foreground test, or close/minimize it for a background test. Each browser installation has its own token.
+- To schedule an offer, create a **Notifications** campaign in Firebase Console, set its title, message, and optional image, select the web app's eligible audience, choose **Schedule**, and set the delivery date and time before publishing. Firebase Console audience campaigns require a selectable audience for the web app (typically Firebase Analytics). If the Console does not offer a web audience, Firebase Console alone cannot broadcast/schedule to every opted-in web browser: each installation has a separate token, and collecting or broadcasting to all of them requires a recipient-list/backend or Analytics audience. This app intentionally adds no backend, Cloud Functions, or topic-subscription service.
 - Publish the repository root with GitHub Pages; the app is served from the repository URL.
 - To also publish at a Firebase `web.app` URL with automatic GitHub deployments, follow [Firebase Hosting setup](./Firebase%20Hosting%20Setup.pdf). The repository includes `firebase.json`; connect the Firebase project and GitHub repository once, then pushes to the selected production branch deploy the site.
 - Use the browser's own **Install app** option on Android/desktop, or Safari's **Share → Add to Home Screen** on iPhone. Installation is not available from a `file://` URL.

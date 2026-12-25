@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lassi-shop-app-v78';
+const CACHE_NAME = 'lassi-shop-app-v80';
 const IMAGE_CACHE_NAME = 'lassi-shop-images-v1';
 const MAX_IMAGE_CACHE_ENTRIES = 128;
 const APP_SHELL = [
@@ -6,12 +6,77 @@ const APP_SHELL = [
   './index.html',
   './styles.css',
   './app.js',
+  './firebase-config.js',
+  './push-notifications.js',
   './menu.json',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-512-maskable.png'
 ];
+
+function getNotificationUrl(payload) {
+  const requestedUrl = payload.fcmOptions?.link || payload.data?.link || payload.data?.url;
+  if (!requestedUrl) return self.registration.scope;
+
+  try {
+    const url = new URL(requestedUrl, self.registration.scope);
+    const appScope = new URL(self.registration.scope);
+    return url.origin === appScope.origin && url.pathname.startsWith(appScope.pathname)
+      ? url.href
+      : self.registration.scope;
+  } catch (error) {
+    console.warn('Invalid notification link; opening the menu instead.', error);
+    return self.registration.scope;
+  }
+}
+
+function showOfferNotification(payload) {
+  const notification = payload.notification || {};
+  const data = payload.data || {};
+  const title = notification.title || data.title || 'Lassi Shop offer';
+  const options = {
+    body: notification.body || data.body || 'A new offer is waiting for you.',
+    icon: './icons/icon-192.png',
+    badge: './icons/icon-192.png',
+    data: { url: getNotificationUrl(payload) }
+  };
+  const image = notification.image || data.image;
+  if (image) options.image = image;
+  return self.registration.showNotification(title, options);
+}
+
+self.addEventListener('notificationclick', event => {
+  event.notification.close();
+  event.stopImmediatePropagation();
+  const targetUrl = event.notification.data?.url || self.registration.scope;
+  event.waitUntil((async () => {
+    const clients = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    const appScope = new URL(self.registration.scope);
+    const existingClient = clients.find(client => {
+      const clientUrl = new URL(client.url);
+      return clientUrl.origin === appScope.origin && clientUrl.pathname.startsWith(appScope.pathname);
+    });
+    if (existingClient) {
+      await existingClient.navigate(targetUrl);
+      await existingClient.focus();
+      return;
+    }
+    await self.clients.openWindow(targetUrl);
+  })());
+});
+
+try {
+  importScripts('./firebase-config.js');
+  importScripts(
+    'https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js',
+    'https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-compat.js'
+  );
+  const firebaseApp = self.firebase.initializeApp(self.LASSI_FIREBASE_CONFIG);
+  self.firebase.messaging(firebaseApp).onBackgroundMessage(showOfferNotification);
+} catch (error) {
+  console.warn('Firebase background notifications are unavailable; app caching remains active.', error);
+}
 
 function isImagePath(pathname) {
   return /\.(?:avif|gif|jpe?g|png|svg|webp)$/i.test(pathname);

@@ -80,6 +80,16 @@
     <button class="install-prompt-dismiss" id="dismiss-install-prompt" type="button" aria-label="Dismiss install suggestion">×</button>
   </aside>
 
+  <aside class="offer-alerts" aria-label="Offer notifications">
+    <div class="offer-alerts-copy">
+      <strong>Special offers, straight to you</strong>
+      <p id="offer-alerts-status" role="status" aria-live="polite"></p>
+    </div>
+    <button class="button button-outline offer-alerts-button" id="get-offer-alerts" type="button">
+      Get offer alerts
+    </button>
+  </aside>
+
   <div class="page-layout">
     <main class="menu-main" id="menu" aria-live="polite">
     </main>
@@ -104,6 +114,8 @@
     <div class="item-page-content" id="item-page-content"></div>
   </main>
 
+  <script src="./firebase-config.js"></script>
   <script src="./app.js" defer></script>
+  <script type="module" src="./push-notifications.js"></script>
 </body>
 </html>
