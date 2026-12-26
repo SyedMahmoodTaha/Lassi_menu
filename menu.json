@@ -4,7 +4,7 @@
   "whatsapp": "919611648843",
   "seasonalOffer": {
     "itemId": "christmas-tikka-roll-combo",
-    "enabled": true,
+    "enabled": false,
     "title": "Christmas Special Offer",
     "message": "Our Christmas surprise, for 25 December only!",
     "revealAt": "2026-12-25T17:00:00+05:30",
