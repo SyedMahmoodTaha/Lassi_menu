@@ -1,5 +1,7 @@
 # Lassi Shop menu app
 
+This branch intentionally shows a maintenance page instead of the ordering menu. The menu app remains available on its regular branch.
+
 This is a static, mobile-first English menu for GitHub Pages, with optional Firebase Hosting deployment. It uses a responsive product grid alongside the category rail, sends orders to the shop's WhatsApp number, and can be installed from the browser when served over HTTPS.
 
 ## Menu items and variations

@@ -1,0 +1,173 @@
+:root {
+  color-scheme: light dark;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: #321719;
+  background: #fff8f8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  display: grid;
+  min-width: 280px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  padding: max(24px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
+  place-items: center;
+  background:
+    radial-gradient(ellipse at 50% 0, rgba(200, 32, 50, .09), transparent 58%),
+    #fff8f8;
+}
+
+.maintenance-card {
+  width: min(100%, 480px);
+  padding: clamp(32px, 8vw, 56px) clamp(24px, 7vw, 48px);
+  border: 1px solid #efd8da;
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: 0 20px 60px rgba(111, 19, 30, .1);
+  text-align: center;
+}
+
+.shop-logo {
+  display: block;
+  width: 88px;
+  height: 88px;
+  margin: 0 auto 20px;
+  object-fit: contain;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: #c82032;
+  font-size: .8rem;
+  font-weight: 750;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  color: #321719;
+  font-size: clamp(2rem, 8vw, 2.8rem);
+  line-height: 1.1;
+  letter-spacing: -.045em;
+}
+
+.message {
+  margin: 20px 0 0;
+  color: #50383a;
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+.whatsapp-invite {
+  margin: 18px 0 0;
+}
+
+.whatsapp-invite a {
+  display: inline-block;
+  padding: 11px 18px;
+  border-radius: 999px;
+  background: #c82032;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.whatsapp-invite a:hover {
+  background: #9e1828;
+}
+
+.whatsapp-invite a:focus-visible {
+  outline: 3px solid #321719;
+  outline-offset: 3px;
+}
+
+.check-back {
+  margin: 12px 0 0;
+  color: #795b5d;
+  font-size: .95rem;
+  line-height: 1.6;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 30px;
+  padding: 10px 14px;
+  border: 1px solid #efd8da;
+  border-radius: 999px;
+  color: #795b5d;
+  font-size: .82rem;
+  font-weight: 600;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #c82032;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color: #f7eeee;
+    background: #171214;
+  }
+
+  body {
+    background:
+      radial-gradient(ellipse at 50% 0, rgba(239, 106, 121, .12), transparent 58%),
+      #171214;
+  }
+
+  .maintenance-card {
+    border-color: #4c3b3e;
+    background: #251e20;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .28);
+  }
+
+  .eyebrow {
+    color: #ef6a79;
+  }
+
+  h1 {
+    color: #f7eeee;
+  }
+
+  .message,
+  .check-back,
+  .status {
+    color: #c5adaf;
+  }
+
+  .whatsapp-invite a {
+    background: #ef6a79;
+    color: #171214;
+  }
+
+  .whatsapp-invite a:hover {
+    background: #ff9aa5;
+  }
+
+  .whatsapp-invite a:focus-visible {
+    outline-color: #f7eeee;
+  }
+
+  .status {
+    border-color: #4c3b3e;
+  }
+
+  .status-dot {
+    background: #ef6a79;
+  }
+}

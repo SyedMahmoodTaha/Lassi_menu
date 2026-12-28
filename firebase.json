@@ -48,6 +48,15 @@
         ]
       },
       {
+        "source": "/maintenance.css",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      },
+      {
         "source": "/menu.json",
         "headers": [
           {

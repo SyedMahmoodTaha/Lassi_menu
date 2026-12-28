@@ -1,9 +1,10 @@
-const CACHE_NAME = 'lassi-shop-app-v82';
+const CACHE_NAME = 'lassi-shop-app-v83';
 const IMAGE_CACHE_NAME = 'lassi-shop-images-v1';
 const MAX_IMAGE_CACHE_ENTRIES = 128;
 const APP_SHELL = [
   './Logo.png',
   './index.html',
+  './maintenance.css',
   './styles.css',
   './app.js',
   './firebase-config.js',

@@ -2,129 +2,36 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#c82032">
-  <meta name="description" content="Browse the Lassi Shop menu and order on WhatsApp.">
+  <meta name="description" content="The Lassi Shop menu is temporarily unavailable while we carry out maintenance.">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Lassi Shop">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./icons/icon-192.png">
-  <link rel="stylesheet" href="./styles.css">
-  <link rel="stylesheet" href="./december-theme.css">
-  <script src="./december-theme.js"></script>
-  <script>
-    try {
-      const savedTheme = localStorage.getItem('lassi-shop-theme');
-      const theme = savedTheme === 'dark' || savedTheme === 'light'
-        ? savedTheme
-        : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-      document.documentElement.dataset.theme = theme;
-      document.documentElement.style.colorScheme = theme;
-      document.querySelector('meta[name="theme-color"]')?.setAttribute(
-        'content',
-        theme === 'dark' ? '#171214' : '#c82032'
-      );
-    } catch (_) {
-      document.documentElement.dataset.theme = 'light';
-    }
-  </script>
-  <title>Lassi Shop — Menu</title>
+  <link rel="stylesheet" href="./maintenance.css">
+  <title>Temporarily unavailable — Lassi Shop</title>
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" id="brand-home" href="./" aria-label="Lassi Shop home">
-      <img class="brand-mark" src="./Logo.png" alt="" width="40" height="40">
-      <span class="brand-copy"><strong id="shop-title">Lassi Shop</strong><small id="shop-tagline">Fresh, fast &amp; tasty</small></span>
-    </a>
-    <button class="profile-button" id="profile-button" type="button" aria-label="Profile" aria-haspopup="dialog" aria-controls="profile-dialog">
-      <svg class="profile-button-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <circle cx="12" cy="8" r="3.25" fill="currentColor"></circle>
-        <path d="M5 20c.5-3.7 3.2-5.8 7-5.8s6.5 2.1 7 5.8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path>
-      </svg>
-      <span class="profile-button-initial" hidden></span>
-    </button>
-    <div class="dietary-filter-wrap" id="dietary-filter" role="group" aria-label="Dietary filter"></div>
-    <div class="search-wrap" role="search">
-      <label class="visually-hidden" for="search">Search menu</label>
-      <div class="search-field">
-        <span class="search-icon" aria-hidden="true">⌕</span>
-        <input id="search" type="search" placeholder="Search the menu" autocomplete="off">
-        <button class="search-clear" id="clear-search" type="button" aria-label="Clear search" hidden>×</button>
-      </div>
+  <main class="maintenance-card">
+    <img class="shop-logo" src="./Logo.png" alt="Lassi Shop" width="88" height="88">
+    <p class="eyebrow">Lassi Shop</p>
+    <h1>We'll be back soon</h1>
+    <p class="message">Our menu is temporarily unavailable while we carry out maintenance.</p>
+    <p class="whatsapp-invite"><a href="https://wa.me/919611648843">You can order on WhatsApp directly.</a></p>
+    <p class="check-back">Please check back soon. Thank you for your patience.</p>
+    <div class="status" role="status">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span>Temporarily closed for maintenance</span>
     </div>
-    <div class="topbar-actions">
-      <button class="reorder-button" id="reorder-button" type="button" aria-label="Reorder" aria-haspopup="dialog" aria-controls="reorder-dialog">↻</button>
-      <button class="theme-button" id="theme-button" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
-        <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M20.2 15.2A8.5 8.5 0 0 1 8.8 3.8 8.5 8.5 0 1 0 20.2 15.2Z" fill="currentColor"/>
-        </svg>
-        <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="12" cy="12" r="4" fill="currentColor"/>
-          <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"/>
-        </svg>
-      </button>
-    </div>
-    <div class="category-rail-wrap">
-      <nav class="category-rail" id="categories" aria-label="Menu categories"></nav>
-    </div>
-  </header>
-
-  <aside class="install-prompt" id="install-prompt" hidden aria-labelledby="install-prompt-title">
-    <div class="install-prompt-copy">
-      <strong id="install-prompt-title">Install the Lassi Shop app</strong>
-      <p id="install-prompt-message">Add it to your home screen for quick access.</p>
-      <p class="install-prompt-help" id="install-prompt-help" role="status" hidden></p>
-    </div>
-    <button class="button button-primary install-prompt-button" id="install-app" type="button">Install app</button>
-    <button class="install-prompt-dismiss" id="dismiss-install-prompt" type="button" aria-label="Dismiss install suggestion">×</button>
-  </aside>
-
-  <aside class="offer-alerts offer-alerts-home" id="home-offer-alerts" aria-label="Offer notifications">
-    <div class="offer-alerts-copy">
-      <strong>Special offers, straight to you</strong>
-      <p id="home-offer-alerts-status" role="status" aria-live="polite"></p>
-    </div>
-    <button class="button button-outline offer-alerts-button" id="get-offer-alerts" type="button">
-      Get offer alerts
-    </button>
-  </aside>
-
-  <div class="page-layout">
-    <main class="menu-main" id="menu" aria-live="polite">
-    </main>
-  </div>
-
-  <aside class="cart-bar" id="cart-bar" aria-label="Your order">
-    <div class="cart-summary" id="cart-summary"></div>
-    <button class="button button-outline cart-view-button" id="view-cart" type="button">View cart</button>
-    <button class="button button-primary order-button" id="open-order" type="button">Place order</button>
-  </aside>
-
-  <dialog class="dialog" id="dialog" aria-labelledby="dialog-title">
-    <div class="dialog-content" id="dialog-content"></div>
-  </dialog>
-  <dialog class="dialog dialog-page" id="profile-dialog" aria-labelledby="profile-dialog-title">
-    <div class="dialog-content" id="profile-dialog-content"></div>
-    <aside class="offer-alerts offer-alerts-profile" id="profile-offer-alerts" aria-label="Offer notification settings" hidden>
-      <div class="offer-alerts-copy">
-        <strong>Offer alerts</strong>
-        <p id="profile-offer-alerts-status" role="status" aria-live="polite"></p>
-      </div>
-      <button class="button button-outline offer-alerts-button" id="toggle-offer-alerts" type="button" aria-pressed="false">
-        Turn on offer alerts
-      </button>
-    </aside>
-  </dialog>
-  <dialog class="dialog dialog-page" id="reorder-dialog" aria-labelledby="reorder-dialog-title">
-    <div class="dialog-content" id="reorder-dialog-content"></div>
-  </dialog>
-  <main class="item-page" id="item-page" hidden aria-labelledby="item-dialog-title">
-    <div class="item-page-content" id="item-page-content"></div>
   </main>
-
-  <script src="./firebase-config.js"></script>
-  <script src="./app.js" defer></script>
-  <script type="module" src="./push-notifications.js"></script>
+  <script>
+    if ('serviceWorker' in navigator && window.isSecureContext) {
+      navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+        .then(registration => registration.update())
+        .catch(error => console.error('Maintenance page service worker could not be updated:', error));
+    }
+  </script>
 </body>
 </html>
